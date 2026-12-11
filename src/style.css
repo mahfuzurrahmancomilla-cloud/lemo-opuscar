@@ -27,7 +27,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--emeral
 }
 
 .bar {
-  left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom));
+  left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: max(16px, env(safe-area-inset-bottom));
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
   padding: 8px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(12px);
   border: 1px solid rgba(250, 247, 240, 0.1); max-width: calc(100vw - 24px);
@@ -54,7 +54,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--emeral
 #close { position: absolute; right: 12px; top: 10px; border: 0; background: transparent; font-size: 22px; cursor: pointer; color: rgba(3, 36, 27, 0.6); }
 @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-.hint { left: 50%; transform: translateX(-50%); bottom: 78px; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(3, 36, 27, 0.5); color: rgba(250, 247, 240, 0.8); font-size: 12px; pointer-events: none; }
+.hint { left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 80px; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(3, 36, 27, 0.5); color: rgba(250, 247, 240, 0.8); font-size: 12px; pointer-events: none; }
 
 #labels-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 .lbl {

@@ -113,12 +113,12 @@ const addSpot = (pos: [number, number, number], aim: [number, number, number], m
   scene.add(l, l.target);
   uplights.push({ light: l, max });
 };
-addSpot([-7, 0.5, 2], [-4, 16, -6], 1800);
-addSpot([7, 0.5, 2], [4, 16, -6], 1800);
-addSpot([0, 0.5, 14], [0, 26, -18], 2600, 0.35);
-for (const s of [-1, 1]) addSpot([s * 19.5, 0.5, 0], [s * 19.5, 36, -3], 1100, 0.25);
-addSpot([0, 0.5, 42], [0, 12, 32], 1500);
-addSpot([30, 0.5, -18], [44, 14, -18], 1400);
+addSpot([-7, 0.5, 2], [-4, 16, -6], 160);
+addSpot([7, 0.5, 2], [4, 16, -6], 160);
+addSpot([0, 0.5, 14], [0, 26, -18], 240, 0.35);
+for (const s of [-1, 1]) addSpot([s * 19.5, 0.5, 0], [s * 19.5, 36, -3], 110, 0.25);
+addSpot([0, 0.5, 42], [0, 12, 32], 140);
+addSpot([30, 0.5, -18], [44, 14, -18], 130);
 const courtLight = new THREE.PointLight('#ffcf8a', 0, 45, 1.5);
 courtLight.position.set(0, 6, 10);
 scene.add(courtLight);
@@ -168,7 +168,7 @@ type Preset = { elev: number; azim: number; sun: string; sunI: number; hemiI: nu
 const PRESETS: Record<string, Preset> = {
   day: { elev: 40, azim: 215, sun: '#fff1da', sunI: 3.3, hemiI: 0.5, exposure: 0.5, night: 0, fog: '#c9d8e4', turb: 2.4, ray: 2.4, env: 0.5, bloom: 0.12 },
   golden: { elev: 7, azim: 252, sun: '#ffae63', sunI: 2.6, hemiI: 0.4, exposure: 0.55, night: 0.12, fog: '#e8bf98', turb: 9, ray: 2.8, env: 0.4, bloom: 0.3 },
-  night: { elev: -9, azim: 252, sun: '#9db4ff', sunI: 0.28, hemiI: 0.16, exposure: 0.95, night: 1, fog: '#0b1824', turb: 2, ray: 0.6, env: 0.07, bloom: 0.9 },
+  night: { elev: -9, azim: 252, sun: '#9db4ff', sunI: 0.3, hemiI: 0.18, exposure: 0.8, night: 1, fog: '#0b1824', turb: 2, ray: 0.6, env: 0.08, bloom: 0.45 },
 };
 const cur: Preset = { ...PRESETS.day };
 let target: Preset = PRESETS.day;
@@ -197,13 +197,13 @@ function applyLighting(p: Preset) {
   (scene.fog as THREE.Fog).color.set(p.fog);
   scene.environmentIntensity = p.env;
   bloom.strength = p.bloom;
-  bloom.threshold = 0.9 - p.night * 0.25;
+  bloom.threshold = 0.92 - p.night * 0.1;
   (stars.material as THREE.PointsMaterial).opacity = Math.max(0, (p.night - 0.6) / 0.4);
   sky.visible = p.night < 0.98;
   scene.background = p.night > 0.5 ? new THREE.Color(lerpHex('#0b1a2e', '#05101d', p.night)) : null;
   setNight(mats, p.night);
   for (const u of uplights) u.light.intensity = u.max * Math.max(0, p.night - 0.2) / 0.8;
-  courtLight.intensity = 160 * Math.max(0, p.night - 0.2);
+  courtLight.intensity = 25 * Math.max(0, p.night - 0.2);
 }
 function setPreset(name: string, instant = false) {
   target = PRESETS[name];

@@ -62,10 +62,10 @@ const C = {
 
 export function setNight(m: Mats, f: number) {
   m.glass.color.lerpColors(C.glassDay, C.glassNight, f);
-  m.glass.emissiveIntensity = 1.6 * f;
+  m.glass.emissiveIntensity = 0.9 * f;
   m.recess.emissiveIntensity = 0.9 * f;
-  m.lattice.emissiveIntensity = 0.9 * f;
-  m.lamp.emissiveIntensity = 0.15 + 4 * f;
+  m.lattice.emissiveIntensity = 0.55 * f;
+  m.lamp.emissiveIntensity = 0.15 + 2.2 * f;
   m.stone.color.lerpColors(C.stoneDay, C.stoneNight, f * 0.6);
   m.water.color.lerpColors(C.waterDay, C.waterNight, f);
 }
