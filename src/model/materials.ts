@@ -45,7 +45,7 @@ export function createMats(exportMode = false) {
     trunk: new THREE.MeshStandardMaterial({ name: 'Trunk', color: '#8a7052', roughness: 1 }),
     water: new THREE.MeshPhysicalMaterial({ name: 'Water', color: '#3f7f86', roughness: 0.04, metalness: 0.15, clearcoat: 1, transparent: !exportMode, opacity: 0.92 }),
     lamp: new THREE.MeshStandardMaterial({ name: 'Lamp', color: '#fff3d6', emissive: '#ffcc80', emissiveIntensity: 0.15 }),
-    ground: new THREE.MeshStandardMaterial({ name: 'Ground', color: '#a9b68f', roughness: 1 }),
+    ground: new THREE.MeshStandardMaterial({ name: 'Ground', color: '#8fa978', roughness: 1 }),
     dark: new THREE.MeshStandardMaterial({ name: 'DarkMetal', color: '#2b2b28', roughness: 0.5, metalness: 0.6 }),
   };
   return m;
