@@ -14,6 +14,8 @@ import { BUILDINGS, ZONES, type Info } from './data';
 import { createMats, setNight } from './model/materials';
 import { buildComplex } from './model/complex';
 import { deinstance } from './model/kit';
+import { context } from './model/life';
+import { cloudTexture } from './model/textures';
 
 const params = new URLSearchParams(location.search);
 const EXPORT = params.has('export');
@@ -79,6 +81,57 @@ scene.add(sky);
 const skyU = sky.material.uniforms;
 skyU.mieDirectionalG.value = 0.8;
 
+// image-based lighting rendered from the same sky, so reflections and ambient light match the time of day
+const envScene = new THREE.Scene();
+const envSky = new Sky();
+envSky.scale.setScalar(1000);
+envScene.add(envSky);
+const envGround = new THREE.Mesh(new THREE.CircleGeometry(900, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#8a8f6e' }));
+envGround.position.y = -2;
+envScene.add(envGround);
+let envRT: THREE.WebGLRenderTarget | null = null;
+let envKey = '';
+function updateEnv(p: { elev: number; turb: number; ray: number; night: number }) {
+  const key = `${p.elev.toFixed(0)}|${p.turb.toFixed(0)}|${(p.night * 10).toFixed(0)}`;
+  if (key === envKey) return;
+  envKey = key;
+  const u = envSky.material.uniforms;
+  u.sunPosition.value.copy(skyU.sunPosition.value);
+  u.turbidity.value = p.turb;
+  u.rayleigh.value = p.ray;
+  u.mieCoefficient.value = skyU.mieCoefficient.value;
+  u.mieDirectionalG.value = skyU.mieDirectionalG.value;
+  envSky.visible = p.night < 0.98;
+  envScene.background = p.night > 0.5 ? new THREE.Color('#0d1a2c') : null;
+  (envGround.material as THREE.MeshBasicMaterial).color.set(p.night > 0.5 ? '#151a12' : '#8a8f6e');
+  const rt = pmrem.fromScene(envScene, 0.02, 1, 2000);
+  envRT?.dispose();
+  envRT = rt;
+  scene.environment = rt.texture;
+}
+
+// surroundings: ring road, neighbourhood and street trees (viewer only)
+scene.add(context(mats));
+
+// soft drifting clouds
+const cloudTex = cloudTexture();
+const clouds: THREE.Sprite[] = [];
+{
+  let k = 3;
+  const r = () => ((k = (k * 16807) % 2147483647) - 1) / 2147483646;
+  for (let i = 0; i < 22; i++) {
+    const mat = new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false, opacity: 0.7, toneMapped: false });
+    const sp = new THREE.Sprite(mat);
+    const a = r() * Math.PI * 2;
+    const d = 700 + r() * 1700;
+    sp.position.set(Math.cos(a) * d, 320 + r() * 260, Math.sin(a) * d);
+    const sc = 420 + r() * 520;
+    sp.scale.set(sc, sc * 0.42, 1);
+    scene.add(sp);
+    clouds.push(sp);
+  }
+}
+
 const sun = new THREE.DirectionalLight('#fff3df', 3);
 sun.castShadow = true;
 sun.shadow.mapSize.setScalar(quality === 'high' ? 4096 : 2048);
@@ -88,7 +141,7 @@ sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
 const hemi = new THREE.HemisphereLight('#fdf6e3', '#7c8a63', 0.6);
 scene.add(hemi);
-scene.fog = new THREE.Fog('#c9d8e4', 320, 1700);
+scene.fog = new THREE.Fog('#c9d8e4', 240, 1250);
 
 // stars
 const starGeo = new THREE.BufferGeometry();
@@ -168,7 +221,7 @@ type Preset = { elev: number; azim: number; sun: string; sunI: number; hemiI: nu
 const PRESETS: Record<string, Preset> = {
   day: { elev: 40, azim: 215, sun: '#fff1da', sunI: 3.3, hemiI: 0.5, exposure: 0.5, night: 0, fog: '#c9d8e4', turb: 2.4, ray: 2.4, env: 0.5, bloom: 0.12 },
   golden: { elev: 7, azim: 252, sun: '#ffae63', sunI: 2.6, hemiI: 0.4, exposure: 0.55, night: 0.12, fog: '#e8bf98', turb: 9, ray: 2.8, env: 0.4, bloom: 0.3 },
-  night: { elev: -9, azim: 252, sun: '#9db4ff', sunI: 0.3, hemiI: 0.18, exposure: 0.8, night: 1, fog: '#0b1824', turb: 2, ray: 0.6, env: 0.08, bloom: 0.45 },
+  night: { elev: -9, azim: 252, sun: '#9db4ff', sunI: 0.4, hemiI: 0.26, exposure: 0.95, night: 1, fog: '#0b1824', turb: 2, ray: 0.6, env: 0.08, bloom: 0.45 },
 };
 const cur: Preset = { ...PRESETS.day };
 let target: Preset = PRESETS.day;
@@ -202,6 +255,12 @@ function applyLighting(p: Preset) {
   sky.visible = p.night < 0.98;
   scene.background = p.night > 0.5 ? new THREE.Color(lerpHex('#0b1a2e', '#05101d', p.night)) : null;
   setNight(mats, p.night);
+  updateEnv(p);
+  const cloudCol = cFrom.set('#f3f5f8').lerp(cTo.set('#f6c7a4'), Math.min(1, p.night * 6)).lerp(new THREE.Color('#1c2638'), Math.max(0, p.night - 0.3) / 0.7);
+  for (const c of clouds) {
+    c.material.color.copy(cloudCol);
+    c.material.opacity = 0.7 - 0.45 * p.night;
+  }
   for (const u of uplights) u.light.intensity = u.max * Math.max(0, p.night - 0.2) / 0.8;
   courtLight.intensity = 25 * Math.max(0, p.night - 0.2);
 }
@@ -412,6 +471,7 @@ function tick() {
     controls.target.lerp(fly.tgt, k);
     if (camera.position.distanceTo(fly.pos) < 0.05) fly.active = false;
   }
+  if (!reduced) for (const c of clouds) c.position.x = ((c.position.x + dt * 3 + 2600) % 5200) - 2600;
   controls.update();
   if (params.get('post') === '0') renderer.render(scene, camera);
   else composer.render();

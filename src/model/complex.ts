@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { BUILDINGS } from '../data';
+import { people, planting } from './life';
 import { boxUV, type Mats } from './materials';
 import {
   archFrame,
   archPanel,
   archWindow,
   arcadeGeo,
+  columnGeo,
   box,
   cyl,
   cypressGeometry,
@@ -16,7 +18,6 @@ import {
   palmGeometries,
   parapet,
   riwaq,
-  roundTreeGeometry,
   windowRow,
 } from './kit';
 
@@ -93,6 +94,10 @@ function iwan(m: Mats, w: number, h: number, archW: number, archH: number, depth
   g.add(mesh(arcadeGeo(w, h, 1, archW, archH, frameD), m.stone, 0, 0, -frameD));
   const ring = mesh(archFrame(archW, archH, 0.3, 0.16), m.gold, 0, 0, 0.0);
   g.add(ring);
+  for (const s of [-1, 1]) {
+    const c = mesh(columnGeo(0.3, archH * 0.62), m.trim, s * (archW / 2 + 0.55), 0, 0.35);
+    g.add(c);
+  }
   g.add(mesh(archFrame(archW + 1.3, archH + 0.65, 0.18, 0.1), m.trim, 0, 0, 0.0));
   // glazed frieze band across the top
   const fz = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.9, 0.2), m.frieze);
@@ -137,6 +142,8 @@ function centralMosque(m: Mats) {
   const [x, z] = at('central-mosque');
   const g = group('central-mosque', x, 0, z);
   const base = 1.2;
+  g.add(box(38.4, 0.4, 36.4, m.stoneWarm));
+  g.add(box(37.2, 0.8, 35.2, m.stoneWarm));
   g.add(box(36, base, 34, m.stoneWarm));
   for (let i = 0; i < 3; i++) g.add(box(16 - i * 0.6, base - i * 0.4, 1.0, m.stoneWarm, 0, 0, 17.5 + (2 - i) * 0.9));
   // prayer hall block
@@ -636,10 +643,7 @@ function landscape(m: Mats) {
   place(trunk, m.trunk, palms, 'palm-trunks', vary);
   place(crown, m.palmLeaf, palms, 'palm-fronds', vary);
   place(cypressGeometry(), m.hedge, cypress.map(([x, z]) => [x, z, x * z] as [number, number, number]), 'cypress', (k) => 0.85 + (Math.abs(k) % 5) * 0.05);
-  const tr = new THREE.CylinderGeometry(0.2, 0.28, 3.2, 8).translate(0, 1.6, 0);
-  const cr = roundTreeGeometry().translate(0, 4.6, 0);
-  place(tr, m.trunk, shade, 'tree-trunks', vary);
-  place(cr, m.leaf, shade, 'tree-crowns', vary);
+  void shade; // shade trees now come from life.ts (layered crowns)
   const pole = new THREE.CylinderGeometry(0.07, 0.1, 4, 8).translate(0, 2, 0);
   const head = new THREE.SphereGeometry(0.3, 12, 10).translate(0, 4.2, 0);
   place(pole, m.dark, lamps.map(([x, z]) => [x, z, 0] as [number, number, number]), 'lamp-posts', () => 1);
@@ -656,6 +660,8 @@ export function buildComplex(m: Mats) {
   root.name = 'sabeel-mosque-complex';
   root.add(site(m));
   root.add(landscape(m));
+  root.add(planting(m));
+  root.add(people(m));
   root.add(centralMosque(m));
   root.add(courtyard(m));
   root.add(gateway(m));

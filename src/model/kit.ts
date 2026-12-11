@@ -106,7 +106,8 @@ export function domeGeo(R: number, H: number, bulge = 0.07, seg = 64) {
     pts.push(new THREE.Vector2(Math.max(r, 0.001), y));
   }
   pts.push(new THREE.Vector2(0.001, H * 1.03));
-  return boxUV(new THREE.LatheGeometry(pts, seg), 4);
+  // keep the lathe's own UVs (around × up) so the carved pattern follows the dome
+  return new THREE.LatheGeometry(pts, seg);
 }
 
 /** Dome on a drum with arched windows and a gold finial + crescent. */
@@ -167,7 +168,30 @@ export function archWindow(m: Mats, w: number, h: number) {
   g.add(mesh(p, m.glass, 0, 0, 0.02));
   g.add(mesh(p, m.lattice, 0, 0, 0.09));
   g.add(mesh(archFrame(w, h, Math.min(0.35, w * 0.16), 0.25), m.trim, 0, 0, 0));
+  g.add(box(w + Math.min(0.7, w * 0.32), 0.14, 0.42, m.trim, 0, -0.14, 0.12, 2));
   return g;
+}
+
+/** Column with base and capital (merged), standing at y = 0. */
+export function columnGeo(r: number, h: number) {
+  const parts = [
+    new THREE.CylinderGeometry(r * 0.9, r, h - r * 2.2, 14).translate(0, r * 0.9 + (h - r * 2.2) / 2, 0),
+    new THREE.BoxGeometry(r * 2.8, r * 0.9, r * 2.8).translate(0, r * 0.45, 0),
+    new THREE.CylinderGeometry(r * 1.6, r * 0.95, r * 0.9, 14).translate(0, h - r * 1.3 + r * 0.45, 0),
+    new THREE.BoxGeometry(r * 3, r * 0.45, r * 3).translate(0, h - r * 0.22, 0),
+  ];
+  return boxUV(mergeGeometries(parts.map((p) => p.toNonIndexed()))!, 2);
+}
+
+/** Hanging lantern: chain + brass cage + glowing glass (two merged geometries). */
+export function lanternGeos(drop = 1.2) {
+  const cage = mergeGeometries([
+    new THREE.CylinderGeometry(0.015, 0.015, drop, 4).translate(0, -drop / 2, 0),
+    new THREE.ConeGeometry(0.2, 0.22, 8).translate(0, -drop - 0.06, 0),
+    new THREE.CylinderGeometry(0.16, 0.12, 0.08, 8).translate(0, -drop - 0.58, 0),
+  ].map((p) => p.toNonIndexed()))!;
+  const glass = new THREE.CylinderGeometry(0.16, 0.13, 0.38, 8).translate(0, -drop - 0.36, 0);
+  return { cage, glass };
 }
 
 /** A row of arched windows along x, faces +z, at height y. */
@@ -254,6 +278,26 @@ export function riwaq(m: Mats, len: number, depth: number, h: number, n: number,
   const pitch = len / n;
   const front = mesh(arcadeGeo(len, h, n, pitch * 0.66, h * 0.8, 0.7), m.stone, 0, 0, -0.7);
   g.add(front);
+  // engaged columns on each pier, up to the springing of the arches
+  const a = (pitch * 0.66) / 2;
+  const spring = Math.max(1.2, h * 0.8 - Math.SQRT2 * a);
+  const cols: THREE.BufferGeometry[] = [];
+  const cagesG: THREE.BufferGeometry[] = [];
+  const glassG: THREE.BufferGeometry[] = [];
+  const { cage, glass } = lanternGeos(Math.min(1.4, h * 0.22));
+  for (let i = 0; i <= n; i++) {
+    const x = -len / 2 + pitch * i;
+    for (const s of i === 0 ? [1] : i === n ? [-1] : [-1, 1]) cols.push(columnGeo(0.17, spring).translate(x + s * (pitch * 0.17 - 0.2), 0, 0.08));
+    if (i < n) {
+      cagesG.push(cage.clone().translate(x + pitch / 2, h, -depth * 0.45));
+      glassG.push(glass.clone().translate(x + pitch / 2, h, -depth * 0.45));
+    }
+  }
+  g.add(mesh(mergeGeometries(cols)!, m.trim));
+  g.add(mesh(mergeGeometries(cagesG)!, m.gold));
+  const gl = mesh(mergeGeometries(glassG)!, m.lamp);
+  gl.castShadow = false;
+  g.add(gl);
   g.add(box(len, h, 0.6, m.stone, 0, 0, -depth + 0.3));
   // blind niches on the back wall
   const niche = archPanel(pitch * 0.5, h * 0.65);

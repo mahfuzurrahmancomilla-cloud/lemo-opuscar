@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { friezeTexture, grassTexture, latticeTexture, marbleTexture, pavingTexture, stoneTexture } from './textures';
+import { domePatternNormal, facadeTexture, friezeTexture, grassTexture, jointNormal, latticeTexture, marbleTexture, pavingTexture, stoneNormal, stoneTexture } from './textures';
 
 /**
  * Shared materials. `setNight(f)` blends them from day (0) to night (1):
@@ -15,11 +15,15 @@ export type Mats = ReturnType<typeof createMats>;
 
 export function createMats(exportMode = false) {
   const stoneMap = stoneTexture();
+  const stoneN = stoneNormal();
+  const ns = (x: number) => new THREE.Vector2(x, x);
+  const domeN = domePatternNormal();
+  domeN.repeat.set(28, 7);
   const m = {
-    stone: new THREE.MeshStandardMaterial({ name: 'Stone', map: stoneMap, color: '#ffffff', roughness: 0.78 }),
-    stoneWarm: new THREE.MeshStandardMaterial({ name: 'StoneWarm', map: stoneTexture('#e6d6b8'), roughness: 0.8 }),
+    stone: new THREE.MeshStandardMaterial({ name: 'Stone', map: stoneMap, normalMap: stoneN, normalScale: ns(0.55), color: '#ffffff', roughness: 0.8 }),
+    stoneWarm: new THREE.MeshStandardMaterial({ name: 'StoneWarm', map: stoneTexture('#e6d6b8'), normalMap: stoneN, normalScale: ns(0.6), roughness: 0.82 }),
     trim: new THREE.MeshStandardMaterial({ name: 'Trim', color: '#f7f3ea', roughness: 0.55 }),
-    dome: new THREE.MeshPhysicalMaterial({ name: 'PearlDome', color: '#f5f3ee', roughness: 0.28, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
+    dome: new THREE.MeshPhysicalMaterial({ name: 'PearlDome', color: '#f3f0e9', roughness: 0.32, metalness: 0.03, clearcoat: 0.5, clearcoatRoughness: 0.3, normalMap: domeN, normalScale: ns(0.35), sheen: 0.3, sheenColor: new THREE.Color('#fff4dc') }),
     gold: new THREE.MeshStandardMaterial({ name: 'Gold', color: '#d8b25f', roughness: 0.28, metalness: 1 }),
     glass: new THREE.MeshPhysicalMaterial({ name: 'Glass', color: '#24433f', roughness: 0.08, metalness: 0.2, clearcoat: 1, emissive: '#ffcf86', emissiveIntensity: 0 }),
     recess: new THREE.MeshStandardMaterial({ name: 'Recess', color: '#2c2a26', roughness: 0.9, emissive: '#ffb95e', emissiveIntensity: 0 }),
@@ -36,8 +40,8 @@ export function createMats(exportMode = false) {
       emissiveIntensity: 0,
     }),
     frieze: new THREE.MeshStandardMaterial({ name: 'Frieze', map: tex(friezeTexture(), 8, 1), roughness: 0.35, metalness: 0.1 }),
-    marble: new THREE.MeshStandardMaterial({ name: 'Marble', map: marbleTexture(), roughness: 0.32 }),
-    paving: new THREE.MeshStandardMaterial({ name: 'Paving', map: pavingTexture(), roughness: 0.9 }),
+    marble: new THREE.MeshStandardMaterial({ name: 'Marble', map: marbleTexture(), normalMap: jointNormal(2), normalScale: ns(0.5), roughness: 0.22 }),
+    paving: new THREE.MeshStandardMaterial({ name: 'Paving', map: pavingTexture(), normalMap: jointNormal(4), normalScale: ns(0.35), roughness: 0.88 }),
     grass: new THREE.MeshStandardMaterial({ name: 'Lawn', map: grassTexture(), roughness: 1 }),
     hedge: new THREE.MeshStandardMaterial({ name: 'Hedge', color: '#3f6b3c', roughness: 0.95 }),
     leaf: new THREE.MeshStandardMaterial({ name: 'Foliage', color: '#4b7d45', roughness: 0.9, side: THREE.DoubleSide }),
@@ -47,6 +51,14 @@ export function createMats(exportMode = false) {
     lamp: new THREE.MeshStandardMaterial({ name: 'Lamp', color: '#fff3d6', emissive: '#ffcc80', emissiveIntensity: 0.15 }),
     ground: new THREE.MeshStandardMaterial({ name: 'Ground', color: '#8fa978', roughness: 1 }),
     dark: new THREE.MeshStandardMaterial({ name: 'DarkMetal', color: '#2b2b28', roughness: 0.5, metalness: 0.6 }),
+    // surroundings and people (instanced, coloured per instance)
+    facade: new THREE.MeshStandardMaterial({ name: 'Facade', map: facadeTexture(), roughness: 0.85 }),
+    roof: new THREE.MeshStandardMaterial({ name: 'Roof', color: '#b9ad97', roughness: 0.95 }),
+    asphalt: new THREE.MeshStandardMaterial({ name: 'Asphalt', color: '#55575a', roughness: 0.95 }),
+    kerb: new THREE.MeshStandardMaterial({ name: 'Sidewalk', color: '#c9c2b4', roughness: 0.9 }),
+    cloth: new THREE.MeshStandardMaterial({ name: 'Cloth', color: '#ffffff', roughness: 0.9 }),
+    flower: new THREE.MeshStandardMaterial({ name: 'Flowers', color: '#ffffff', roughness: 0.8 }),
+    foliageVar: new THREE.MeshStandardMaterial({ name: 'FoliageVar', color: '#ffffff', roughness: 0.9 }),
   };
   return m;
 }
