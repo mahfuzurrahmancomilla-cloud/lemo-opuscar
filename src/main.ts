@@ -203,6 +203,13 @@ if (quality === 'high') {
   gtao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 1.5, scale: 1.1 });
   gtao.blendIntensity = 0.85;
   composer.addPass(gtao);
+  // cloud sprites are drawn as full quads in GTAO's depth/normal pre-pass; hide them there only
+  const aoRender = gtao.render.bind(gtao);
+  gtao.render = (...args: Parameters<GTAOPass['render']>) => {
+    clouds.forEach((c) => (c.visible = false));
+    aoRender(...args);
+    clouds.forEach((c) => (c.visible = true));
+  };
 }
 const outline = new OutlinePass(new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
 Object.assign(outline, { edgeStrength: 4, edgeThickness: 1.2, edgeGlow: 0.4, pulsePeriod: 0 });
