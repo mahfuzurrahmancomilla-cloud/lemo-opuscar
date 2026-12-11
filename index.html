@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sabeel Foundation Mosque Complex · 3D Model</title>
+    <meta name="description" content="Interactive conceptual 3D model of the Sabeel Foundation Mosque Complex: worship, education, research, community and humanitarian services on one campus." />
+    <meta name="theme-color" content="#03241b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23063b2c'/%3E%3Cg fill='none' stroke='%23d4b06a' stroke-width='2'%3E%3Crect x='11' y='11' width='18' height='18'/%3E%3Crect x='11' y='11' width='18' height='18' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='4.5'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@500&display=swap" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Interactive 3D model of the Sabeel Foundation Mosque Complex"></canvas>
+
+    <div id="loader" role="status"><div class="star" aria-hidden="true"></div><p>Building the complex…</p></div>
+
+    <header class="ui title">
+      <p class="eyebrow">Sabeel Foundation</p>
+      <h1>Mosque Complex</h1>
+      <p class="sub">A centre of faith, knowledge &amp; humanity · conceptual 3D model</p>
+    </header>
+
+    <span class="ui badge">Conceptual design · not a final approved plan</span>
+
+    <nav class="ui bar" aria-label="Viewer controls">
+      <div class="seg" role="group" aria-label="Light">
+        <button data-preset="day" aria-pressed="true">Day</button>
+        <button data-preset="golden">Golden hour</button>
+        <button data-preset="night">Night</button>
+      </div>
+      <div class="seg" role="group" aria-label="Views">
+        <button data-view="aerial">Aerial</button>
+        <button data-view="front">Approach</button>
+        <button data-view="courtyard">Courtyard</button>
+        <button data-view="garden">Garden</button>
+      </div>
+      <button id="tour" aria-pressed="false">▶ Tour</button>
+      <button id="labels" aria-pressed="false">Labels</button>
+      <a id="download" href="./model/sabeel-mosque-complex.glb" download>⬇ GLB</a>
+    </nav>
+
+    <aside id="panel" class="ui panel" hidden aria-live="polite">
+      <button id="close" aria-label="Close">×</button>
+      <p id="p-zone" class="zone"></p>
+      <h2 id="p-name"></h2>
+      <p id="p-bn" class="bn" lang="bn"></p>
+      <p id="p-text"></p>
+    </aside>
+
+    <div id="labels-layer" aria-hidden="true"></div>
+    <p class="ui hint">Drag to orbit · scroll or pinch to zoom · click a building</p>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
