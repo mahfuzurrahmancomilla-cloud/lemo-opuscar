@@ -23,4 +23,4 @@ Small Business Tips · Entrepreneur Books · Marketing Strategy · Personal Fina
 books for entrepreneurs, small business marketing, marketing strategy book, personal finance book, money management, asset management, procurement guide, business growth tips, startup advice, business PDF
 
 **Specs**
-1080×1920 (9:16), 30 s, H.264 + AAC, narrated by Adam. Cover image: `Entrepreneurs_Library_Cover.jpg`.
+1080×1920 (9:16), 46 s, H.264 + AAC, narrated by Adam. Pinterest allows video Pins up to 15 minutes, so 46 s is fine. Cover image: `Entrepreneurs_Library_Cover.jpg`.
