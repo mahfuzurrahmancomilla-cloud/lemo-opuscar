@@ -4,7 +4,7 @@
 Printable PDF Books for Kids & Grown-Ups | Instant Download | EVERPAGE
 
 **Description**
-Every page, a new chapter. 📚 Discover EVERPAGE: instant-download PDF books for the whole family. Kids' activity books and bedtime stories, Islamic Values textbooks (KG to Grade 5), logic puzzle books, cookbooks, travel guides and money guides for grown-ups. Read on any device and print as many copies as your family or classroom needs. Secure checkout on Gumroad.
+Every page, a new chapter. 📚 Discover EVERPAGE: instant-download PDF books for the whole family. Kids' activity books and bedtime stories, logic puzzle books, cookbooks, travel guides and money guides for grown-ups. Read on any device and print as many copies as your family or classroom needs. Secure checkout on Gumroad.
 
 👉 Shop now: https://everpage.zunshoe.com/
 
@@ -12,10 +12,10 @@ Every page, a new chapter. 📚 Discover EVERPAGE: instant-download PDF books fo
 https://everpage.zunshoe.com/
 
 **Suggested boards**
-Printable Activity Books for Kids · Islamic Books for Kids · Homeschool Printables · Puzzle Books · Digital Downloads
+Printable Activity Books for Kids · Homeschool Printables · Puzzle Books · Digital Downloads
 
 **Tags / keywords**
-printable activity book, kids activity pages, Islamic values for kids, Islamic studies homeschool, logic puzzle book, brain teasers for adults, digital PDF books, homeschool printables, kindergarten worksheets, instant download book
+printable activity book, kids activity pages, logic puzzle book, brain teasers for adults, digital PDF books, homeschool printables, kindergarten worksheets, instant download book
 
 **Upload tips**
 - Video: 1080×1920 (9:16), 34 s, H.264 + AAC. This meets Pinterest's video Pin specs.
