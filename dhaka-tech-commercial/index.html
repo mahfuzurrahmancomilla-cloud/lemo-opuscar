@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dhaka Tech Agency · 3D commercial</title>
+    <style>
+      @font-face { font-family: "Outfit"; src: url("./fonts/outfit-latin-600-normal.woff"); font-weight: 600; }
+      @font-face { font-family: "Outfit"; src: url("./fonts/outfit-latin-800-normal.woff"); font-weight: 800; }
+      @font-face { font-family: "Outfit"; src: url("./fonts/outfit-latin-900-normal.woff"); font-weight: 900; }
+      @font-face { font-family: "Manrope"; src: url("./fonts/manrope-latin-500-normal.woff"); font-weight: 500; }
+      @font-face { font-family: "Manrope"; src: url("./fonts/manrope-latin-700-normal.woff"); font-weight: 700; }
+      html, body { margin: 0; background: #000; overflow: hidden; }
+      #out { width: 100vw; height: auto; display: block; }
+    </style>
+    <script type="importmap">
+      { "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+      } }
+    </script>
+  </head>
+  <body>
+    <canvas id="out" width="1920" height="1080"></canvas>
+    <script type="module" src="./scene.js"></script>
+  </body>
+</html>
