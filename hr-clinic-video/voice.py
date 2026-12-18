@@ -2,6 +2,7 @@
 
   python voice.py synth   synthesise every line of script.txt with the Bangla male VITS model
                           (bangla-speech-processing/bangla_tts_male, MIT licence) into audio/raw/
+  python voice.py convert REF.wav [N]   convert audio/raw/ lines into the narrator's voice (OpenVoice v2) -> audio/vc/
   python voice.py mix     deepen each line (-2.5 semitones, same speed), add warmth and even loudness,
                           lay the lines out with pauses, and write audio/voice.wav + audio/timing.json
 
@@ -53,6 +54,17 @@ def synth(model_dir):
         print('line', i, len(parts), 'sentences', flush=True)
 
 
+def convert(ref, limit=None):
+    from TTS.api import TTS
+    vc = TTS('voice_conversion_models/multilingual/multi-dataset/openvoice_v2')
+    os.makedirs(os.path.join(AUD, 'vc'), exist_ok=True)
+    for i in range(len(lines()) if limit is None else limit):
+        dst = os.path.join(AUD, 'vc', f'{i:02d}.wav')
+        if not os.path.exists(dst):
+            vc.voice_conversion_to_file(source_wav=os.path.join(AUD, 'raw', f'{i:02d}.wav'), target_wav=ref, file_path=dst)
+            print('converted', i, flush=True)
+
+
 def read_wav(path):
     with wave.open(path) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768
@@ -63,10 +75,13 @@ def mix():
     os.makedirs(os.path.join(AUD, 'proc'), exist_ok=True)
     segs = []
     for i, (scene, _) in enumerate(lines()):
-        src, dst = os.path.join(AUD, 'raw', f'{i:02d}.wav'), os.path.join(AUD, 'proc', f'{i:02d}.wav')
+        vc = os.path.join(AUD, 'vc', f'{i:02d}.wav')
+        src = vc if os.path.exists(vc) else os.path.join(AUD, 'raw', f'{i:02d}.wav')
+        dst = os.path.join(AUD, 'proc', f'{i:02d}.wav')
+        pitch = PITCH  # converted lines keep the source pitch, so deepen them too (narrator ~110 Hz)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af',
-                        f'aresample={SR},rubberband=pitch={PITCH:.4f}:formant=preserved,'
-                        'highpass=f=60,equalizer=f=140:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.5:g=1.5,'
+                        f'aresample={SR},rubberband=pitch={pitch:.4f}:formant=preserved,'
+                        'highpass=f=60,equalizer=f=140:t=q:w=1:g=3,highshelf=f=3500:g=-3,'
                         'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
                         'acompressor=threshold=-18dB:ratio=3:attack=5:release=150',
                         '-ac', '1', '-ar', str(SR), dst], check=True)
@@ -95,5 +110,7 @@ def mix():
 if __name__ == '__main__':
     if sys.argv[1] == 'synth':
         synth(sys.argv[2])
+    elif sys.argv[1] == 'convert':
+        convert(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
     else:
         mix()
