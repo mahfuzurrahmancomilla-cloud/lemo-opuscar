@@ -14,9 +14,14 @@
 | 15–24 s | **Mission:** বাংলাদেশের উদ্যোক্তা ও ব্যবসায়ীদের জন্য · বাস্তবসম্মত ব্যবসার সমাধান · সহজ বাংলায়, with three steps: DIAGNOSE → SOLVE → GROW |
 | 24–32 s | **Six series**, each card popping in as its name is spoken: Procurement, Accounting, HR, Marketing, Tech, Legal Compliance |
 | 32–40 s | **Call to action:** a cursor clicks SUBSCRIBE and the bell rings. A comment is typed (আমার সমস্যা: ক্যাশ ফ্লো ম্যানেজ করতে পারছি না…) and the channel replies. |
-| 40–45 s | **End card:** logo, DIAGNOSE · SOLVE · GROW, সাবস্ক্রাইব করুন / কমেন্টে জানান, youtube.com/@BusinessClinicBD |
+| 40–45 s | **End card:** logo, then DIAGNOSE. SOLVE. GROW. slamming in word by word as they are spoken, সাবস্ক্রাইব করুন / কমেন্টে জানান, youtube.com/@BusinessClinicBD |
 
-**Narration:** your script word for word, voiced by an AI male Bangla voice (bangla_tts_male, MIT licence). English terms are spoken in Bangla script (বিজনেস ক্লিনিক বিডি, প্রকিউরমেন্ট…) for correct pronunciation.
+**Narration (v2):** a deep Bangladeshi (Dhaka-standard) male voice. It is generated with IndicF5_Bangladeshi (an F5-TTS model fine-tuned on Bangladeshi speech, MIT licence), cloned from the timbre of the Speechma "Adam Bengali" sample you supplied, then lowered about 1.5 semitones with chest warmth, presence EQ, a de-esser and broadcast compression.
+- The script is word for word, with natural pauses after the questions.
+- "স্বাগতম! বিজনেস ক্লিনিক বিডি-তে!" is its own lifted line.
+- It closes on the tagline "Diagnose. Solve. Grow." spoken word by word, with an impact under each word and each word slamming in on screen.
+- Each line was checked by transcribing it back with Whisper; the weakest takes were regenerated.
+- `Business_Clinic_BD_Voiceover.mp3` is the full mixed soundtrack (voice, music and effects), if you want to reuse it.
 
 **Sound:** heart-monitor beeps locked to each heartbeat, alarms, a flatline, an impact at the reveal, a modern corporate beat, pops for the series cards, a subscribe click, a bell, typing and a notification.
 
