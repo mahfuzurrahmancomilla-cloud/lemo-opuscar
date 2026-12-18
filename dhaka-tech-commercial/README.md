@@ -18,9 +18,19 @@ A 30-second, 1920×1080, 30 fps 3D motion commercial for **Dhaka Tech Agency**, 
 
 The services and prices are the starting prices listed on the agency website. The times on the globe are correct for 9:00 AM in Dhaka in winter (UTC+6 → GMT and EST).
 
-## Soundtrack
+## Voiceover (no music)
 
-`music.py` synthesises an original 120 BPM track in A minor from scratch with numpy: a pad, a pluck arpeggio, sub bass, drums, a whoosh into each cut, and a riser that ends in an impact on the logo. It contains no samples or licensed audio. Every scene cut falls on a beat.
+An American male voice ("Brian", generated with vidIQ) reads one line per scene. The audio has no music.
+
+| Starts | Line |
+| --- | --- |
+| 0.7 s | Your business deserves a digital team that's always on. |
+| 5.15 s | Based in Dhaka, working for the US and UK. Your night is our working day. |
+| 11.05 s | Video editing, social media, Meta ads, websites, content and reports. Everything your business needs online, in one team. *(played 10% faster to fit the scene)* |
+| 19.6 s | Pay per job from five dollars, or monthly from forty. No surprises. |
+| 25.2 s | Dhaka Tech Agency. Get your free quote on WhatsApp today. |
+
+The five recorded lines are in `voiceover/`. The mix is loudness-normalised to -16 LUFS.
 
 ## Rebuild
 
@@ -29,15 +39,15 @@ npm install
 ```
 
 ```bash
-python3 music.py
-```
-
-```bash
 node render.mjs
 ```
 
 ```bash
-ffmpeg -y -i build/video.mp4 -i build/music.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart dhaka-tech-agency-commercial.mp4
+ffmpeg -y -i voiceover/line0.mp3 -i voiceover/line1.mp3 -i voiceover/line2.mp3 -i voiceover/line3.mp3 -i voiceover/line4.mp3 -filter_complex "[0]aresample=48000,adelay=700:all=1[a0];[1]aresample=48000,adelay=5150:all=1[a1];[2]aresample=48000,atempo=1.10,adelay=11050:all=1[a2];[3]aresample=48000,atempo=1.03,adelay=19600:all=1[a3];[4]aresample=48000,adelay=25200:all=1[a4];[a0][a1][a2][a3][a4]amix=inputs=5:normalize=0,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-16:TP=-1.5:LRA=7,apad,atrim=0:30[out]" -map "[out]" -ar 48000 build/voiceover-mix.wav
+```
+
+```bash
+ffmpeg -y -i build/video.mp4 -i build/voiceover-mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart dhaka-tech-agency-commercial.mp4
 ```
 
 - `node render.mjs --stills 4,10,16,22,28` writes review stills to `build/stills/`.
@@ -50,7 +60,7 @@ ffmpeg -y -i build/video.mp4 -i build/music.wav -c:v copy -c:a aac -b:a 192k -sh
 scene.js          the whole commercial: 5 Three.js scenes + 2D text overlay, driven by time
 index.html        page shell (fonts, import map)
 render.mjs        headless Chromium -> ffmpeg frame renderer
-music.py          soundtrack synthesiser
+voiceover/        the five voiceover lines (MP3)
 fonts/            Outfit + Manrope (SIL Open Font License, via Fontsource) and the 3D typeface made from Outfit
 tools/make-typeface.mjs   converts a font into a Three.js typeface
 ```
