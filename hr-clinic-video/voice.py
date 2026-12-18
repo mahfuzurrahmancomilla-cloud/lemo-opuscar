@@ -16,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUD = os.path.join(HERE, 'audio')
 SR = 48000
-PITCH = 2 ** (-2.5 / 12)          # deeper voice, tempo unchanged
+PITCH = 2 ** (-1.0 / 12)          # slightly deeper, still crisp (bigger shifts blur Bangla consonants)
 LEAD, GAP, SCENE_GAP, TAIL = 0.8, 0.42, 1.1, 4.5
 
 
