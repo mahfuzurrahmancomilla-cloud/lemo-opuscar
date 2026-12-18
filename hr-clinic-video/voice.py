@@ -35,13 +35,22 @@ def synth(model_dir):
         syn.tts_model.length_scale = 1.06   # a touch slower, more authoritative
     except Exception:
         pass
+    import re
     os.makedirs(os.path.join(AUD, 'raw'), exist_ok=True)
+    sr = syn.output_sample_rate
     for i, (_, text) in enumerate(lines()):
         path = os.path.join(AUD, 'raw', f'{i:02d}.wav')
         if os.path.exists(path):
             continue
-        syn.save_wav(syn.tts(text), path)
-        print('line', i, 'done', flush=True)
+        # one sentence at a time: the model can drop later sentences of a long input
+        parts = [p.strip() for p in re.findall(r'[^।?!;]+[।?!;]?', text) if p.strip(' ।?!;,:')]
+        wav = []
+        for j, part in enumerate(parts):
+            if j:
+                wav += [0.0] * int(sr * 0.22)
+            wav += list(syn.tts(part))
+        syn.save_wav(wav, path)
+        print('line', i, len(parts), 'sentences', flush=True)
 
 
 def read_wav(path):
