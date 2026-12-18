@@ -3,6 +3,8 @@
   python voice.py synth   synthesise every line of script.txt with the Bangla male VITS model
                           (bangla-speech-processing/bangla_tts_male, MIT licence) into audio/raw/
   python voice.py convert REF.wav [N]   convert audio/raw/ lines into the narrator's voice (OpenVoice v2) -> audio/vc/
+  python voice.py google [VOICE]   clear native Bangla voice from Google Cloud Text-to-Speech -> audio/google/
+                          (the API key is added by the environment's network secret for texttospeech.googleapis.com)
   python voice.py mix     deepen each line (-2.5 semitones, same speed), add warmth and even loudness,
                           lay the lines out with pauses, and write audio/voice.wav + audio/timing.json
 
@@ -65,6 +67,42 @@ def convert(ref, limit=None):
             print('converted', i, flush=True)
 
 
+GOOGLE_PREF = ['bn-IN-Chirp3-HD-Charon', 'bn-IN-Chirp3-HD-Iapetus', 'bn-IN-Chirp3-HD-Orus', 'bn-IN-Chirp3-HD-Algenib',
+               'bn-IN-Wavenet-B', 'bn-IN-Standard-B']
+
+
+def _gcall(path, body=None):
+    import ssl, urllib.request
+    cafile = os.environ.get('SSL_CERT_FILE') or ('/root/.ccr/ca-bundle.crt' if os.path.exists('/root/.ccr/ca-bundle.crt') else None)
+    ctx = ssl.create_default_context(cafile=cafile)
+    req = urllib.request.Request('https://texttospeech.googleapis.com/v1/' + path,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Content-Type': 'application/json; charset=utf-8'})
+    with urllib.request.urlopen(req, context=ctx, timeout=120) as r:
+        return json.loads(r.read())
+
+
+def google(voice=None, limit=None):
+    import base64
+    if not voice:
+        names = {v['name'] for v in _gcall('voices?languageCode=bn-IN')['voices']}
+        voice = next(v for v in GOOGLE_PREF if v in names)
+    print('voice', voice, flush=True)
+    out = os.path.join(AUD, 'google'); os.makedirs(out, exist_ok=True)
+    for i, (_, text) in enumerate(lines()[:limit]):
+        dst = os.path.join(out, f'{i:02d}.wav')
+        if os.path.exists(dst):
+            continue
+        body = {'input': {'text': text}, 'voice': {'languageCode': 'bn-IN', 'name': voice},
+                'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': 0.94}}
+        try:
+            res = _gcall('text:synthesize', body)
+        except Exception:
+            body['audioConfig'].pop('speakingRate'); res = _gcall('text:synthesize', body)
+        open(dst, 'wb').write(base64.b64decode(res['audioContent']))
+        print('line', i, flush=True)
+
+
 def read_wav(path):
     with wave.open(path) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768
@@ -75,13 +113,15 @@ def mix():
     os.makedirs(os.path.join(AUD, 'proc'), exist_ok=True)
     segs = []
     for i, (scene, _) in enumerate(lines()):
-        vc = os.path.join(AUD, 'vc', f'{i:02d}.wav')
-        src = vc if os.path.exists(vc) else os.path.join(AUD, 'raw', f'{i:02d}.wav')
+        gg, vc = os.path.join(AUD, 'google', f'{i:02d}.wav'), os.path.join(AUD, 'vc', f'{i:02d}.wav')
         dst = os.path.join(AUD, 'proc', f'{i:02d}.wav')
-        pitch = PITCH  # converted lines keep the source pitch, so deepen them too (narrator ~110 Hz)
+        if os.path.exists(gg):   # clear studio voice: keep it natural, only a little warmth
+            src, colour = gg, 'highpass=f=60,equalizer=f=150:t=q:w=1:g=2,'
+        else:                    # open-source voice: deepen it
+            src = vc if os.path.exists(vc) else os.path.join(AUD, 'raw', f'{i:02d}.wav')
+            colour = f'rubberband=pitch={PITCH:.4f}:formant=preserved,highpass=f=60,equalizer=f=140:t=q:w=1:g=3,highshelf=f=3500:g=-3,'
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af',
-                        f'aresample={SR},rubberband=pitch={pitch:.4f}:formant=preserved,'
-                        'highpass=f=60,equalizer=f=140:t=q:w=1:g=3,highshelf=f=3500:g=-3,'
+                        f'aresample={SR},' + colour +
                         'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
                         'acompressor=threshold=-18dB:ratio=3:attack=5:release=150',
                         '-ac', '1', '-ar', str(SR), dst], check=True)
@@ -110,6 +150,8 @@ def mix():
 if __name__ == '__main__':
     if sys.argv[1] == 'synth':
         synth(sys.argv[2])
+    elif sys.argv[1] == 'google':
+        google(sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '-' else None, int(sys.argv[3]) if len(sys.argv) > 3 else None)
     elif sys.argv[1] == 'convert':
         convert(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
     else:
