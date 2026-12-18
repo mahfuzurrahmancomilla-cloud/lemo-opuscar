@@ -2,3 +2,4 @@ node_modules
 build
 audio/*.wav
 audio/**/*.wav
+*.mp4
