@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url("AnekBangla%5Bwdth,wght%5D.ttf");font-weight:100 900;font-stretch:75% 100%}
+@font-face{font-family:Inter;src:url("Inter%5Bopsz,wght%5D.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#040914}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:Anek;color:#fff;background:linear-gradient(160deg,#0a1630,#040914)}
+.photo{position:absolute;right:0;top:0;width:944px;height:720px;background:url(man.png) center/cover;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 22%,#000 45%);filter:brightness(1.18) saturate(.95) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(0deg,rgba(4,9,20,.75),transparent 35%),radial-gradient(500px 420px at 62% 45%,transparent 40%,rgba(120,0,10,.22) 100%)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 170px 50px rgba(0,0,0,.8)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.brand{position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:12px;font:700 17px/1 Inter;letter-spacing:.22em;color:#e9edf5}
+.brand b{width:34px;height:34px;border-radius:50%;background:#f3e6c8;color:#0a1630;display:grid;place-items:center;font:800 19px Inter;letter-spacing:0}
+.brand span{color:#f5b82e}
+.h1{position:absolute;left:48px;top:108px;font-weight:800;font-stretch:86%;line-height:1}
+.h1 .a{font-size:84px;color:#f6f7fb;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.h1 .a em{font-style:normal;color:#f7b928}
+.h1 .b{font-size:136px;margin-top:14px;background:linear-gradient(180deg,#ff8a7a,#ff3b3b 55%,#c4161c);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 0 rgba(0,0,0,.4)) drop-shadow(0 0 40px rgba(255,59,59,.35))}
+.row{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:20px}
+.num{width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#ffd567,#f2a91c);display:grid;place-items:center;color:#0b1734;font:800 98px/1 Anek;padding-top:12px;
+ box-shadow:0 14px 36px rgba(242,169,28,.4),inset 0 -6px 0 rgba(0,0,0,.15)}
+.row .s{font-size:40px;font-weight:700;color:#dfe6f3;line-height:1.05}
+.row .l{font-size:58px;font-weight:800;line-height:1.05}.row .l em{font-style:normal;color:#f7b928}
+/* license doc */
+.doc{position:absolute;left:1010px;top:360px;width:250px;background:#f7f3e8;border-radius:10px;color:#1a2540;transform:rotate(-6deg);
+ box-shadow:0 30px 60px rgba(0,0,0,.7);overflow:hidden}
+.doc .hd{background:#0f2a5c;color:#fff;padding:10px 14px 8px;font:800 15px Inter;letter-spacing:.12em;display:flex;justify-content:space-between}
+.doc .hd small{font:700 18px Anek;letter-spacing:0;color:#f5b82e}
+.doc .r{margin:10px 14px 0;height:26px;border-radius:4px;background:#e2dccb;display:flex;align-items:center;padding:0 8px;font:700 17px Anek;color:#56607a}
+.doc .r.bad{background:#ffd5d5;color:#c4161c}
+.doc .ft{height:16px}
+.stamp{position:absolute;left:1028px;top:470px;font:800 44px/1 Anek;color:#e8202a;border:5px solid #e8202a;border-radius:10px;padding:6px 16px 2px;transform:rotate(-18deg);
+ background:rgba(255,255,255,.1);text-shadow:0 0 1px #e8202a;mix-blend-mode:multiply}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 18px 8px 10px;border-radius:14px;background:rgba(10,24,52,.9);border:2px solid rgba(255,80,80,.75);
+ font-weight:700;font-size:30px;font-family:Anek,Inter;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.chip i{width:40px;height:40px;border-radius:10px;background:#e8302f;display:grid;place-items:center;font:900 26px Inter;font-style:normal}
+.c1{left:1040px;top:84px;transform:rotate(4deg)}
+.c2{left:700px;top:540px;transform:rotate(-3deg)}
+</style></head><body><div class="t">
+<div class="photo"></div>
+<div class="chip c1"><i>?</i>VAT / BIN</div>
+<div class="chip c2"><i>!</i>রিটার্ন জমা হয়নি</div>
+<div class="doc"><div class="hd">TRADE LICENSE <small>ট্রেড লাইসেন্স</small></div>
+ <div class="r">ব্যবসার নাম</div><div class="r bad">ঠিকানা ভুল</div><div class="r bad">ব্যবসার ধরন ভুল</div><div class="r">মেয়াদ</div><div class="ft"></div></div>
+<div class="stamp">জরিমানা!</div>
+<div class="vig"></div>
+<div class="brand"><b>B</b>BUSINESS CLINIC <span>BD</span><em style="font-style:normal;margin-left:6px;padding:6px 10px 5px;border-radius:6px;background:#e8302f;color:#fff;font-size:13px;letter-spacing:.18em">LEGAL</em></div>
+<div class="h1"><div class="a"><em>ট্রেড লাইসেন্স</em> ও ভ্যাট</div><div class="b">ব্যবসা ডোবায়!</div></div>
+<div class="row"><div class="num">৩</div><div><div class="s">যে ভুল অনেক</div><div class="l"><em>মালিক</em> করেন</div></div></div>
+<div class="grain"></div></div></body></html>
