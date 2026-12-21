@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url("AnekBangla%5Bwdth,wght%5D.ttf");font-weight:100 900;font-stretch:75% 100%}
+@font-face{font-family:Inter;src:url("Inter%5Bopsz,wght%5D.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#040914}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:Anek,Inter;color:#fff;
+ background:radial-gradient(560px 460px at 920px 400px,rgba(62,230,160,.16),transparent 70%),radial-gradient(900px 650px at 80% 35%,#123060,transparent 65%),linear-gradient(160deg,#081329,#040914)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 170px 50px rgba(0,0,0,.8);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.brand{position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:12px;font:700 17px/1 Inter;letter-spacing:.22em;color:#e9edf5}
+.brand b{width:34px;height:34px;border-radius:50%;background:#f3e6c8;color:#0a1630;display:grid;place-items:center;font:800 19px Inter;letter-spacing:0}
+.brand span{color:#f5b82e}
+.h1{position:absolute;left:48px;top:104px;font-weight:800;font-stretch:86%;line-height:1;font-family:Anek}
+.h1 .a{font-size:100px;color:#f6f7fb;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.h1 .b{font:900 124px/1 Inter;letter-spacing:-.04em;margin-top:22px;background:linear-gradient(180deg,#ffe08a,#f7b928 55%,#d88a0c);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 0 rgba(0,0,0,.35)) drop-shadow(0 0 40px rgba(247,185,40,.35))}
+.row{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:20px;font-family:Anek}
+.num{width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#ffd567,#f2a91c);display:grid;place-items:center;color:#0b1734;font:800 98px/1 Anek;padding-top:12px;
+ box-shadow:0 14px 36px rgba(242,169,28,.4),inset 0 -6px 0 rgba(0,0,0,.15)}
+.row .s{font-size:40px;font-weight:700;color:#dfe6f3;line-height:1.05}
+.row .l{font-size:58px;font-weight:800;line-height:1.05}.row .l em{font-style:normal;color:#3ee6a0}
+/* laptop */
+.lap{position:absolute;left:690px;top:250px;width:440px}
+.lid{height:280px;border-radius:16px 16px 4px 4px;background:#0b0f16;padding:12px;box-shadow:0 0 0 2px #2a3446,0 0 70px rgba(62,230,160,.25)}
+.scr{height:100%;border-radius:8px;background:linear-gradient(160deg,#10233f,#0a1528);padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:56px 1fr;gap:9px}
+.kpi{border-radius:8px;background:rgba(255,255,255,.06);padding:8px 10px}
+.kpi small{display:block;font:700 9px Inter;letter-spacing:.12em;color:#8fa6cc}
+.kpi b{font:800 23px Anek;color:#3ee6a0}
+.ch{grid-column:1/3;border-radius:8px;background:rgba(255,255,255,.05);display:flex;align-items:flex-end;gap:7px;padding:12px}
+.ch i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#f7b928,#b57a12)}
+.dn{border-radius:8px;background:rgba(255,255,255,.05);display:grid;place-items:center}
+.base{height:16px;margin:0 -34px;border-radius:2px 2px 14px 14px;background:linear-gradient(#c7cfdc,#7d879a);box-shadow:0 30px 50px rgba(0,0,0,.7)}
+/* app icons */
+.app{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px}
+.app i{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;font-style:normal;font-family:"Noto Color Emoji";font-size:50px;
+ box-shadow:0 18px 36px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.2)}
+.app span{font:700 18px Inter;padding:5px 12px 4px;border-radius:999px;background:rgba(8,18,38,.92);border:1px solid rgba(255,255,255,.15);white-space:nowrap}
+.emoji{position:absolute;font-family:"Noto Color Emoji";line-height:1;filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+svg.lines{position:absolute;inset:0}
+</style></head><body><div class="t">
+<svg class="lines" width="1280" height="720" fill="none" stroke="#3ee6a0" stroke-width="2.5" stroke-dasharray="4 8" opacity=".55">
+ <path d="M700 200 Q760 260 790 300"/><path d="M905 170 L910 250"/><path d="M1120 220 Q1080 260 1040 300"/><path d="M650 520 Q690 500 720 470"/><path d="M1160 420 L1132 420"/>
+</svg>
+<div class="lap"><div class="lid"><div class="scr">
+ <div class="kpi"><small>SALES</small><b>৳৫,০০,০০০</b></div>
+ <div class="kpi"><small>STOCK</small><b style="color:#f7b928">৭০</b></div>
+ <div class="kpi"><small>CUSTOMERS</small><b style="color:#5cb8ff">১২০</b></div>
+ <div class="ch"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%;background:linear-gradient(#3ee6a0,#10a768)"></i></div>
+ <div class="dn"><svg width="80" height="80" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#24395e" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#3ee6a0" stroke-width="6" stroke-dasharray="65 35" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f7b928" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="60"/></svg></div>
+</div></div><div class="base"></div></div>
+
+<div class="app" style="left:615px;top:110px"><i style="background:linear-gradient(145deg,#4be3a4,#0f9e64)">🧾</i><span>Accounting</span></div>
+<div class="app" style="left:858px;top:56px"><i style="background:linear-gradient(145deg,#ffcb57,#e08a0c)">📦</i><span>Inventory</span></div>
+<div class="app" style="left:1110px;top:110px"><i style="background:linear-gradient(145deg,#ff7a9a,#d8305a)">🤝</i><span>CRM</span></div>
+<div class="app" style="left:560px;top:520px"><i style="background:linear-gradient(145deg,#6aa8ff,#2559d6)">💰</i><span>HR & Payroll</span></div>
+<div class="app" style="left:1158px;top:380px"><i style="background:linear-gradient(145deg,#b48cff,#6b3fd6)">✅</i><span>Task</span></div>
+
+<div class="emoji" style="left:1080px;top:550px;font-size:130px;transform:rotate(-10deg)">😮</div>
+<div class="vig"></div>
+<div class="brand"><b>B</b>BUSINESS CLINIC <span>BD</span></div>
+<div class="h1"><div class="a">ছোট ব্যবসার</div><div class="b">Software</div></div>
+<div class="row"><div class="num">৫</div><div><div class="s">প্রয়োজনীয় টুল</div><div class="l"><em>জানেন</em> কি?</div></div></div>
+<div class="grain"></div></div></body></html>
