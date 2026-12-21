@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url("AnekBangla%5Bwdth,wght%5D.ttf");font-weight:100 900;font-stretch:75% 100%}
+@font-face{font-family:Inter;src:url("Inter%5Bopsz,wght%5D.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#040914}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:Anek;color:#fff;
+ background:radial-gradient(520px 480px at 930px 330px,rgba(70,200,140,.18),transparent 70%),
+ radial-gradient(900px 650px at 80% 35%,#123060,transparent 65%),linear-gradient(160deg,#081329,#040914)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 170px 50px rgba(0,0,0,.8)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.brand{position:absolute;left:56px;top:46px;display:flex;align-items:center;gap:12px;font:700 17px/1 Inter;letter-spacing:.22em;color:#e9edf5}
+.brand b{width:34px;height:34px;border-radius:50%;background:#f3e6c8;color:#0a1630;display:grid;place-items:center;font:800 19px Inter;letter-spacing:0}
+.brand span{color:#f5b82e}
+.h1{position:absolute;left:48px;top:104px;font-weight:800;font-stretch:86%;line-height:1}
+.h1 .a{font-size:96px;color:#f6f7fb;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.h1 .b{font-size:132px;margin-top:10px;background:linear-gradient(180deg,#ffe08a,#f7b928 55%,#d88a0c);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 8px 0 rgba(0,0,0,.35)) drop-shadow(0 0 40px rgba(247,185,40,.35))}
+.row{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:20px}
+.num{width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#ffd567,#f2a91c);display:grid;place-items:center;color:#0b1734;font:800 98px/1 Anek;padding-top:12px;
+ box-shadow:0 14px 36px rgba(242,169,28,.4),inset 0 -6px 0 rgba(0,0,0,.15)}
+.row .s{font-size:40px;font-weight:700;color:#dfe6f3;line-height:1.05}
+.row .l{font-size:58px;font-weight:800;line-height:1.05}.row .l em{font-style:normal;color:#3ee6a0}
+.q{position:absolute;left:1120px;top:120px;font:900 120px/1 Inter;color:#f5b82e;transform:rotate(12deg);text-shadow:0 0 40px rgba(245,184,46,.5),0 8px 0 rgba(0,0,0,.4)}
+</style></head><body><div class="t">
+<svg style="position:absolute;inset:0" width="1280" height="720">
+<defs>
+ <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#1d3b6e"/><stop offset="1" stop-color="#132a52"/></linearGradient>
+ <linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c7a92"/><stop offset="1" stop-color="#3a455a"/></linearGradient>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#f5b82e"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="sh"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".6"/></filter>
+ <clipPath id="lens"><circle cx="1080" cy="600" r="74"/></clipPath>
+ <g id="floor">
+  <rect x="0" y="0" width="260" height="90" fill="url(#wall)" stroke="#2f5592" stroke-width="2"/>
+  <rect x="22" y="22" width="44" height="48" rx="4" fill="url(#win)"/><rect x="86" y="22" width="44" height="48" rx="4" fill="url(#win)" opacity=".55"/>
+  <rect x="150" y="22" width="44" height="48" rx="4" fill="url(#win)"/><rect x="214" y="22" width="30" height="48" rx="4" fill="url(#win)" opacity=".4"/>
+ </g>
+</defs>
+<!-- skyline -->
+<g fill="#0d2148" opacity=".9">
+ <rect x="640" y="330" width="60" height="300"/><rect x="705" y="260" width="50" height="370"/><rect x="1140" y="300" width="70" height="330"/><rect x="1215" y="360" width="70" height="270"/>
+</g>
+<g fill="#1f3d72" opacity=".6"><rect x="650" y="350" width="10" height="12"/><rect x="675" y="380" width="10" height="12"/><rect x="715" y="290" width="10" height="12"/><rect x="735" y="330" width="10" height="12"/><rect x="1155" y="330" width="10" height="12"/><rect x="1185" y="370" width="10" height="12"/><rect x="1230" y="390" width="10" height="12"/></g>
+<!-- ground glow -->
+<ellipse cx="930" cy="640" rx="300" ry="26" fill="#000" opacity=".5"/>
+<!-- foundation slab -->
+<g filter="url(#sh)">
+ <rect x="760" y="560" width="350" height="56" rx="6" fill="url(#slab)"/>
+ <path d="M1040 560 L1030 575 L1046 584 L1032 598 L1044 616" fill="none" stroke="#ff3b3b" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+ <path d="M1046 584 L1066 590" fill="none" stroke="#ff3b3b" stroke-width="3" filter="url(#glow)"/>
+ <path d="M880 560 L872 578 L884 592" fill="none" stroke="#ff3b3b" stroke-width="3" opacity=".8" filter="url(#glow)"/>
+ <polygon points="1112,600 1124,606 1118,616" fill="#5a6780"/><polygon points="1120,626 1130,630 1124,640" fill="#5a6780"/>
+</g>
+<!-- leaning tower -->
+<g transform="rotate(5 900 560)" filter="url(#sh)">
+ <!-- ghost future floors -->
+ <rect x="800" y="110" width="260" height="90" fill="none" stroke="#3ee6a0" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>
+ <rect x="800" y="200" width="260" height="90" fill="none" stroke="#3ee6a0" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/>
+ <use href="#floor" x="800" y="290"/>
+ <use href="#floor" x="800" y="380"/>
+ <!-- ground shop floor -->
+ <rect x="800" y="470" width="260" height="90" fill="#0f2246" stroke="#2f5592" stroke-width="2"/>
+ <path d="M792 470 L1068 470 L1060 500 L800 500 Z" fill="#f5b82e"/>
+ <path d="M800 500 q16 14 32 0 q16 14 32 0 q16 14 32 0 q16 14 32 0 q16 14 32 0 q16 14 32 0 q16 14 32 0 q16 14 32 0" fill="#f5b82e"/>
+ <rect x="830" y="512" width="80" height="48" fill="url(#win)" opacity=".9"/>
+ <rect x="960" y="512" width="60" height="48" fill="#24477e"/>
+ <text x="930" y="492" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#0b1734" letter-spacing="4">SHOP</text>
+</g>
+<!-- magnifier -->
+<g>
+ <circle cx="1080" cy="600" r="74" fill="#0a1426"/>
+ <g clip-path="url(#lens)">
+  <rect x="990" y="560" width="200" height="140" fill="#5a6780"/>
+  <rect x="990" y="520" width="200" height="40" fill="#0f2246"/>
+  <path d="M1076 560 L1056 590 L1088 606 L1060 634 L1084 676" fill="none" stroke="#ff3b3b" stroke-width="10" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M1088 606 L1130 618 L1150 610" fill="none" stroke="#ff3b3b" stroke-width="6" filter="url(#glow)"/>
+  <ellipse cx="1055" cy="570" rx="40" ry="18" fill="#fff" opacity=".12"/>
+ </g>
+ <circle cx="1080" cy="600" r="74" fill="none" stroke="#e8edf5" stroke-width="10"/>
+ <circle cx="1080" cy="600" r="80" fill="none" stroke="#9aa6ba" stroke-width="3"/>
+ <path d="M1134 654 L1196 716" stroke="#c99a3c" stroke-width="22" stroke-linecap="round"/>
+</g>
+</svg>
+<div class="q">?</div>
+<div class="vig"></div>
+<div class="brand"><b>B</b>BUSINESS CLINIC <span>BD</span></div>
+<div class="h1"><div class="a">ব্যবসা বড় করবেন?</div><div class="b">আগে ভিত দেখুন</div></div>
+<div class="row"><div class="num">৫</div><div><div class="s">যে বিষয় আগে</div><div class="l"><em>নিশ্চিত</em> করুন</div></div></div>
+<div class="grain"></div></div></body></html>
