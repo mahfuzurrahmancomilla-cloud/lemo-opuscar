@@ -1,0 +1,4424 @@
+[
+ {
+  "slug": "woven-knot-clutch",
+  "name": "Woven Knot Clutch",
+  "category": "ladies-bags",
+  "type": "Clutch",
+  "price": 2099,
+  "description": "A long, structured flap clutch in an all-over woven texture, closed with a sculpted gold-tone knot. Carry it by the slim top handle or wear it on the buckled strap.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1b1a1a"
+   },
+   {
+    "color": "Burgundy",
+    "hex": "#5e1626"
+   },
+   {
+    "color": "Coffee",
+    "hex": "#33211f"
+   },
+   {
+    "color": "Forest",
+    "hex": "#17412f"
+   },
+   {
+    "color": "Tan",
+    "hex": "#9a4b20"
+   },
+   {
+    "color": "Sky blue",
+    "hex": "#7f97a3"
+   },
+   {
+    "color": "Grey",
+    "hex": "#6f6e72"
+   },
+   {
+    "color": "Silver",
+    "hex": "#c9c9c6"
+   },
+   {
+    "color": "Gold",
+    "hex": "#cfa03c"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/woven-knot-clutch-1.webp",
+    "color": "Black",
+    "alt": "Woven Knot Clutch in black",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-2.webp",
+    "color": "Black",
+    "alt": "Woven Knot Clutch in black",
+    "width": 1027,
+    "height": 780,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-knot-clutch-3.webp",
+    "color": "Burgundy",
+    "alt": "Woven Knot Clutch in burgundy",
+    "width": 600,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-4.webp",
+    "color": "Burgundy",
+    "alt": "Woven Knot Clutch in burgundy",
+    "width": 748,
+    "height": 678,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-knot-clutch-5.webp",
+    "color": "Coffee",
+    "alt": "Woven Knot Clutch in coffee",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-6.webp",
+    "color": "Forest",
+    "alt": "Woven Knot Clutch in forest",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-7.webp",
+    "color": "Tan",
+    "alt": "Woven Knot Clutch in tan",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-8.webp",
+    "color": "Sky blue",
+    "alt": "Woven Knot Clutch in sky blue",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-9.webp",
+    "color": "Grey",
+    "alt": "Woven Knot Clutch in grey",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-10.webp",
+    "color": "Silver",
+    "alt": "Woven Knot Clutch in silver",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/woven-knot-clutch-11.webp",
+    "color": "Gold",
+    "alt": "Woven Knot Clutch in gold",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   }
+  ],
+  "featured": true,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "emerald-lattice-three-piece",
+  "name": "Emerald Lattice Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "An emerald three piece with a fine lattice pattern, a deep floral border, black tassel ties and a printed dupatta.",
+  "colors": [
+   {
+    "color": "Emerald",
+    "hex": "#2f6f60"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/emerald-lattice-three-piece-1.webp",
+    "color": "Emerald",
+    "alt": "Emerald Lattice Three Piece in emerald",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/emerald-lattice-three-piece-2.webp",
+    "color": "Emerald",
+    "alt": "Emerald Lattice Three Piece in emerald",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/emerald-lattice-three-piece-3.webp",
+    "color": "Emerald",
+    "alt": "Emerald Lattice Three Piece in emerald",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "textured-panjabi",
+  "name": "Textured Panjabi",
+  "category": "mens-panjabi",
+  "type": "Panjabi",
+  "price": 2499,
+  "description": "A long, straight-cut panjabi in a textured fabric with a band collar, four-button placket and clean finished cuffs.",
+  "colors": [
+   {
+    "color": "Rosewood",
+    "hex": "#7a4a48"
+   },
+   {
+    "color": "Charcoal",
+    "hex": "#2c2a2a"
+   },
+   {
+    "color": "Plum",
+    "hex": "#4a2745"
+   },
+   {
+    "color": "Silver grey",
+    "hex": "#a5a5aa"
+   },
+   {
+    "color": "White",
+    "hex": "#e5e2f0"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "images": [
+   {
+    "url": "/products/textured-panjabi-1.webp",
+    "color": "Rosewood",
+    "alt": "Textured Panjabi in rosewood",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-2.webp",
+    "color": "Rosewood",
+    "alt": "Textured Panjabi in rosewood",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-3.webp",
+    "color": "Rosewood",
+    "alt": "Textured Panjabi in rosewood",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-4.webp",
+    "color": "Charcoal",
+    "alt": "Textured Panjabi in charcoal",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-5.webp",
+    "color": "Charcoal",
+    "alt": "Textured Panjabi in charcoal",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-6.webp",
+    "color": "Charcoal",
+    "alt": "Textured Panjabi in charcoal",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-7.webp",
+    "color": "Plum",
+    "alt": "Textured Panjabi in plum",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-8.webp",
+    "color": "Plum",
+    "alt": "Textured Panjabi in plum",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-9.webp",
+    "color": "Plum",
+    "alt": "Textured Panjabi in plum",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-10.webp",
+    "color": "Silver grey",
+    "alt": "Textured Panjabi in silver grey",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-11.webp",
+    "color": "Silver grey",
+    "alt": "Textured Panjabi in silver grey",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-12.webp",
+    "color": "Silver grey",
+    "alt": "Textured Panjabi in silver grey",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-13.webp",
+    "color": "White",
+    "alt": "Textured Panjabi in white",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-14.webp",
+    "color": "White",
+    "alt": "Textured Panjabi in white",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/textured-panjabi-15.webp",
+    "color": "White",
+    "alt": "Textured Panjabi in white",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "side-zip-loafer",
+  "name": "Side-Zip Loafer",
+  "category": "mens-shoes",
+  "type": "Loafer",
+  "price": 1320,
+  "description": "A moccasin-stitched loafer with crinkled fabric panels, a toe cap and a side zip for an easy fit.",
+  "colors": [
+   {
+    "color": "Brown",
+    "hex": "#4c382b"
+   },
+   {
+    "color": "Black",
+    "hex": "#26282b"
+   },
+   {
+    "color": "Grey",
+    "hex": "#4f4f55"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/side-zip-loafer-1.webp",
+    "color": "Brown",
+    "alt": "Side-Zip Loafer in brown",
+    "width": 1086,
+    "height": 1057,
+    "cutout": false
+   },
+   {
+    "url": "/products/side-zip-loafer-2.webp",
+    "color": "Black",
+    "alt": "Side-Zip Loafer in black",
+    "width": 1086,
+    "height": 782,
+    "cutout": false
+   },
+   {
+    "url": "/products/side-zip-loafer-3.webp",
+    "color": "Grey",
+    "alt": "Side-Zip Loafer in grey",
+    "width": 1086,
+    "height": 1129,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "croc-embossed-satchel-set",
+  "name": "Croc-Embossed Satchel Set",
+  "category": "ladies-bags",
+  "type": "Handbag set",
+  "price": 2450,
+  "description": "A structured satchel with a croc-embossed gloss finish and turn-lock front, supplied with a matching envelope pouch and card holder.",
+  "colors": [
+   {
+    "color": "Navy",
+    "hex": "#12224a"
+   },
+   {
+    "color": "Black",
+    "hex": "#141414"
+   },
+   {
+    "color": "Red",
+    "hex": "#a80f1d"
+   },
+   {
+    "color": "Brown",
+    "hex": "#6d2f16"
+   },
+   {
+    "color": "Taupe",
+    "hex": "#a08b7f"
+   },
+   {
+    "color": "White",
+    "hex": "#e9e8e6"
+   },
+   {
+    "color": "Pink",
+    "hex": "#eda3b4"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/croc-embossed-satchel-set-1.webp",
+    "color": "Navy",
+    "alt": "Croc-Embossed Satchel Set in navy",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-2.webp",
+    "color": "Black",
+    "alt": "Croc-Embossed Satchel Set in black",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-3.webp",
+    "color": "Red",
+    "alt": "Croc-Embossed Satchel Set in red",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-4.webp",
+    "color": "Brown",
+    "alt": "Croc-Embossed Satchel Set in brown",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-5.webp",
+    "color": "Taupe",
+    "alt": "Croc-Embossed Satchel Set in taupe",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-6.webp",
+    "color": "White",
+    "alt": "Croc-Embossed Satchel Set in white",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   },
+   {
+    "url": "/products/croc-embossed-satchel-set-7.webp",
+    "color": "Pink",
+    "alt": "Croc-Embossed Satchel Set in pink",
+    "width": 1080,
+    "height": 1080,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "coral-blossom-three-piece",
+  "name": "Coral Blossom Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "A cream kameez scattered with coral and yellow blossom, edged in a warm coral border, with a matching printed dupatta.",
+  "colors": [
+   {
+    "color": "Coral",
+    "hex": "#e8785a"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/coral-blossom-three-piece-1.webp",
+    "color": "Coral",
+    "alt": "Coral Blossom Three Piece in coral",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/coral-blossom-three-piece-2.webp",
+    "color": "Coral",
+    "alt": "Coral Blossom Three Piece in coral",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/coral-blossom-three-piece-3.webp",
+    "color": "Coral",
+    "alt": "Coral Blossom Three Piece in coral",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "woven-trim-court-sneaker",
+  "name": "Woven-Trim Court Sneaker",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1699,
+  "description": "A low court sneaker with check panels and a colourful woven-pattern collar.",
+  "colors": [
+   {
+    "color": "Brown",
+    "hex": "#7a5634"
+   },
+   {
+    "color": "Black",
+    "hex": "#232323"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/woven-trim-court-sneaker-1.webp",
+    "color": "Brown",
+    "alt": "Woven-Trim Court Sneaker in brown",
+    "width": 640,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-trim-court-sneaker-2.webp",
+    "color": "Brown",
+    "alt": "Woven-Trim Court Sneaker in brown",
+    "width": 640,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-trim-court-sneaker-3.webp",
+    "color": "Brown",
+    "alt": "Woven-Trim Court Sneaker in brown",
+    "width": 1024,
+    "height": 807,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-trim-court-sneaker-4.webp",
+    "color": "Black",
+    "alt": "Woven-Trim Court Sneaker in black",
+    "width": 640,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/woven-trim-court-sneaker-5.webp",
+    "color": "Black",
+    "alt": "Woven-Trim Court Sneaker in black",
+    "width": 640,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "satin-polka-bow-claw",
+  "name": "Satin Polka Bow Claw",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 899,
+  "description": "A statement hair claw with a satin-look polka-dot bow and pearl-look centre.",
+  "colors": [
+   {
+    "color": "Ivory & black",
+    "hex": "#e6e0d4"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/satin-polka-bow-claw-1.webp",
+    "color": "Ivory & black",
+    "alt": "Satin Polka Bow Claw in ivory & black",
+    "width": 1203,
+    "height": 896,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "patterned-tote-set",
+  "name": "Patterned Tote Set",
+  "category": "ladies-bags",
+  "type": "Handbag set",
+  "price": 2450,
+  "description": "A roomy double-handle tote in a small repeat pattern with smooth contrast panels, supplied with a matching pouch and card holder.",
+  "colors": [
+   {
+    "color": "Green",
+    "hex": "#8fae9b"
+   },
+   {
+    "color": "Black",
+    "hex": "#2b2b2b"
+   },
+   {
+    "color": "Blue",
+    "hex": "#93b3c4"
+   },
+   {
+    "color": "Beige",
+    "hex": "#d6c2ad"
+   },
+   {
+    "color": "Pink",
+    "hex": "#e8bcc0"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/patterned-tote-set-1.webp",
+    "color": "Green",
+    "alt": "Patterned Tote Set in green",
+    "width": 1200,
+    "height": 1200,
+    "cutout": false
+   },
+   {
+    "url": "/products/patterned-tote-set-2.webp",
+    "color": "Black",
+    "alt": "Patterned Tote Set in black",
+    "width": 1200,
+    "height": 1200,
+    "cutout": false
+   },
+   {
+    "url": "/products/patterned-tote-set-3.webp",
+    "color": "Blue",
+    "alt": "Patterned Tote Set in blue",
+    "width": 1200,
+    "height": 1200,
+    "cutout": false
+   },
+   {
+    "url": "/products/patterned-tote-set-4.webp",
+    "color": "Beige",
+    "alt": "Patterned Tote Set in beige",
+    "width": 1200,
+    "height": 1200,
+    "cutout": false
+   },
+   {
+    "url": "/products/patterned-tote-set-5.webp",
+    "color": "Pink",
+    "alt": "Patterned Tote Set in pink",
+    "width": 1200,
+    "height": 1200,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "amber-folk-three-piece",
+  "name": "Amber Folk Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "Saturated amber with bold black folk motifs, a patterned hem and cuffs, and pearl-look buttons at the neckline.",
+  "colors": [
+   {
+    "color": "Amber",
+    "hex": "#d98a1e"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/amber-folk-three-piece-1.webp",
+    "color": "Amber",
+    "alt": "Amber Folk Three Piece in amber",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/amber-folk-three-piece-2.webp",
+    "color": "Amber",
+    "alt": "Amber Folk Three Piece in amber",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/amber-folk-three-piece-3.webp",
+    "color": "Amber",
+    "alt": "Amber Folk Three Piece in amber",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "classic-panjabi",
+  "name": "Classic Panjabi",
+  "category": "mens-panjabi",
+  "type": "Panjabi",
+  "price": 1799,
+  "description": "A plain, smooth panjabi with a band collar, button placket and a simple straight cut.",
+  "colors": [
+   {
+    "color": "White",
+    "hex": "#efefef"
+   },
+   {
+    "color": "Aubergine",
+    "hex": "#4a1f45"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "images": [
+   {
+    "url": "/products/classic-panjabi-1.webp",
+    "color": "White",
+    "alt": "Classic Panjabi in white",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/classic-panjabi-2.webp",
+    "color": "White",
+    "alt": "Classic Panjabi in white",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/classic-panjabi-3.webp",
+    "color": "White",
+    "alt": "Classic Panjabi in white",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   },
+   {
+    "url": "/products/classic-panjabi-4.webp",
+    "color": "Aubergine",
+    "alt": "Classic Panjabi in aubergine",
+    "width": 573,
+    "height": 1072,
+    "cutout": false
+   },
+   {
+    "url": "/products/classic-panjabi-5.webp",
+    "color": "Aubergine",
+    "alt": "Classic Panjabi in aubergine",
+    "width": 248,
+    "height": 238,
+    "cutout": false
+   },
+   {
+    "url": "/products/classic-panjabi-6.webp",
+    "color": "Aubergine",
+    "alt": "Classic Panjabi in aubergine",
+    "width": 248,
+    "height": 248,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "horsebit-driver",
+  "name": "Metal-Bar Driver",
+  "category": "mens-shoes",
+  "type": "Loafer",
+  "price": 1320,
+  "description": "A smooth driving shoe with a metal bar across the vamp, a burgundy lining and moccasin stitching.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#2a2428"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/horsebit-driver-1.webp",
+    "color": "Black",
+    "alt": "Metal-Bar Driver in black",
+    "width": 898,
+    "height": 869,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "everyday-laptop-backpack",
+  "name": "Everyday Laptop Backpack",
+  "category": "fashion-accessories",
+  "type": "Backpack",
+  "price": 999,
+  "description": "A slim, structured backpack with two zipped front pockets and side pockets, in a plain woven finish.",
+  "colors": [
+   {
+    "color": "Grey",
+    "hex": "#8d8f94"
+   },
+   {
+    "color": "Navy",
+    "hex": "#2b3a5e"
+   },
+   {
+    "color": "Black",
+    "hex": "#1d1d1f"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/everyday-laptop-backpack-1.webp",
+    "color": "Grey",
+    "alt": "Everyday Laptop Backpack in grey",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/everyday-laptop-backpack-2.webp",
+    "color": "Grey",
+    "alt": "Everyday Laptop Backpack in grey",
+    "width": 854,
+    "height": 909,
+    "cutout": false
+   },
+   {
+    "url": "/products/everyday-laptop-backpack-3.webp",
+    "color": "Navy",
+    "alt": "Everyday Laptop Backpack in navy",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/everyday-laptop-backpack-4.webp",
+    "color": "Navy",
+    "alt": "Everyday Laptop Backpack in navy",
+    "width": 851,
+    "height": 909,
+    "cutout": false
+   },
+   {
+    "url": "/products/everyday-laptop-backpack-5.webp",
+    "color": "Black",
+    "alt": "Everyday Laptop Backpack in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/everyday-laptop-backpack-6.webp",
+    "color": "Black",
+    "alt": "Everyday Laptop Backpack in black",
+    "width": 851,
+    "height": 909,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "curved-shoulder-bag",
+  "name": "Curved Shoulder Bag",
+  "category": "ladies-bags",
+  "type": "Shoulder bag",
+  "price": 1999,
+  "description": "A softly curved shoulder bag with a zip top, a sturdy shoulder handle and a second, longer strap for wearing across the body.",
+  "colors": [
+   {
+    "color": "Camel",
+    "hex": "#b98f6b"
+   },
+   {
+    "color": "Black",
+    "hex": "#191817"
+   },
+   {
+    "color": "Chestnut",
+    "hex": "#6b3b1f"
+   },
+   {
+    "color": "Espresso",
+    "hex": "#38241d"
+   },
+   {
+    "color": "Grey",
+    "hex": "#7a7069"
+   },
+   {
+    "color": "Tan",
+    "hex": "#9c5a2f"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/curved-shoulder-bag-1.webp",
+    "color": "Camel",
+    "alt": "Curved Shoulder Bag in camel",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/curved-shoulder-bag-2.webp",
+    "color": "Black",
+    "alt": "Curved Shoulder Bag in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/curved-shoulder-bag-3.webp",
+    "color": "Chestnut",
+    "alt": "Curved Shoulder Bag in chestnut",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/curved-shoulder-bag-4.webp",
+    "color": "Espresso",
+    "alt": "Curved Shoulder Bag in espresso",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/curved-shoulder-bag-5.webp",
+    "color": "Grey",
+    "alt": "Curved Shoulder Bag in grey",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/curved-shoulder-bag-6.webp",
+    "color": "Tan",
+    "alt": "Curved Shoulder Bag in tan",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "pistachio-embroidered-three-piece",
+  "name": "Pistachio Embroidered Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "A pistachio kameez with plum embroidered panels, lace-edged cuffs and a printed dupatta.",
+  "colors": [
+   {
+    "color": "Pistachio",
+    "hex": "#a5b874"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/pistachio-embroidered-three-piece-1.webp",
+    "color": "Pistachio",
+    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/pistachio-embroidered-three-piece-2.webp",
+    "color": "Pistachio",
+    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/pistachio-embroidered-three-piece-3.webp",
+    "color": "Pistachio",
+    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "penny-slip-on",
+  "name": "Penny Slip-On",
+  "category": "mens-shoes",
+  "type": "Loafer",
+  "price": 999,
+  "description": "A relaxed penny-strap slip-on with contrast stitching on a light, white sole.",
+  "colors": [
+   {
+    "color": "Tan",
+    "hex": "#9a5722"
+   },
+   {
+    "color": "Black",
+    "hex": "#2b2420"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/penny-slip-on-1.webp",
+    "color": "Tan",
+    "alt": "Penny Slip-On in tan",
+    "width": 1055,
+    "height": 673,
+    "cutout": false
+   },
+   {
+    "url": "/products/penny-slip-on-2.webp",
+    "color": "Black",
+    "alt": "Penny Slip-On in black",
+    "width": 1055,
+    "height": 757,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "mini-sling-backpack",
+  "name": "Mini Sling Backpack",
+  "category": "fashion-accessories",
+  "type": "Backpack",
+  "price": null,
+  "description": "A compact sling with a zipped main pocket. Wear it on one shoulder or on both.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1c1c1c"
+   },
+   {
+    "color": "Cream",
+    "hex": "#e0d2bc"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/mini-sling-backpack-1.webp",
+    "color": "Black",
+    "alt": "Mini Sling Backpack in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/mini-sling-backpack-2.webp",
+    "color": "Cream",
+    "alt": "Mini Sling Backpack in cream",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "relaxed-carry-satchel",
+  "name": "Relaxed Carry Satchel",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 1999,
+  "description": "A slouchy satchel with studded handle tabs and gathered corners. It has a longer strap for hands-free days.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#23211f"
+   },
+   {
+    "color": "Burgundy",
+    "hex": "#5a1a20"
+   },
+   {
+    "color": "Coffee",
+    "hex": "#4a3024"
+   },
+   {
+    "color": "Tan",
+    "hex": "#8a4b1f"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/relaxed-carry-satchel-1.webp",
+    "color": "Black",
+    "alt": "Relaxed Carry Satchel in black",
+    "width": 1050,
+    "height": 857,
+    "cutout": false
+   },
+   {
+    "url": "/products/relaxed-carry-satchel-2.webp",
+    "color": "Burgundy",
+    "alt": "Relaxed Carry Satchel in burgundy",
+    "width": 1050,
+    "height": 857,
+    "cutout": false
+   },
+   {
+    "url": "/products/relaxed-carry-satchel-3.webp",
+    "color": "Coffee",
+    "alt": "Relaxed Carry Satchel in coffee",
+    "width": 1050,
+    "height": 857,
+    "cutout": false
+   },
+   {
+    "url": "/products/relaxed-carry-satchel-4.webp",
+    "color": "Tan",
+    "alt": "Relaxed Carry Satchel in tan",
+    "width": 1050,
+    "height": 857,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "indigo-paisley-three-piece",
+  "name": "Indigo Paisley Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "A fresh green and indigo paisley print with a trimmed neckline and a long, airy dupatta.",
+  "colors": [
+   {
+    "color": "Indigo",
+    "hex": "#46628f"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/indigo-paisley-three-piece-1.webp",
+    "color": "Indigo",
+    "alt": "Indigo Paisley Three Piece in indigo",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/indigo-paisley-three-piece-2.webp",
+    "color": "Indigo",
+    "alt": "Indigo Paisley Three Piece in indigo",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/indigo-paisley-three-piece-3.webp",
+    "color": "Indigo",
+    "alt": "Indigo Paisley Three Piece in indigo",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/indigo-paisley-three-piece-4.webp",
+    "color": "Indigo",
+    "alt": "Indigo Paisley Three Piece in indigo",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "zip-ankle-shoe",
+  "name": "Zip Ankle Shoe",
+  "category": "mens-shoes",
+  "type": "Casual shoe",
+  "price": 1320,
+  "description": "A soft-looking ankle shoe with a side zip and a rounded, easy profile.",
+  "colors": [
+   {
+    "color": "Sand",
+    "hex": "#b59b78"
+   },
+   {
+    "color": "Black",
+    "hex": "#1f1e1e"
+   },
+   {
+    "color": "Grey",
+    "hex": "#7c7b7a"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/zip-ankle-shoe-1.webp",
+    "color": "Sand",
+    "alt": "Zip Ankle Shoe in sand",
+    "width": 1028,
+    "height": 908,
+    "cutout": false
+   },
+   {
+    "url": "/products/zip-ankle-shoe-2.webp",
+    "color": "Sand",
+    "alt": "Zip Ankle Shoe in sand",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/zip-ankle-shoe-3.webp",
+    "color": "Black",
+    "alt": "Zip Ankle Shoe in black",
+    "width": 1123,
+    "height": 994,
+    "cutout": false
+   },
+   {
+    "url": "/products/zip-ankle-shoe-4.webp",
+    "color": "Black",
+    "alt": "Zip Ankle Shoe in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/zip-ankle-shoe-5.webp",
+    "color": "Grey",
+    "alt": "Zip Ankle Shoe in grey",
+    "width": 1123,
+    "height": 994,
+    "cutout": false
+   },
+   {
+    "url": "/products/zip-ankle-shoe-6.webp",
+    "color": "Grey",
+    "alt": "Zip Ankle Shoe in grey",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "flat-oval-hair-clip",
+  "name": "Flat Oval Hair Clip",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 130,
+  "description": "A flat oval clip that lies close to the head, comfortable for sitting back or driving.",
+  "colors": [
+   {
+    "color": "Coffee",
+    "hex": "#5a4541"
+   },
+   {
+    "color": "Black",
+    "hex": "#1b1d1c"
+   },
+   {
+    "color": "Champagne",
+    "hex": "#d6c99a"
+   },
+   {
+    "color": "Ivory",
+    "hex": "#e8e3ca"
+   },
+   {
+    "color": "Apricot",
+    "hex": "#cba180"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/flat-oval-hair-clip-1.webp",
+    "color": "Coffee",
+    "alt": "Flat Oval Hair Clip in coffee",
+    "width": 1024,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/flat-oval-hair-clip-2.webp",
+    "color": "Black",
+    "alt": "Flat Oval Hair Clip in black",
+    "width": 1024,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/flat-oval-hair-clip-3.webp",
+    "color": "Champagne",
+    "alt": "Flat Oval Hair Clip in champagne",
+    "width": 1152,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/flat-oval-hair-clip-4.webp",
+    "color": "Ivory",
+    "alt": "Flat Oval Hair Clip in ivory",
+    "width": 1024,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/flat-oval-hair-clip-5.webp",
+    "color": "Apricot",
+    "alt": "Flat Oval Hair Clip in apricot",
+    "width": 1024,
+    "height": 858,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "rose-charm-boston-bag",
+  "name": "Rose Charm Boston Bag",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 1699,
+  "description": "A vintage-look Boston bag with zipped side pockets, contrast handles and a rose charm at the front.",
+  "colors": [
+   {
+    "color": "Tan",
+    "hex": "#b5662f"
+   },
+   {
+    "color": "Olive",
+    "hex": "#4b5138"
+   },
+   {
+    "color": "Black",
+    "hex": "#262524"
+   },
+   {
+    "color": "Red",
+    "hex": "#b7202b"
+   },
+   {
+    "color": "Rose",
+    "hex": "#c08a78"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/rose-charm-boston-bag-1.webp",
+    "color": "Tan",
+    "alt": "Rose Charm Boston Bag in tan",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/rose-charm-boston-bag-2.webp",
+    "color": "Olive",
+    "alt": "Rose Charm Boston Bag in olive",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/rose-charm-boston-bag-3.webp",
+    "color": "Black",
+    "alt": "Rose Charm Boston Bag in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/rose-charm-boston-bag-4.webp",
+    "color": "Red",
+    "alt": "Rose Charm Boston Bag in red",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/rose-charm-boston-bag-5.webp",
+    "color": "Rose",
+    "alt": "Rose Charm Boston Bag in rose",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "cream-lilac-three-piece",
+  "name": "Cream & Lilac Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "A cream three piece with a scalloped, embroidered neckline and a soft lilac printed dupatta.",
+  "colors": [
+   {
+    "color": "Cream",
+    "hex": "#e5d9bd"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/cream-lilac-three-piece-1.webp",
+    "color": "Cream",
+    "alt": "Cream & Lilac Three Piece in cream",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/cream-lilac-three-piece-2.webp",
+    "color": "Cream",
+    "alt": "Cream & Lilac Three Piece in cream",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "panelled-street-sneaker",
+  "name": "Panelled Street Sneaker",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1599,
+  "description": "A chunky, mid-cut sneaker with layered panels, pull tabs and a thick sole.",
+  "colors": [
+   {
+    "color": "Off-white",
+    "hex": "#ddd8cc"
+   },
+   {
+    "color": "Black",
+    "hex": "#25262a"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/panelled-street-sneaker-1.webp",
+    "color": "Off-white",
+    "alt": "Panelled Street Sneaker in off-white",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/panelled-street-sneaker-2.webp",
+    "color": "Off-white",
+    "alt": "Panelled Street Sneaker in off-white",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/panelled-street-sneaker-3.webp",
+    "color": "Off-white",
+    "alt": "Panelled Street Sneaker in off-white",
+    "width": 720,
+    "height": 720,
+    "cutout": false
+   },
+   {
+    "url": "/products/panelled-street-sneaker-4.webp",
+    "color": "Black",
+    "alt": "Panelled Street Sneaker in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "loop-hair-claw",
+  "name": "Loop Hair Claw",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 99,
+  "description": "A matte claw clip in a flowing loop shape.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1c1f24"
+   },
+   {
+    "color": "Coffee",
+    "hex": "#4a413e"
+   },
+   {
+    "color": "White",
+    "hex": "#e9e9e3"
+   },
+   {
+    "color": "Taupe",
+    "hex": "#8a7a66"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/loop-hair-claw-1.webp",
+    "color": "Black",
+    "alt": "Loop Hair Claw in black",
+    "width": 1152,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/loop-hair-claw-2.webp",
+    "color": "Coffee",
+    "alt": "Loop Hair Claw in coffee",
+    "width": 1152,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/loop-hair-claw-3.webp",
+    "color": "White",
+    "alt": "Loop Hair Claw in white",
+    "width": 1152,
+    "height": 858,
+    "cutout": false
+   },
+   {
+    "url": "/products/loop-hair-claw-4.webp",
+    "color": "Taupe",
+    "alt": "Loop Hair Claw in taupe",
+    "width": 1152,
+    "height": 858,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "toile-flap-satchel",
+  "name": "Toile Flap Satchel",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 1599,
+  "description": "A top-handle satchel with a smooth flap over a toile-print body, finished with a gold-tone bird ornament at the closure.",
+  "colors": [
+   {
+    "color": "Ivory",
+    "hex": "#ece7e2"
+   },
+   {
+    "color": "Blue",
+    "hex": "#48617f"
+   },
+   {
+    "color": "Black",
+    "hex": "#2a2c30"
+   },
+   {
+    "color": "Pink",
+    "hex": "#efb9b8"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/toile-flap-satchel-1.webp",
+    "color": "Ivory",
+    "alt": "Toile Flap Satchel in ivory",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/toile-flap-satchel-2.webp",
+    "color": "Blue",
+    "alt": "Toile Flap Satchel in blue",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/toile-flap-satchel-3.webp",
+    "color": "Black",
+    "alt": "Toile Flap Satchel in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/toile-flap-satchel-4.webp",
+    "color": "Pink",
+    "alt": "Toile Flap Satchel in pink",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "mint-garden-three-piece",
+  "name": "Mint Garden Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "A mint three piece with embroidered florals through the body, a finished hem and a coordinating dupatta.",
+  "colors": [
+   {
+    "color": "Mint",
+    "hex": "#9fc0a8"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/mint-garden-three-piece-1.webp",
+    "color": "Mint",
+    "alt": "Mint Garden Three Piece in mint",
+    "width": 1400,
+    "height": 1420,
+    "cutout": false
+   },
+   {
+    "url": "/products/mint-garden-three-piece-2.webp",
+    "color": "Mint",
+    "alt": "Mint Garden Three Piece in mint",
+    "width": 1088,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/mint-garden-three-piece-3.webp",
+    "color": "Mint",
+    "alt": "Mint Garden Three Piece in mint",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "trail-shoe",
+  "name": "Trail Shoe",
+  "category": "mens-shoes",
+  "type": "Outdoor shoe",
+  "price": 5000,
+  "description": "A lace-up trail shoe with a protective toe, a deep-lugged sole and orange flashes at the midsole.",
+  "colors": [
+   {
+    "color": "Olive",
+    "hex": "#5b5140"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/trail-shoe-1.webp",
+    "color": "Olive",
+    "alt": "Trail Shoe in olive",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/trail-shoe-2.webp",
+    "color": "Olive",
+    "alt": "Trail Shoe in olive",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/trail-shoe-3.webp",
+    "color": "Olive",
+    "alt": "Trail Shoe in olive",
+    "width": 941,
+    "height": 807,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "sparkle-bow-hair-clip",
+  "name": "Sparkle Bow Hair Clip",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 99,
+  "description": "A long, curved clip edged with small stones and finished with a fabric bow.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#29272a"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/sparkle-bow-hair-clip-1.webp",
+    "color": "Black",
+    "alt": "Sparkle Bow Hair Clip in black",
+    "width": 1280,
+    "height": 1011,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "wide-strap-crossbody",
+  "name": "Wide-Strap Crossbody",
+  "category": "ladies-bags",
+  "type": "Crossbody",
+  "price": 1599,
+  "description": "A soft, open-topped crossbody with a rounded base and a wide webbing strap that sits comfortably on the shoulder.",
+  "colors": [
+   {
+    "color": "Beige",
+    "hex": "#c39c80"
+   },
+   {
+    "color": "Teal",
+    "hex": "#28434f"
+   },
+   {
+    "color": "Black",
+    "hex": "#1c1b1b"
+   },
+   {
+    "color": "Brown",
+    "hex": "#4b2c20"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/wide-strap-crossbody-1.webp",
+    "color": "Beige",
+    "alt": "Wide-Strap Crossbody in beige",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/wide-strap-crossbody-2.webp",
+    "color": "Teal",
+    "alt": "Wide-Strap Crossbody in teal",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/wide-strap-crossbody-3.webp",
+    "color": "Black",
+    "alt": "Wide-Strap Crossbody in black",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/wide-strap-crossbody-4.webp",
+    "color": "Brown",
+    "alt": "Wide-Strap Crossbody in brown",
+    "width": 896,
+    "height": 838,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "teal-ruffle-three-piece",
+  "name": "Teal Ruffle Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "Deep teal with embroidered panels, ruffled cuffs and hem, and a printed dupatta. Made for occasions.",
+  "colors": [
+   {
+    "color": "Teal",
+    "hex": "#12788a"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/teal-ruffle-three-piece-1.webp",
+    "color": "Teal",
+    "alt": "Teal Ruffle Three Piece in teal",
+    "width": 831,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/teal-ruffle-three-piece-2.webp",
+    "color": "Teal",
+    "alt": "Teal Ruffle Three Piece in teal",
+    "width": 848,
+    "height": 1600,
+    "cutout": false
+   },
+   {
+    "url": "/products/teal-ruffle-three-piece-3.webp",
+    "color": "Teal",
+    "alt": "Teal Ruffle Three Piece in teal",
+    "width": 1150,
+    "height": 1184,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "mesh-trek-shoe",
+  "name": "Mesh Trek Shoe",
+  "category": "mens-shoes",
+  "type": "Outdoor shoe",
+  "price": 800,
+  "description": "An open-mesh outdoor shoe with a toggle lace and a rugged sole.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1f1d1b"
+   },
+   {
+    "color": "Khaki",
+    "hex": "#867549"
+   },
+   {
+    "color": "Grey",
+    "hex": "#69737d"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/mesh-trek-shoe-1.webp",
+    "color": "Black",
+    "alt": "Mesh Trek Shoe in black",
+    "width": 900,
+    "height": 787,
+    "cutout": false
+   },
+   {
+    "url": "/products/mesh-trek-shoe-2.webp",
+    "color": "Khaki",
+    "alt": "Mesh Trek Shoe in khaki",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/mesh-trek-shoe-3.webp",
+    "color": "Grey",
+    "alt": "Mesh Trek Shoe in grey",
+    "width": 800,
+    "height": 672,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "organza-flower-hair-clip",
+  "name": "Organza Flower Hair Clip",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 99,
+  "description": "A sheer fabric flower with a crystal-look centre on a stone-edged clip.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1f1f23"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/organza-flower-hair-clip-1.webp",
+    "color": "Black",
+    "alt": "Organza Flower Hair Clip in black",
+    "width": 1280,
+    "height": 1036,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "scarf-handle-bucket-bag",
+  "name": "Scarf-Handle Bucket Bag",
+  "category": "ladies-bags",
+  "type": "Bucket bag",
+  "price": 1320,
+  "description": "A compact cylinder bag in a debossed pattern, with a scarf-wrapped handle, twin zip pulls and gold-tone padlock charms.",
+  "colors": [
+   {
+    "color": "Green",
+    "hex": "#1e4a34"
+   },
+   {
+    "color": "Cognac",
+    "hex": "#8c4a24"
+   },
+   {
+    "color": "Camel",
+    "hex": "#b98a5c"
+   },
+   {
+    "color": "Black",
+    "hex": "#1a1919"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/scarf-handle-bucket-bag-1.webp",
+    "color": "Green",
+    "alt": "Scarf-Handle Bucket Bag in green",
+    "width": 1071,
+    "height": 928,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-2.webp",
+    "color": "Green",
+    "alt": "Scarf-Handle Bucket Bag in green",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-3.webp",
+    "color": "Cognac",
+    "alt": "Scarf-Handle Bucket Bag in cognac",
+    "width": 986,
+    "height": 672,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-4.webp",
+    "color": "Cognac",
+    "alt": "Scarf-Handle Bucket Bag in cognac",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-5.webp",
+    "color": "Camel",
+    "alt": "Scarf-Handle Bucket Bag in camel",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-6.webp",
+    "color": "Black",
+    "alt": "Scarf-Handle Bucket Bag in black",
+    "width": 864,
+    "height": 825,
+    "cutout": false
+   },
+   {
+    "url": "/products/scarf-handle-bucket-bag-7.webp",
+    "color": "Black",
+    "alt": "Scarf-Handle Bucket Bag in black",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "ivory-rosewood-three-piece",
+  "name": "Ivory Rosewood Three Piece",
+  "category": "ladies-three-piece",
+  "type": "Three piece",
+  "price": null,
+  "description": "An ivory three piece with a rosewood embroidered neckline, layered hem and a printed dupatta.",
+  "colors": [
+   {
+    "color": "Ivory",
+    "hex": "#e6dfd2"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/ivory-rosewood-three-piece-1.webp",
+    "color": "Ivory",
+    "alt": "Ivory Rosewood Three Piece in ivory",
+    "width": 1067,
+    "height": 1600,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "sculpted-runner",
+  "name": "Sculpted Runner",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1450,
+  "description": "A knit-look running shoe with a sculpted sole and a corded heel tab.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1f1e22"
+   },
+   {
+    "color": "Grey",
+    "hex": "#4e4d55"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/sculpted-runner-1.webp",
+    "color": "Black",
+    "alt": "Sculpted Runner in black",
+    "width": 1280,
+    "height": 979,
+    "cutout": false
+   },
+   {
+    "url": "/products/sculpted-runner-2.webp",
+    "color": "Grey",
+    "alt": "Sculpted Runner in grey",
+    "width": 1280,
+    "height": 979,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "crystal-dot-hair-claw",
+  "name": "Crystal-Dot Hair Claw",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 79,
+  "description": "A glossy claw clip dotted with small crystal-look clusters.",
+  "colors": [
+   {
+    "color": "Burgundy",
+    "hex": "#4c1024"
+   },
+   {
+    "color": "Tortoise",
+    "hex": "#6d4b36"
+   },
+   {
+    "color": "Pearl",
+    "hex": "#e9e4da"
+   },
+   {
+    "color": "Pink",
+    "hex": "#e9a498"
+   },
+   {
+    "color": "Cream",
+    "hex": "#e6dcb4"
+   },
+   {
+    "color": "Blue",
+    "hex": "#a5c1e6"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/crystal-dot-hair-claw-1.webp",
+    "color": "Burgundy",
+    "alt": "Crystal-Dot Hair Claw in burgundy",
+    "width": 1024,
+    "height": 807,
+    "cutout": true
+   },
+   {
+    "url": "/products/crystal-dot-hair-claw-2.webp",
+    "color": "Tortoise",
+    "alt": "Crystal-Dot Hair Claw in tortoise",
+    "width": 1152,
+    "height": 896,
+    "cutout": false
+   },
+   {
+    "url": "/products/crystal-dot-hair-claw-3.webp",
+    "color": "Pearl",
+    "alt": "Crystal-Dot Hair Claw in pearl",
+    "width": 1242,
+    "height": 953,
+    "cutout": false
+   },
+   {
+    "url": "/products/crystal-dot-hair-claw-4.webp",
+    "color": "Pink",
+    "alt": "Crystal-Dot Hair Claw in pink",
+    "width": 1280,
+    "height": 785,
+    "cutout": false
+   },
+   {
+    "url": "/products/crystal-dot-hair-claw-5.webp",
+    "color": "Cream",
+    "alt": "Crystal-Dot Hair Claw in cream",
+    "width": 1280,
+    "height": 786,
+    "cutout": false
+   },
+   {
+    "url": "/products/crystal-dot-hair-claw-6.webp",
+    "color": "Blue",
+    "alt": "Crystal-Dot Hair Claw in blue",
+    "width": 1280,
+    "height": 792,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "patent-baguette-bag",
+  "name": "Patent Baguette Bag",
+  "category": "ladies-bags",
+  "type": "Shoulder bag",
+  "price": 899,
+  "description": "A slim, high-shine shoulder bag with a flared base and a neat gold-tone clasp.",
+  "colors": [
+   {
+    "color": "Red",
+    "hex": "#8f1424"
+   },
+   {
+    "color": "Beige",
+    "hex": "#cfa27c"
+   },
+   {
+    "color": "Brown",
+    "hex": "#4d2a20"
+   },
+   {
+    "color": "Black",
+    "hex": "#151515"
+   },
+   {
+    "color": "Green",
+    "hex": "#1f8a45"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/patent-baguette-bag-1.webp",
+    "color": "Red",
+    "alt": "Patent Baguette Bag in red",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/patent-baguette-bag-2.webp",
+    "color": "Beige",
+    "alt": "Patent Baguette Bag in beige",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/patent-baguette-bag-3.webp",
+    "color": "Brown",
+    "alt": "Patent Baguette Bag in brown",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/patent-baguette-bag-4.webp",
+    "color": "Black",
+    "alt": "Patent Baguette Bag in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/patent-baguette-bag-5.webp",
+    "color": "Green",
+    "alt": "Patent Baguette Bag in green",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/patent-baguette-bag-6.webp",
+    "color": null,
+    "alt": "Patent Baguette Bag",
+    "width": 725,
+    "height": 725,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "wave-sole-runner",
+  "name": "Wave-Sole Runner",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 949,
+  "description": "A light, low-profile runner with a smooth curved sole.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#333336"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/wave-sole-runner-1.webp",
+    "color": "Black",
+    "alt": "Wave-Sole Runner in black",
+    "width": 1280,
+    "height": 915,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "round-twist-hair-claw",
+  "name": "Round Twist Hair Claw",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 79,
+  "description": "A small rounded claw with an open twist design for half-up styles.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1b191a"
+   },
+   {
+    "color": "Olive",
+    "hex": "#84783a"
+   },
+   {
+    "color": "Amber",
+    "hex": "#8c5a24"
+   },
+   {
+    "color": "Smoke",
+    "hex": "#7e7683"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/round-twist-hair-claw-1.webp",
+    "color": "Black",
+    "alt": "Round Twist Hair Claw in black",
+    "width": 1152,
+    "height": 832,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-twist-hair-claw-2.webp",
+    "color": "Olive",
+    "alt": "Round Twist Hair Claw in olive",
+    "width": 1152,
+    "height": 832,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-twist-hair-claw-3.webp",
+    "color": "Amber",
+    "alt": "Round Twist Hair Claw in amber",
+    "width": 1152,
+    "height": 832,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-twist-hair-claw-4.webp",
+    "color": "Smoke",
+    "alt": "Round Twist Hair Claw in smoke",
+    "width": 1043,
+    "height": 896,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "round-crossbody-bag",
+  "name": "Round Crossbody Bag",
+  "category": "ladies-bags",
+  "type": "Crossbody",
+  "price": 899,
+  "description": "A sculpted circular crossbody with raised seam detailing and a slim, shoulder strap.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#1d1c1c"
+   },
+   {
+    "color": "Camel",
+    "hex": "#c08a45"
+   },
+   {
+    "color": "Blue",
+    "hex": "#2d8fc4"
+   },
+   {
+    "color": "Ivory",
+    "hex": "#ebe6dc"
+   },
+   {
+    "color": "Orange",
+    "hex": "#e2622a"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/round-crossbody-bag-1.webp",
+    "color": "Black",
+    "alt": "Round Crossbody Bag in black",
+    "width": 973,
+    "height": 793,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-crossbody-bag-2.webp",
+    "color": "Camel",
+    "alt": "Round Crossbody Bag in camel",
+    "width": 973,
+    "height": 793,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-crossbody-bag-3.webp",
+    "color": "Blue",
+    "alt": "Round Crossbody Bag in blue",
+    "width": 973,
+    "height": 793,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-crossbody-bag-4.webp",
+    "color": "Ivory",
+    "alt": "Round Crossbody Bag in ivory",
+    "width": 973,
+    "height": 793,
+    "cutout": false
+   },
+   {
+    "url": "/products/round-crossbody-bag-5.webp",
+    "color": "Orange",
+    "alt": "Round Crossbody Bag in orange",
+    "width": 973,
+    "height": 793,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "gradient-trainer",
+  "name": "Gradient Trainer",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1799,
+  "description": "A chunky trainer that fades from deep blue to cream, on a layered sole.",
+  "colors": [
+   {
+    "color": "Blue",
+    "hex": "#4e86bd"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/gradient-trainer-1.webp",
+    "color": "Blue",
+    "alt": "Gradient Trainer in blue",
+    "width": 1280,
+    "height": 1043,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "long-curve-hair-claw",
+  "name": "Long Curve Hair Claw",
+  "category": "fashion-accessories",
+  "type": "Hair accessory",
+  "price": 99,
+  "description": "A long, curved claw with a matte loop, sized for thicker hair.",
+  "colors": [
+   {
+    "color": "Smoke plum",
+    "hex": "#3f3744"
+   },
+   {
+    "color": "Olive",
+    "hex": "#6e6f38"
+   },
+   {
+    "color": "Black",
+    "hex": "#1e2226"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/long-curve-hair-claw-1.webp",
+    "color": "Smoke plum",
+    "alt": "Long Curve Hair Claw in smoke plum",
+    "width": 1098,
+    "height": 960,
+    "cutout": false
+   },
+   {
+    "url": "/products/long-curve-hair-claw-2.webp",
+    "color": "Olive",
+    "alt": "Long Curve Hair Claw in olive",
+    "width": 1280,
+    "height": 986,
+    "cutout": false
+   },
+   {
+    "url": "/products/long-curve-hair-claw-3.webp",
+    "color": "Black",
+    "alt": "Long Curve Hair Claw in black",
+    "width": 1280,
+    "height": 910,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "quilted-scarf-tote",
+  "name": "Quilted Scarf Tote",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 2499,
+  "description": "A structured red tote with a tonal quilted texture, tied with a printed silk-look scarf. Carry it by hand or on the shoulder strap.",
+  "colors": [
+   {
+    "color": "Red",
+    "hex": "#8e1521"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/quilted-scarf-tote-1.webp",
+    "color": "Red",
+    "alt": "Quilted Scarf Tote in red",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/quilted-scarf-tote-2.webp",
+    "color": "Red",
+    "alt": "Quilted Scarf Tote in red",
+    "width": 720,
+    "height": 896,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "retro-panel-trainer",
+  "name": "Retro Panel Trainer",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1649,
+  "description": "A retro trainer in sand, cream and olive panels on a thick, two-tone sole.",
+  "colors": [
+   {
+    "color": "Olive",
+    "hex": "#8b8a63"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/retro-panel-trainer-1.webp",
+    "color": "Olive",
+    "alt": "Retro Panel Trainer in olive",
+    "width": 1280,
+    "height": 583,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "football-shirt-keyring",
+  "name": "Football Shirt Keyring",
+  "category": "fashion-accessories",
+  "type": "Keyring",
+  "price": null,
+  "description": "A small moulded keyring in the shape of a number 10 football shirt.",
+  "colors": [
+   {
+    "color": "Yellow",
+    "hex": "#efcf27"
+   },
+   {
+    "color": "Sky & white",
+    "hex": "#a9d9ea"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/football-shirt-keyring-1.webp",
+    "color": "Yellow",
+    "alt": "Football Shirt Keyring in yellow",
+    "width": 800,
+    "height": 704,
+    "cutout": false
+   },
+   {
+    "url": "/products/football-shirt-keyring-2.webp",
+    "color": "Sky & white",
+    "alt": "Football Shirt Keyring in sky & white",
+    "width": 800,
+    "height": 704,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "heritage-panel-tote",
+  "name": "Heritage Panel Tote",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 2499,
+  "description": "A structured red tote covered in nine gold-toned illustrated panels and finished with a satin-look bow.",
+  "colors": [
+   {
+    "color": "Red",
+    "hex": "#7c1420"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/heritage-panel-tote-1.webp",
+    "color": "Red",
+    "alt": "Heritage Panel Tote in red",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/heritage-panel-tote-2.webp",
+    "color": "Red",
+    "alt": "Heritage Panel Tote in red",
+    "width": 719,
+    "height": 896,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "flame-line-trainer",
+  "name": "Flame-Line Trainer",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1199,
+  "description": "A white trainer with flowing line graphics and a cut-out sole.",
+  "colors": [
+   {
+    "color": "Blue",
+    "hex": "#8fb1cf"
+   },
+   {
+    "color": "Grey",
+    "hex": "#a5a6aa"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/flame-line-trainer-1.webp",
+    "color": "Blue",
+    "alt": "Flame-Line Trainer in blue",
+    "width": 1280,
+    "height": 1043,
+    "cutout": false
+   },
+   {
+    "url": "/products/flame-line-trainer-2.webp",
+    "color": "Grey",
+    "alt": "Flame-Line Trainer in grey",
+    "width": 1280,
+    "height": 1043,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "brocade-kiss-lock-bag",
+  "name": "Brocade Kiss-Lock Bag",
+  "category": "ladies-bags",
+  "type": "Evening bag",
+  "price": 1499,
+  "description": "An evening bag in floral brocade with a kiss-lock frame, a metal top handle, a chain strap and a tassel.",
+  "colors": [
+   {
+    "color": "Ivory",
+    "hex": "#e6d6c2"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/brocade-kiss-lock-bag-1.webp",
+    "color": "Ivory",
+    "alt": "Brocade Kiss-Lock Bag in ivory",
+    "width": 1024,
+    "height": 933,
+    "cutout": false
+   },
+   {
+    "url": "/products/brocade-kiss-lock-bag-2.webp",
+    "color": null,
+    "alt": "Brocade Kiss-Lock Bag",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "sock-knit-sneaker",
+  "name": "Sock-Knit Sneaker",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 999,
+  "description": "A knit sneaker with a high tongue and a split sole.",
+  "colors": [
+   {
+    "color": "Grey",
+    "hex": "#54545f"
+   },
+   {
+    "color": "Beige",
+    "hex": "#b3a37e"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/sock-knit-sneaker-1.webp",
+    "color": "Grey",
+    "alt": "Sock-Knit Sneaker in grey",
+    "width": 1280,
+    "height": 1024,
+    "cutout": false
+   },
+   {
+    "url": "/products/sock-knit-sneaker-2.webp",
+    "color": "Beige",
+    "alt": "Sock-Knit Sneaker in beige",
+    "width": 1280,
+    "height": 1024,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "structured-croc-top-handle",
+  "name": "Structured Croc Top-Handle Bag",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": 4500,
+  "description": "A long, structured top-handle bag with a deep croc-embossed finish and a round charm. Opens wide with a zip top.",
+  "colors": [
+   {
+    "color": "Chestnut",
+    "hex": "#7d3a1c"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/structured-croc-top-handle-1.webp",
+    "color": "Chestnut",
+    "alt": "Structured Croc Top-Handle Bag in chestnut",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/structured-croc-top-handle-2.webp",
+    "color": "Chestnut",
+    "alt": "Structured Croc Top-Handle Bag in chestnut",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/structured-croc-top-handle-3.webp",
+    "color": "Chestnut",
+    "alt": "Structured Croc Top-Handle Bag in chestnut",
+    "width": 750,
+    "height": 1000,
+    "cutout": true
+   },
+   {
+    "url": "/products/structured-croc-top-handle-4.webp",
+    "color": "Chestnut",
+    "alt": "Structured Croc Top-Handle Bag in chestnut",
+    "width": 750,
+    "height": 1000,
+    "cutout": true
+   },
+   {
+    "url": "/products/structured-croc-top-handle-5.webp",
+    "color": "Chestnut",
+    "alt": "Structured Croc Top-Handle Bag in chestnut",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": true,
+  "price_source": "filename"
+ },
+ {
+  "slug": "mesh-flow-runner",
+  "name": "Mesh Flow Runner",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1799,
+  "description": "A smooth mesh runner in pale stone and blue with a curved sole.",
+  "colors": [
+   {
+    "color": "Stone",
+    "hex": "#c3bfb8"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/mesh-flow-runner-1.webp",
+    "color": "Stone",
+    "alt": "Mesh Flow Runner in stone",
+    "width": 1280,
+    "height": 953,
+    "cutout": true
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "knot-phone-pouch",
+  "name": "Knot Phone Pouch",
+  "category": "ladies-bags",
+  "type": "Crossbody",
+  "price": 399,
+  "description": "A slim crossbody pouch for phone, cards and keys, finished with a cord knot.",
+  "colors": [
+   {
+    "color": "Tan",
+    "hex": "#9a4e2a"
+   },
+   {
+    "color": "Teal",
+    "hex": "#15807a"
+   },
+   {
+    "color": "Taupe",
+    "hex": "#6d5a4b"
+   },
+   {
+    "color": "Black",
+    "hex": "#1a1c20"
+   },
+   {
+    "color": "Burgundy",
+    "hex": "#5c2434"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/knot-phone-pouch-1.webp",
+    "color": "Tan",
+    "alt": "Knot Phone Pouch in tan",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/knot-phone-pouch-2.webp",
+    "color": "Teal",
+    "alt": "Knot Phone Pouch in teal",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/knot-phone-pouch-3.webp",
+    "color": "Taupe",
+    "alt": "Knot Phone Pouch in taupe",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/knot-phone-pouch-4.webp",
+    "color": "Black",
+    "alt": "Knot Phone Pouch in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/knot-phone-pouch-5.webp",
+    "color": "Burgundy",
+    "alt": "Knot Phone Pouch in burgundy",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "lace-runner-red",
+  "name": "Lace Runner, Black & Red",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1799,
+  "description": "A black lace-up runner with a red lining and red flashes on the sole.",
+  "colors": [
+   {
+    "color": "Black & red",
+    "hex": "#b21a26"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/lace-runner-red-1.webp",
+    "color": "Black & red",
+    "alt": "Lace Runner, Black & Red in black & red",
+    "width": 1280,
+    "height": 1017,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "scarf-lock-bucket-set",
+  "name": "Scarf & Lock Bucket Set",
+  "category": "ladies-bags",
+  "type": "Handbag set",
+  "price": null,
+  "description": "An open-topped bucket bag with a padlock closure and a scarf-wrapped handle, supplied with a matching zipped pouch.",
+  "colors": [
+   {
+    "color": "Camel",
+    "hex": "#8d6a4b"
+   },
+   {
+    "color": "Pink",
+    "hex": "#d9a3a3"
+   },
+   {
+    "color": "Ivory",
+    "hex": "#d9d4c8"
+   },
+   {
+    "color": "Black",
+    "hex": "#1c1c1c"
+   },
+   {
+    "color": "Brown",
+    "hex": "#71402a"
+   },
+   {
+    "color": "Grey",
+    "hex": "#adb3b8"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/scarf-lock-bucket-set-1.webp",
+    "color": "Camel",
+    "alt": "Scarf & Lock Bucket Set in camel",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/scarf-lock-bucket-set-2.webp",
+    "color": "Pink",
+    "alt": "Scarf & Lock Bucket Set in pink",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/scarf-lock-bucket-set-3.webp",
+    "color": "Ivory",
+    "alt": "Scarf & Lock Bucket Set in ivory",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/scarf-lock-bucket-set-4.webp",
+    "color": "Black",
+    "alt": "Scarf & Lock Bucket Set in black",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/scarf-lock-bucket-set-5.webp",
+    "color": "Brown",
+    "alt": "Scarf & Lock Bucket Set in brown",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/scarf-lock-bucket-set-6.webp",
+    "color": "Grey",
+    "alt": "Scarf & Lock Bucket Set in grey",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "lace-runner-white",
+  "name": "Lace Runner, Black & White",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1299,
+  "description": "A black lace-up runner with white side detailing and a white sole.",
+  "colors": [
+   {
+    "color": "Black & white",
+    "hex": "#24252b"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/lace-runner-white-1.webp",
+    "color": "Black & white",
+    "alt": "Lace Runner, Black & White in black & white",
+    "width": 1280,
+    "height": 1017,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "quilted-vanity-bag",
+  "name": "Quilted Vanity Bag",
+  "category": "ladies-bags",
+  "type": "Mini bag",
+  "price": null,
+  "description": "A quilted mini vanity case with a gold-tone top handle, a flower emblem and a chain strap.",
+  "colors": [
+   {
+    "color": "Burgundy",
+    "hex": "#4a1220"
+   },
+   {
+    "color": "Black",
+    "hex": "#171717"
+   },
+   {
+    "color": "Ivory",
+    "hex": "#ddd5c4"
+   },
+   {
+    "color": "Blue",
+    "hex": "#86a9b5"
+   },
+   {
+    "color": "Brown",
+    "hex": "#4a3426"
+   },
+   {
+    "color": "Pink",
+    "hex": "#cf9a94"
+   },
+   {
+    "color": "Honey",
+    "hex": "#c9a064"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/quilted-vanity-bag-1.webp",
+    "color": "Burgundy",
+    "alt": "Quilted Vanity Bag in burgundy",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-2.webp",
+    "color": "Black",
+    "alt": "Quilted Vanity Bag in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-3.webp",
+    "color": "Ivory",
+    "alt": "Quilted Vanity Bag in ivory",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-4.webp",
+    "color": "Blue",
+    "alt": "Quilted Vanity Bag in blue",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-5.webp",
+    "color": "Brown",
+    "alt": "Quilted Vanity Bag in brown",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-6.webp",
+    "color": "Pink",
+    "alt": "Quilted Vanity Bag in pink",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/quilted-vanity-bag-7.webp",
+    "color": "Honey",
+    "alt": "Quilted Vanity Bag in honey",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "retro-suede-look-sneaker",
+  "name": "Low Retro Sneaker",
+  "category": "mens-shoes",
+  "type": "Sneaker",
+  "price": 1299,
+  "description": "A low black sneaker with tonal panels on a cream wedge sole.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#211f1e"
+   }
+  ],
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "images": [
+   {
+    "url": "/products/retro-suede-look-sneaker-1.webp",
+    "color": "Black",
+    "alt": "Low Retro Sneaker in black",
+    "width": 1280,
+    "height": 1024,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "pebbled-dome-bag",
+  "name": "Pebbled Dome Bag",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": null,
+  "description": "A rounded dome bag in a pebbled texture with smooth contrast trim, a push-lock tab and a shoulder strap.",
+  "colors": [
+   {
+    "color": "Ivory",
+    "hex": "#ded3c2"
+   },
+   {
+    "color": "Camel",
+    "hex": "#b98757"
+   },
+   {
+    "color": "Black",
+    "hex": "#1f1f1f"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/pebbled-dome-bag-1.webp",
+    "color": "Ivory",
+    "alt": "Pebbled Dome Bag in ivory",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/pebbled-dome-bag-2.webp",
+    "color": "Camel",
+    "alt": "Pebbled Dome Bag in camel",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/pebbled-dome-bag-3.webp",
+    "color": "Black",
+    "alt": "Pebbled Dome Bag in black",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "half-moon-ring-bag",
+  "name": "Half-Moon Ring Bag",
+  "category": "ladies-bags",
+  "type": "Mini bag",
+  "price": null,
+  "description": "A half-moon flap bag with a curved top handle that finishes in an oversized gold-tone ring.",
+  "colors": [
+   {
+    "color": "Tan",
+    "hex": "#8a4522"
+   },
+   {
+    "color": "Black",
+    "hex": "#161616"
+   },
+   {
+    "color": "White",
+    "hex": "#ecebe4"
+   },
+   {
+    "color": "Blue",
+    "hex": "#8ba0b0"
+   },
+   {
+    "color": "Red",
+    "hex": "#c0141b"
+   },
+   {
+    "color": "Nude",
+    "hex": "#dcb99b"
+   },
+   {
+    "color": "Orange",
+    "hex": "#e8551a"
+   },
+   {
+    "color": "Blush",
+    "hex": "#f3d5cb"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/half-moon-ring-bag-1.webp",
+    "color": "Tan",
+    "alt": "Half-Moon Ring Bag in tan",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-2.webp",
+    "color": "Black",
+    "alt": "Half-Moon Ring Bag in black",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-3.webp",
+    "color": "White",
+    "alt": "Half-Moon Ring Bag in white",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-4.webp",
+    "color": "Blue",
+    "alt": "Half-Moon Ring Bag in blue",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-5.webp",
+    "color": "Red",
+    "alt": "Half-Moon Ring Bag in red",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-6.webp",
+    "color": "Nude",
+    "alt": "Half-Moon Ring Bag in nude",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-7.webp",
+    "color": "Orange",
+    "alt": "Half-Moon Ring Bag in orange",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/half-moon-ring-bag-8.webp",
+    "color": "Blush",
+    "alt": "Half-Moon Ring Bag in blush",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   }
+  ],
+  "featured": false,
+  "signature": true,
+  "price_source": null
+ },
+ {
+  "slug": "silk-print-hobo",
+  "name": "Silk-Print Hobo",
+  "category": "ladies-bags",
+  "type": "Shoulder bag",
+  "price": null,
+  "description": "A soft hobo with knotted handles in painterly floral prints. Each print is its own character.",
+  "colors": [
+   {
+    "color": "Green blossom",
+    "hex": "#2f5a3a"
+   },
+   {
+    "color": "Water garden",
+    "hex": "#2f5f9a"
+   },
+   {
+    "color": "Golden peony",
+    "hex": "#a4517e"
+   },
+   {
+    "color": "Red peony",
+    "hex": "#a83a1c"
+   },
+   {
+    "color": "Old gold",
+    "hex": "#94701e"
+   },
+   {
+    "color": "Dusty rose",
+    "hex": "#a4686a"
+   },
+   {
+    "color": "Lotus teal",
+    "hex": "#2d6b70"
+   },
+   {
+    "color": "Violet",
+    "hex": "#6a45b0"
+   },
+   {
+    "color": "White orchid",
+    "hex": "#e6dfe0"
+   },
+   {
+    "color": "Midnight maple",
+    "hex": "#2a1822"
+   },
+   {
+    "color": "Ink peony",
+    "hex": "#3b3252"
+   },
+   {
+    "color": "Autumn palace",
+    "hex": "#cfc4ba"
+   },
+   {
+    "color": "Ochre branch",
+    "hex": "#a8812f"
+   },
+   {
+    "color": "Persimmon",
+    "hex": "#e6dcc8"
+   },
+   {
+    "color": "Black pomegranate",
+    "hex": "#1c1614"
+   },
+   {
+    "color": "Ivory bloom",
+    "hex": "#ddd8c8"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/silk-print-hobo-1.webp",
+    "color": "Green blossom",
+    "alt": "Silk-Print Hobo in green blossom",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-2.webp",
+    "color": "Water garden",
+    "alt": "Silk-Print Hobo in water garden",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-3.webp",
+    "color": "Golden peony",
+    "alt": "Silk-Print Hobo in golden peony",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-4.webp",
+    "color": "Red peony",
+    "alt": "Silk-Print Hobo in red peony",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-5.webp",
+    "color": "Old gold",
+    "alt": "Silk-Print Hobo in old gold",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-6.webp",
+    "color": "Dusty rose",
+    "alt": "Silk-Print Hobo in dusty rose",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-7.webp",
+    "color": "Lotus teal",
+    "alt": "Silk-Print Hobo in lotus teal",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-8.webp",
+    "color": "Violet",
+    "alt": "Silk-Print Hobo in violet",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-9.webp",
+    "color": "White orchid",
+    "alt": "Silk-Print Hobo in white orchid",
+    "width": 1280,
+    "height": 1280,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-10.webp",
+    "color": "Midnight maple",
+    "alt": "Silk-Print Hobo in midnight maple",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-11.webp",
+    "color": "Ink peony",
+    "alt": "Silk-Print Hobo in ink peony",
+    "width": 1117,
+    "height": 1117,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-12.webp",
+    "color": "Autumn palace",
+    "alt": "Silk-Print Hobo in autumn palace",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-13.webp",
+    "color": "Ochre branch",
+    "alt": "Silk-Print Hobo in ochre branch",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-14.webp",
+    "color": "Persimmon",
+    "alt": "Silk-Print Hobo in persimmon",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-15.webp",
+    "color": "Black pomegranate",
+    "alt": "Silk-Print Hobo in black pomegranate",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/silk-print-hobo-16.webp",
+    "color": "Ivory bloom",
+    "alt": "Silk-Print Hobo in ivory bloom",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "buckled-carryall",
+  "name": "Buckled Carryall",
+  "category": "ladies-bags",
+  "type": "Handbag",
+  "price": null,
+  "description": "An everyday carryall with a soft, dipped top, buckled side straps and two zipped front pockets. Includes a longer shoulder strap.",
+  "colors": [
+   {
+    "color": "Tan",
+    "hex": "#a87a5c"
+   },
+   {
+    "color": "Taupe",
+    "hex": "#a8978a"
+   },
+   {
+    "color": "Dusty pink",
+    "hex": "#b59485"
+   },
+   {
+    "color": "Black",
+    "hex": "#262626"
+   },
+   {
+    "color": "Ivory",
+    "hex": "#e2dfda"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/buckled-carryall-1.webp",
+    "color": "Tan",
+    "alt": "Buckled Carryall in tan",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/buckled-carryall-2.webp",
+    "color": "Taupe",
+    "alt": "Buckled Carryall in taupe",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/buckled-carryall-3.webp",
+    "color": "Dusty pink",
+    "alt": "Buckled Carryall in dusty pink",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/buckled-carryall-4.webp",
+    "color": "Black",
+    "alt": "Buckled Carryall in black",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/buckled-carryall-5.webp",
+    "color": "Ivory",
+    "alt": "Buckled Carryall in ivory",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "doodle-print-tote",
+  "name": "Doodle-Print Tote",
+  "category": "ladies-bags",
+  "type": "Tote",
+  "price": null,
+  "description": "A light everyday tote with a hand-drawn style print and slim contrast handles.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#2b2b2b"
+   },
+   {
+    "color": "Brown",
+    "hex": "#8a5a35"
+   },
+   {
+    "color": "Blue",
+    "hex": "#7ba0c4"
+   },
+   {
+    "color": "Pink",
+    "hex": "#dfa0ac"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/doodle-print-tote-1.webp",
+    "color": "Black",
+    "alt": "Doodle-Print Tote in black",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/doodle-print-tote-2.webp",
+    "color": "Brown",
+    "alt": "Doodle-Print Tote in brown",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/doodle-print-tote-3.webp",
+    "color": "Blue",
+    "alt": "Doodle-Print Tote in blue",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/doodle-print-tote-4.webp",
+    "color": "Pink",
+    "alt": "Doodle-Print Tote in pink",
+    "width": 600,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "stitched-lines-tote",
+  "name": "Stitched Lines Tote",
+  "category": "ladies-bags",
+  "type": "Tote",
+  "price": null,
+  "description": "A wide, open tote with raised multicolour stitching over a quilted ground.",
+  "colors": [
+   {
+    "color": "Ivory",
+    "hex": "#e4dccb"
+   },
+   {
+    "color": "Pink",
+    "hex": "#e09aa0"
+   },
+   {
+    "color": "Black",
+    "hex": "#1e2028"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/stitched-lines-tote-1.webp",
+    "color": "Ivory",
+    "alt": "Stitched Lines Tote in ivory",
+    "width": 800,
+    "height": 736,
+    "cutout": false
+   },
+   {
+    "url": "/products/stitched-lines-tote-2.webp",
+    "color": "Pink",
+    "alt": "Stitched Lines Tote in pink",
+    "width": 800,
+    "height": 736,
+    "cutout": false
+   },
+   {
+    "url": "/products/stitched-lines-tote-3.webp",
+    "color": "Black",
+    "alt": "Stitched Lines Tote in black",
+    "width": 800,
+    "height": 736,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "barrel-sport-bag",
+  "name": "Barrel Sport Bag",
+  "category": "ladies-bags",
+  "type": "Crossbody",
+  "price": null,
+  "description": "A bright little barrel bag with webbing handles, a zipped front pocket and a wide crossbody strap.",
+  "colors": [
+   {
+    "color": "Lilac",
+    "hex": "#b9a1cf"
+   },
+   {
+    "color": "Blue",
+    "hex": "#1f4fc4"
+   },
+   {
+    "color": "Aqua",
+    "hex": "#62b8b8"
+   },
+   {
+    "color": "Red",
+    "hex": "#e2351f"
+   },
+   {
+    "color": "Green",
+    "hex": "#157a3a"
+   },
+   {
+    "color": "Coral",
+    "hex": "#f07f85"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/barrel-sport-bag-1.webp",
+    "color": "Lilac",
+    "alt": "Barrel Sport Bag in lilac",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-2.webp",
+    "color": "Blue",
+    "alt": "Barrel Sport Bag in blue",
+    "width": 800,
+    "height": 800,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-3.webp",
+    "color": "Aqua",
+    "alt": "Barrel Sport Bag in aqua",
+    "width": 1400,
+    "height": 841,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-4.webp",
+    "color": "Red",
+    "alt": "Barrel Sport Bag in red",
+    "width": 1400,
+    "height": 865,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-5.webp",
+    "color": "Green",
+    "alt": "Barrel Sport Bag in green",
+    "width": 1280,
+    "height": 709,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-6.webp",
+    "color": "Coral",
+    "alt": "Barrel Sport Bag in coral",
+    "width": 1400,
+    "height": 1400,
+    "cutout": true
+   },
+   {
+    "url": "/products/barrel-sport-bag-7.webp",
+    "color": null,
+    "alt": "Barrel Sport Bag",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/barrel-sport-bag-8.webp",
+    "color": null,
+    "alt": "Barrel Sport Bag",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/barrel-sport-bag-9.webp",
+    "color": null,
+    "alt": "Barrel Sport Bag",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "canvas-sling-hobo",
+  "name": "Canvas Sling Hobo",
+  "category": "ladies-bags",
+  "type": "Crossbody",
+  "price": null,
+  "description": "A soft crescent sling for days on the move, with a wide strap and a relaxed shape.",
+  "colors": [
+   {
+    "color": "Black",
+    "hex": "#201f1e"
+   },
+   {
+    "color": "Cream",
+    "hex": "#dccdaa"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/canvas-sling-hobo-1.webp",
+    "color": "Black",
+    "alt": "Canvas Sling Hobo in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/canvas-sling-hobo-2.webp",
+    "color": "Cream",
+    "alt": "Canvas Sling Hobo in cream",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "campus-print-backpack",
+  "name": "Campus Print Backpack",
+  "category": "ladies-bags",
+  "type": "Backpack",
+  "price": 1399,
+  "description": "A lightweight everyday backpack with side pockets and a zipped front, in small-scale prints.",
+  "colors": [
+   {
+    "color": "Lilac bow",
+    "hex": "#b7a3c8"
+   },
+   {
+    "color": "Black bow",
+    "hex": "#1a1a1f"
+   },
+   {
+    "color": "Blue bow",
+    "hex": "#a9c3dc"
+   },
+   {
+    "color": "Brown bow",
+    "hex": "#d8c8b0"
+   },
+   {
+    "color": "Cherry",
+    "hex": "#c8504a"
+   },
+   {
+    "color": "Strawberry",
+    "hex": "#e4d2c2"
+   },
+   {
+    "color": "Rosebud",
+    "hex": "#cfa24a"
+   },
+   {
+    "color": "Bluebell",
+    "hex": "#8aa8bf"
+   },
+   {
+    "color": "Pink floral",
+    "hex": "#e8c5c9"
+   },
+   {
+    "color": "Tulip",
+    "hex": "#dd9a55"
+   },
+   {
+    "color": "Blush sprig",
+    "hex": "#f0dcd8"
+   },
+   {
+    "color": "Olive sprig",
+    "hex": "#a9a88a"
+   },
+   {
+    "color": "Navy sprig",
+    "hex": "#5c6685"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/campus-print-backpack-1.webp",
+    "color": "Lilac bow",
+    "alt": "Campus Print Backpack in lilac bow",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-2.webp",
+    "color": "Black bow",
+    "alt": "Campus Print Backpack in black bow",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-3.webp",
+    "color": "Blue bow",
+    "alt": "Campus Print Backpack in blue bow",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-4.webp",
+    "color": "Brown bow",
+    "alt": "Campus Print Backpack in brown bow",
+    "width": 1400,
+    "height": 1400,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-5.webp",
+    "color": "Cherry",
+    "alt": "Campus Print Backpack in cherry",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-6.webp",
+    "color": "Strawberry",
+    "alt": "Campus Print Backpack in strawberry",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-7.webp",
+    "color": "Rosebud",
+    "alt": "Campus Print Backpack in rosebud",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-8.webp",
+    "color": "Bluebell",
+    "alt": "Campus Print Backpack in bluebell",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-9.webp",
+    "color": "Pink floral",
+    "alt": "Campus Print Backpack in pink floral",
+    "width": 750,
+    "height": 769,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-10.webp",
+    "color": "Tulip",
+    "alt": "Campus Print Backpack in tulip",
+    "width": 750,
+    "height": 1000,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-11.webp",
+    "color": "Blush sprig",
+    "alt": "Campus Print Backpack in blush sprig",
+    "width": 750,
+    "height": 769,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-12.webp",
+    "color": "Olive sprig",
+    "alt": "Campus Print Backpack in olive sprig",
+    "width": 750,
+    "height": 769,
+    "cutout": false
+   },
+   {
+    "url": "/products/campus-print-backpack-13.webp",
+    "color": "Navy sprig",
+    "alt": "Campus Print Backpack in navy sprig",
+    "width": 750,
+    "height": 769,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ },
+ {
+  "slug": "ink-cloud-backpack",
+  "name": "Ink Cloud Backpack",
+  "category": "ladies-bags",
+  "type": "Backpack",
+  "price": null,
+  "description": "A roomy backpack washed in watercolour ink tones with a script print, zipped front pocket and side pockets.",
+  "colors": [
+   {
+    "color": "Pink",
+    "hex": "#d98f98"
+   },
+   {
+    "color": "Blue",
+    "hex": "#4d79ab"
+   },
+   {
+    "color": "Black",
+    "hex": "#4d5365"
+   },
+   {
+    "color": "Olive",
+    "hex": "#8d9471"
+   },
+   {
+    "color": "Yellow",
+    "hex": "#e6cf62"
+   }
+  ],
+  "sizes": [],
+  "images": [
+   {
+    "url": "/products/ink-cloud-backpack-1.webp",
+    "color": "Pink",
+    "alt": "Ink Cloud Backpack in pink",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-2.webp",
+    "color": "Pink",
+    "alt": "Ink Cloud Backpack in pink",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-3.webp",
+    "color": "Pink",
+    "alt": "Ink Cloud Backpack in pink",
+    "width": 750,
+    "height": 750,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-4.webp",
+    "color": "Blue",
+    "alt": "Ink Cloud Backpack in blue",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-5.webp",
+    "color": "Blue",
+    "alt": "Ink Cloud Backpack in blue",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-6.webp",
+    "color": "Black",
+    "alt": "Ink Cloud Backpack in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-7.webp",
+    "color": "Black",
+    "alt": "Ink Cloud Backpack in black",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-8.webp",
+    "color": "Olive",
+    "alt": "Ink Cloud Backpack in olive",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-9.webp",
+    "color": "Olive",
+    "alt": "Ink Cloud Backpack in olive",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-10.webp",
+    "color": "Yellow",
+    "alt": "Ink Cloud Backpack in yellow",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   },
+   {
+    "url": "/products/ink-cloud-backpack-11.webp",
+    "color": "Yellow",
+    "alt": "Ink Cloud Backpack in yellow",
+    "width": 800,
+    "height": 800,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": null
+ }
+]

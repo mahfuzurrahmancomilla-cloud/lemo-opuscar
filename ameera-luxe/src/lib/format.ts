@@ -1,0 +1,35 @@
+export const taka = (n: number) => '৳' + n.toLocaleString('en-IN')
+
+export const normalisePhone = (raw: string) => {
+  const d = raw.replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x09e6)).replace(/\D/g, '')
+  return d.startsWith('880') ? d.slice(2) : d
+}
+export const isPhone = (p: string) => /^01[3-9]\d{8}$/.test(p)
+
+export const whatsapp = (number: string, text: string) =>
+  `https://wa.me/88${normalisePhone(number)}?text=${encodeURIComponent(text)}`
+
+export const discountPct = (price: number, was: number | null) => (was && was > price ? Math.round((1 - price / was) * 100) : 0)
+
+export const dateTime = (d: Date | string) =>
+  new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })
+export const date = (d: Date | string) =>
+  new Date(d).toLocaleDateString('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', year: 'numeric' })
+
+/** Server only, and read while running: changing it needs a restart, not a new build. */
+export const siteUrl = () => (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')).replace(/\/$/, '')
+
+export const slugify = (s: string) =>
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+
+export const ORDER_STATUS: Record<string, string> = {
+  pending: 'Order received', confirmed: 'Confirmed', packed: 'Packed', shipped: 'With the courier',
+  delivered: 'Delivered', cancelled: 'Cancelled', returned: 'Returned',
+}
+export const PAYMENT_METHOD: Record<string, string> = {
+  cod: 'Cash on delivery', bkash: 'bKash', sslcommerz: 'Card, Nagad or mobile banking',
+  bkash_manual: 'bKash Send Money', nagad_manual: 'Nagad Send Money',
+}
+export const PAYMENT_STATUS: Record<string, string> = {
+  unpaid: 'Not paid yet', awaiting_verification: 'Payment being checked', paid: 'Paid', failed: 'Payment not completed', refunded: 'Refunded',
+}

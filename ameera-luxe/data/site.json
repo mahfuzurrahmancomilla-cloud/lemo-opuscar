@@ -1,0 +1,134 @@
+{
+ "categories": [
+  {
+   "slug": "ladies-bags",
+   "name": "Ladies Bags",
+   "description": "Structured satchels, soft shoulder bags and evening clutches.",
+   "image": "/products/woven-knot-clutch-2.webp"
+  },
+  {
+   "slug": "ladies-three-piece",
+   "name": "Ladies Three Piece",
+   "description": "Printed and embroidered three piece sets for every day and for occasions.",
+   "image": "/products/emerald-lattice-three-piece-1.webp"
+  },
+  {
+   "slug": "attar-perfumes",
+   "name": "Attar & Perfumes",
+   "description": "Concentrated oils and spray perfumes, chosen one by one.",
+   "image": "/models/fragrance-poster.webp"
+  },
+  {
+   "slug": "mens-panjabi",
+   "name": "Men's Panjabi",
+   "description": "Band collars, clean cuffs and a long, straight line.",
+   "image": "/products/textured-panjabi-4.webp"
+  },
+  {
+   "slug": "mens-shoes",
+   "name": "Men's Shoes",
+   "description": "Loafers, sneakers and trail shoes.",
+   "image": "/products/side-zip-loafer-1.webp"
+  },
+  {
+   "slug": "fashion-accessories",
+   "name": "Fashion Accessories",
+   "description": "Hair claws, clips, backpacks and small finishing touches.",
+   "image": "/products/satin-polka-bow-claw-1.webp"
+  }
+ ],
+ "settings": {
+  "store": {
+   "name": "Ameera Luxe",
+   "tagline": "Elegance Beyond Ordinary.",
+   "phone": "01999893812",
+   "whatsapp": "01999893812",
+   "email": "",
+   "address": "43/4 Dholpur, Golapbag, Dhaka, Bangladesh",
+   "hours": "",
+   "facebook": "https://www.facebook.com/Ameeraluxe/",
+   "instagram": "ameeraluxe26",
+   "announcement": "Cash on delivery across Bangladesh"
+  },
+  "delivery": {
+   "inside_dhaka": 80,
+   "outside_dhaka": 150,
+   "inside_eta": "",
+   "outside_eta": "",
+   "free_over": null,
+   "confirmed": false
+  },
+  "payments": {
+   "cod": true,
+   "bkash_number": "",
+   "nagad_number": ""
+  },
+  "tracking": {
+   "ga4": "",
+   "google_ads": "",
+   "google_ads_label": "",
+   "meta_pixel": "",
+   "search_console": ""
+  },
+  "checklist": {
+   "policies": false,
+   "rights": false
+  }
+ },
+ "pages": [
+  {
+   "slug": "about",
+   "title": "About Ameera Luxe",
+   "body": "Ameera Luxe is a fashion, fragrance and lifestyle shop in Dhaka. We choose bags, three pieces, panjabi, shoes and accessories one design at a time, and we show each one as clearly as we can so that you know what will arrive at your door.\n\n## How we work\nEvery order is confirmed by phone or WhatsApp before it is packed. If a colour or size you chose is not available, we tell you then, before anything is sent.\n\n## Visit the showroom\n43/4 Dholpur, Golapbag, Dhaka, Bangladesh. Message us on WhatsApp before you travel and we will have the pieces you like ready to see."
+  },
+  {
+   "slug": "delivery",
+   "title": "Delivery information",
+   "body": "We deliver throughout Bangladesh. The delivery charge depends on your address and is always shown at checkout before you confirm your order.\n\n{{delivery_rates}}\n\n## What happens after you order\n1. You receive an order number straight away.\n2. We call or message you to confirm the items, colour, size and address.\n3. We pack and hand your parcel to the courier.\n4. You can follow each step on the order tracking page.\n\n## Cash on delivery\nYou can pay in cash when the parcel arrives. Please keep your phone switched on so the courier can reach you."
+  },
+  {
+   "slug": "returns",
+   "title": "Return & exchange policy",
+   "body": "If something is wrong with your order, tell us as soon as it arrives and we will put it right.\n\n## When we exchange or refund\n- The item arrived damaged or faulty.\n- You received a different product, colour or size from the one confirmed.\n\n## How to ask\nSend your order number and clear photos to us on WhatsApp. Please keep the item unused, with its original packaging and tags, until we reply.\n\n## What we cannot take back\nFor hygiene reasons, opened fragrances and worn hair accessories cannot be returned unless they are faulty."
+  },
+  {
+   "slug": "privacy",
+   "title": "Privacy policy",
+   "body": "This page explains what we collect and why.\n\n## What we collect\nWhen you order, we ask for your name, phone number, delivery address and any notes you add. If you create an account, we also store your password in a scrambled form that we cannot read.\n\n## How we use it\nWe use these details to confirm, deliver and support your order. We share your name, phone number and address with the courier who delivers it. Online payments are handled by the payment provider; we never see your PIN or card number.\n\n## Cookies and measurement\nWe use a cookie to keep you signed in, and your browser's storage to remember your bag and wishlist. If we switch on Google or Meta measurement tools, they collect information about visits to help us understand which adverts work.\n\n## Your choices\nMessage us on WhatsApp to see, correct or delete the details we hold about you."
+  },
+  {
+   "slug": "terms",
+   "title": "Terms & conditions",
+   "body": "By ordering from Ameera Luxe you agree to these terms.\n\n## Orders\nYour order is a request to buy. It is accepted when we confirm it by phone or message. We may decline an order if an item is unavailable, or if we cannot reach you.\n\n## Prices\nPrices are in Bangladeshi Taka. The total shown at checkout, including delivery, is the total you pay.\n\n## Product pictures\nWe try to show colours accurately. Screens and lighting vary, so small differences are possible.\n\n## Payment\nYou can pay by cash on delivery, or by the online methods shown at checkout. An online payment is complete only when the payment provider confirms it to us."
+  }
+ ],
+ "banners": [
+  {
+   "title": "Coral, in full bloom",
+   "subtitle": "Blossom prints edged in warm coral.",
+   "cta": "See the three piece",
+   "href": "/product/coral-blossom-three-piece",
+   "image": "/products/coral-blossom-three-piece-2.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "title": "The emerald lattice",
+   "subtitle": "Tassel ties, a floral border, a printed dupatta.",
+   "cta": "See the three piece",
+   "href": "/product/emerald-lattice-three-piece",
+   "image": "/products/emerald-lattice-three-piece-1.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "title": "Indigo and air",
+   "subtitle": "A light paisley with a long, moving dupatta.",
+   "cta": "See the three piece",
+   "href": "/product/indigo-paisley-three-piece",
+   "image": "/products/indigo-paisley-three-piece-1.webp",
+   "width": 1067,
+   "height": 1600
+  }
+ ]
+}

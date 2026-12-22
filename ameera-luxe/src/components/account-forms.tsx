@@ -1,0 +1,6 @@
+'use client'
+import { login, register, track } from '@/app/(store)/actions'
+import { ActionForm, Field } from './forms'
+export const TrackForm = () => <ActionForm action={track} submit="Find my order">{() => <><Field label="Order number" name="number" placeholder="AL261222-12345" autoCapitalize="characters" autoComplete="off" /><Field label="Phone number used for the order" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" /></>}</ActionForm>
+export const LoginForm = ({ admin }: { admin?: boolean }) => <ActionForm action={login} submit="Sign in">{() => <>{admin && <input type="hidden" name="admin" value="1" />}<Field label="Phone number" name="phone" type="tel" inputMode="tel" autoComplete="username" /><Field label="Password" name="password" type="password" autoComplete="current-password" /></>}</ActionForm>
+export const RegisterForm = () => <ActionForm action={register} submit="Create account">{(s) => <><Field scope="r" label="Full name" name="name" autoComplete="name" error={s?.fields?.name} /><Field scope="r" label="Phone number" name="phone" type="tel" inputMode="tel" autoComplete="username" error={s?.fields?.phone} /><Field scope="r" label="Password" name="password" type="password" autoComplete="new-password" hint="At least 8 characters." error={s?.fields?.password} /></>}</ActionForm>
