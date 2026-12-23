@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from 'react'
 import { checkout } from '@/app/(store)/actions'
 import { bag } from '@/lib/bag'
 import { DISTRICTS } from '@/lib/districts'
-import { deliveryLines, isPhone, normalisePhone, taka, whatsapp } from '@/lib/format'
+import { deliveryLines, isPhone, normalisePhone, taka } from '@/lib/format'
 import type { PayMethod } from '@/lib/settings'
 import { track } from '@/lib/track'
-import { CouponBox, Totals, useQuote } from './bag-view'
+import { CouponBox, Totals, useQuote, WhatsAppOrder } from './bag-view'
 import { Field } from './forms'
 import { WhatsAppIcon } from './icons'
 
@@ -106,7 +106,7 @@ export function Checkout({ methods, phone, delivery, initial }: { methods: Metho
           {msg && <p role="alert" className="border-l-2 border-error pl-4 text-error">{msg}</p>}
           <button className="btn w-full" disabled={busy || !quote || !methods.length || quote.lines.some((l) => l.problem)} data-place-order>{busy ? 'Placing your order…' : method && !m?.number && method !== 'cod' ? 'Continue to payment' : 'Place order'}</button>
           <p className="text-sm text-cocoa">By ordering you agree to our <Link href="/info/terms" className="underline underline-offset-4">terms</Link> and <Link href="/info/returns" className="underline underline-offset-4">return policy</Link>.</p>
-          <a href={whatsapp(phone, 'Hello Ameera Luxe, I need help with my order.')} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem]"><WhatsAppIcon className="size-5" /><span className="link">Need help? Message us</span></a>
+          {quote && <WhatsAppOrder quote={quote} phone={phone} details={() => { const f = new FormData(form.current!), g = (k: string) => String(f.get(k) ?? '').trim(); return [['Name', g('name')], ['Phone', g('phone')], ['Address', [g('address'), g('area'), district].filter(Boolean).join(', ')], ['Notes', g('notes')]].flatMap(([k, v]) => (v ? [`${k}: ${v}`] : [])) }} />}
         </div></aside>
       </form>
     </div>

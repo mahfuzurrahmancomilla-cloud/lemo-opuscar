@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Quote } from '@/lib/orders'
 import { bag, useStore } from '@/lib/bag'
-import { taka } from '@/lib/format'
-import { Icon } from './icons'
+import { taka, whatsappOrder } from '@/lib/format'
+import { Icon, WhatsAppIcon } from './icons'
 import { Qty } from './buy-box'
 
 /** Always shows the server's current prices for what is in the bag. */
@@ -74,4 +74,14 @@ export function CouponBox({ quote }: { quote: Quote }) {
       <p id="coupon-msg" className="mt-1 text-sm text-error" aria-live="polite">{coupon && quote.coupon && !quote.coupon.ok ? quote.coupon.message : ''}</p>
     </div>
   )
+}
+
+/** `details` adds what the customer has already typed at checkout. */
+export function WhatsAppOrder({ quote, phone, details, className = '' }: { quote: Quote; phone: string; details?: () => string[]; className?: string }) {
+  if (!quote.lines.length || quote.lines.some((l) => l.problem)) return null
+  const href = (extra: string[]) => whatsappOrder(phone, quote.lines, [
+    quote.discount > 0 ? `Discount (${quote.coupon?.code}): -${taka(quote.discount)}` : '',
+    quote.delivery == null ? '' : `Delivery: ${quote.delivery ? taka(quote.delivery) : 'Free'}`,
+    `${quote.delivery == null ? 'Total before delivery' : 'Total'}: ${taka(quote.total)}`, ...extra])
+  return <a href={href([])} onClick={(e) => { if (details) e.currentTarget.href = href(details()) }} target="_blank" rel="noopener" className={`btn btn-line w-full ${className}`} data-wa-order><WhatsAppIcon className="size-5" />Order on WhatsApp</a>
 }

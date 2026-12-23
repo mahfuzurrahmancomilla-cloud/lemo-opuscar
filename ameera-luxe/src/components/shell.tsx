@@ -10,7 +10,7 @@ import { whatsapp } from '@/lib/format'
 import { Dialog } from './dialog'
 import { Icon, WhatsAppIcon } from './icons'
 import { Logo } from './emblem'
-import { Lines, Totals, useQuote } from './bag-view'
+import { Lines, Totals, useQuote, WhatsAppOrder } from './bag-view'
 import { BuyBox } from './buy-box'
 import { Price } from './price'
 
@@ -79,7 +79,7 @@ export function Header({ categories, store, signedIn, phone }: ShellProps) {
       <Dialog open={panel === 'search'} onClose={() => setPanel(null)} label="Search" className="drawer-t inset-x-0 top-0 max-h-dvh w-screen overflow-y-auto">
         <Search onDone={() => setPanel(null)} categories={categories} go={(q) => { setPanel(null); router.push(`/shop?q=${encodeURIComponent(q)}`) }} />
       </Dialog>
-      <Dialog open={panel === 'bag'} onClose={() => setPanel(null)} label="Your bag" className="drawer-r inset-y-0 right-0 left-auto h-dvh w-[min(29rem,100vw)]"><BagPanel close={() => setPanel(null)} /></Dialog>
+      <Dialog open={panel === 'bag'} onClose={() => setPanel(null)} label="Your bag" className="drawer-r inset-y-0 right-0 left-auto h-dvh w-[min(29rem,100vw)]"><BagPanel phone={phone} close={() => setPanel(null)} /></Dialog>
       <Dialog open={!!quick} onClose={() => setQuick(null)} label="Quick view" className="pop inset-0 m-auto h-fit max-h-[92dvh] w-[min(60rem,94vw)] overflow-y-auto max-md:mb-0 max-md:w-screen">{quick && <Quick slug={quick} phone={phone} close={() => setQuick(null)} />}</Dialog>
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 grid place-items-center">{said && <p className="bg-espresso px-5 py-3 text-sm text-ivory">{said}</p>}</div>
@@ -103,7 +103,7 @@ function FloatingHelp({ quiet, phone, count, openBag }: { quiet: boolean; phone:
   )
 }
 
-function BagPanel({ close }: { close: () => void }) {
+function BagPanel({ close, phone }: { close: () => void; phone: string }) {
   const { quote, items, error, retry } = useQuote()
   return (
     <div className="flex h-full flex-col">
@@ -118,6 +118,7 @@ function BagPanel({ close }: { close: () => void }) {
           <div className="border-t border-espresso/15 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <Totals quote={quote} />
             <Link href="/checkout" onClick={close} className={`btn mt-5 w-full ${quote.lines.some((l) => l.problem) ? 'pointer-events-none opacity-45' : ''}`}>Check out</Link>
+            <WhatsAppOrder quote={quote} phone={phone} className="mt-3" />
             <Link href="/bag" onClick={close} className="mt-1 flex min-h-11 items-center justify-center text-[0.9375rem]"><span className="link">View bag and add a coupon</span></Link>
           </div>
         </>

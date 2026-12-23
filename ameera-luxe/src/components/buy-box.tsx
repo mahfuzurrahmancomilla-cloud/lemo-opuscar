@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import type { Product, Variant } from '@/lib/catalog'
 import { bag, ui } from '@/lib/bag'
 import { track } from '@/lib/track'
-import { taka, whatsapp } from '@/lib/format'
+import { taka, whatsapp, whatsappOrder } from '@/lib/format'
 import { Icon, WhatsAppIcon } from './icons'
 import { Price } from './price'
 
@@ -54,6 +54,8 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded, onPick 
     if (then === 'checkout') router.push('/checkout'); else ui.send({ bag: true })
   }
   const ask = whatsapp(phone, `Hello Ameera Luxe, I am interested in ${p.name}${color ? ` in ${color}` : ''}${size ? `, size ${size}` : ''}. ${url}`)
+  const gone = colorGone || variant?.stock === 0
+  const order = whatsappOrder(phone, [{ name: p.name, color, size, qty, price: price ?? 0 }], [url])
   const stock = colorGone || variant?.stock === 0 ? 'Sold out' : variant?.stock != null ? (variant.stock <= 3 ? `Only ${variant.stock} left` : 'In stock') : p.price == null ? 'Ask us about availability' : 'We confirm availability by phone before dispatch'
 
   return (
@@ -98,7 +100,8 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded, onPick 
               <button type="button" className="btn" disabled={colorGone || variant?.stock === 0} onClick={() => add('bag')}>Add to bag</button>
               <button type="button" className="btn btn-line" disabled={colorGone || variant?.stock === 0} onClick={() => add('checkout')}>Buy now</button>
             </div>
-            <a href={ask} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem]"><WhatsAppIcon className="size-5" /><span className="link">Ask about this on WhatsApp</span></a>
+            {gone ? <a href={ask} target="_blank" rel="noopener" className="btn btn-line mt-3 w-full"><WhatsAppIcon className="size-5" />Ask about this on WhatsApp</a>
+              : <a href={order} target="_blank" rel="noopener" className="btn btn-line mt-3 w-full" data-wa-order onClick={(e) => { if (!variant) { e.preventDefault(); setNeed(true); sizeRef.current?.scrollIntoView({ block: 'center' }) } }}><WhatsAppIcon className="size-5" />Order on WhatsApp</a>}
           </>
         ) : (
           <>

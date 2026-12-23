@@ -42,3 +42,10 @@ export function deliveryLines(d: Rates): string[] {
   if (freeEverywhere(d) && d.inside_eta === d.outside_eta) return ['Free delivery throughout Bangladesh' + (d.inside_eta ? `, ${d.inside_eta}` : '')]
   return [`Inside Dhaka: ${at(d.inside_dhaka, d.inside_eta)}`, `Outside Dhaka: ${at(d.outside_dhaka, d.outside_eta)}`, ...(d.free_over != null && !freeEverywhere(d) ? [`Free delivery on orders of ${taka(d.free_over)} or more`] : [])]
 }
+
+type OrderLine = { name: string; color: string | null; size: string | null; qty: number; price: number }
+/** An order written out as a WhatsApp message, for customers who would rather not use the checkout. */
+export function whatsappOrder(number: string, lines: OrderLine[], more: string[] = []) {
+  const items = lines.map((l, i) => `${i + 1}. ${[l.name, l.color, l.size && `size ${l.size}`].filter(Boolean).join(', ')}\n${l.qty} x ${taka(l.price)} = ${taka(l.price * l.qty)}`)
+  return whatsapp(number, ['Hello Ameera Luxe, I would like to order:', items.join('\n'), more.filter(Boolean).join('\n')].filter(Boolean).join('\n\n'))
+}
