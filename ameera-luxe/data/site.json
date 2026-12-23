@@ -56,7 +56,7 @@
    "inside_eta": "",
    "outside_eta": "",
    "free_over": null,
-   "confirmed": false
+   "confirmed": true
   },
   "payments": {
    "cod": true,

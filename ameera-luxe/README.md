@@ -73,7 +73,7 @@ The tests **erase the database they use**, so its name must end in `_test`. They
 - Prices for 13 pieces whose photos had none: the nine suits, the quilted vanity bag, the half-moon bag, the doodle tote and the canvas sling.
 - The suits are unstitched fabric, with the maker, design number and fabrics. The pistachio one has no trouser, so it is listed as a two piece.
 - Panjabi sizes (M to XXL) with the size chart, and shoe sizes 40 to 44. The size chart gives no unit; it is listed as inches.
-- Free delivery nationwide. If you charge for delivery, change it in Admin, Settings.
+- Free delivery nationwide, confirmed by the owner. It can be changed in Admin, Settings.
 
 **Still to confirm**
 
