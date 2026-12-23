@@ -76,12 +76,12 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
   }
   const move = (i: number, to: number) => { const x = [...images]; const [m] = x.splice(i, 1); x.splice(to, 0, m); putImages(x) }
   const text = (k: 'name' | 'type' | 'price' | 'compare_at' | 'size_note' | 'slug' | 'meta_title', label: string, hint?: string, more: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
-    <label className="block text-[0.9375rem] font-medium">{label}<input name={k} className="field mt-1.5 font-normal" value={f[k]} onChange={(e) => set(k, e.target.value)} aria-invalid={msg.field === k || undefined} {...more} />{hint && <span className="mt-1 block text-sm font-normal text-cocoa">{hint}</span>}</label>
+    <label className="block text-[0.9375rem] font-medium">{label}<input name={k} className="field mt-1.5 font-normal" value={f[k]} onChange={(e) => set(k, e.target.value)} aria-invalid={msg.field === k || undefined} {...more} />{hint && <span className="mt-1 block text-sm font-normal text-mauve">{hint}</span>}</label>
   )
   const area = (k: 'description' | 'details' | 'meta_description', label: string, rows: number, hint?: string) => (
-    <label className="block text-[0.9375rem] font-medium">{label}<textarea name={k} rows={rows} className="field mt-1.5 font-normal" value={f[k]} onChange={(e) => set(k, e.target.value)} />{hint && <span className="mt-1 block text-sm font-normal text-cocoa">{hint}</span>}</label>
+    <label className="block text-[0.9375rem] font-medium">{label}<textarea name={k} rows={rows} className="field mt-1.5 font-normal" value={f[k]} onChange={(e) => set(k, e.target.value)} />{hint && <span className="mt-1 block text-sm font-normal text-mauve">{hint}</span>}</label>
   )
-  const tool = 'grid size-9 place-items-center border border-espresso/25 bg-white text-sm disabled:opacity-30 enabled:hover:border-espresso'
+  const tool = 'grid size-9 place-items-center border border-plum/25 bg-white text-sm disabled:opacity-30 enabled:hover:border-plum'
   return (
     <div className="pb-28">
       <div className="grid gap-x-12 gap-y-12 xl:grid-cols-[1fr_20rem]">
@@ -100,36 +100,36 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
 
           <section>
             <h2 className="display-3">Photos</h2>
-            <p className="mt-1 text-cocoa">The first photo is the main one. Link photos to a colour so they change when a customer picks it.</p>
+            <p className="mt-1 text-mauve">The first photo is the main one. Link photos to a colour so they change when a customer picks it.</p>
             {images.length > 0 && <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{images.map((im, i) => (
               <li key={im.url + i} data-photo>
-                <span className="relative block aspect-[4/5] bg-beige/60"><Image src={im.url} alt={im.alt} fill sizes="220px" className={im.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />{i === 0 && <span className="absolute top-2 left-2 bg-ivory px-2 py-0.5 text-xs">Main</span>}</span>
+                <span className="relative block aspect-[4/5] bg-lilac/60"><Image src={im.url} alt={im.alt} fill sizes="220px" className={im.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />{i === 0 && <span className="absolute top-2 left-2 bg-cream px-2 py-0.5 text-xs">Main</span>}</span>
                 <div className="mt-2 flex gap-1"><button type="button" className={tool} disabled={!i} onClick={() => move(i, i - 1)} aria-label={`Move photo ${i + 1} earlier`}>←</button><button type="button" className={tool} disabled={i === images.length - 1} onClick={() => move(i, i + 1)} aria-label={`Move photo ${i + 1} later`}>→</button><button type="button" className={`${tool} ml-auto text-error`} onClick={() => putImages(images.filter((_, k) => k !== i))} aria-label={`Remove photo ${i + 1}`}>✕</button></div>
                 {colours.length > 0 && <select aria-label={`Colour shown in photo ${i + 1}`} className="field mt-1 min-h-10 py-1 text-sm" value={im.ck ?? ''} onChange={(e) => putImages(images.map((x, k) => (k === i ? { ...x, ck: e.target.value || null } : x)))}><option value="">All colours</option>{colours.map((c) => <option key={c.key} value={c.key}>{c.name}</option>)}</select>}
                 <input aria-label={`Description of photo ${i + 1}`} placeholder="Describe the photo" className="field mt-1 min-h-10 py-1 text-sm" value={im.alt} onChange={(e) => putImages(images.map((x, k) => (k === i ? { ...x, alt: e.target.value } : x)))} />
               </li>
             ))}</ul>}
-            <label className="mt-5 inline-flex min-h-12 items-center border border-espresso/40 px-6 font-medium focus-within:outline-2 focus-within:outline-bronze hover:border-espresso">Add photos<input type="file" multiple accept="image/*" className="sr-only" data-upload onChange={(e) => { const l = e.target.files; void upload(l).then(() => { e.target.value = '' }) }} /></label>
-            <p aria-live="polite" className="mt-2 text-sm text-cocoa">{up}</p>
+            <label className="mt-5 inline-flex min-h-12 items-center border border-plum/40 px-6 font-medium focus-within:outline-2 focus-within:outline-rose hover:border-plum">Add photos<input type="file" multiple accept="image/*" className="sr-only" data-upload onChange={(e) => { const l = e.target.files; void upload(l).then(() => { e.target.value = '' }) }} /></label>
+            <p aria-live="polite" className="mt-2 text-sm text-mauve">{up}</p>
           </section>
 
           <section>
             <h2 className="display-3">Colours, sizes and stock</h2>
             <ul className="mt-5 space-y-3">{colours.map((c, i) => (
               <li key={c.key} className="grid grid-cols-[3rem_1fr_auto] items-center gap-2 sm:grid-cols-[3rem_1fr_11rem_auto]">
-                <input type="color" aria-label={`Shade of colour ${i + 1}`} value={c.hex} onChange={(e) => putColours(colours.map((x) => (x.key === c.key ? { ...x, hex: e.target.value } : x)))} className="h-12 w-12 cursor-pointer border border-espresso/25 bg-white p-1" />
+                <input type="color" aria-label={`Shade of colour ${i + 1}`} value={c.hex} onChange={(e) => putColours(colours.map((x) => (x.key === c.key ? { ...x, hex: e.target.value } : x)))} className="h-12 w-12 cursor-pointer border border-plum/25 bg-white p-1" />
                 <input aria-label={`Name of colour ${i + 1}`} placeholder="Colour name" className="field" value={c.name} onChange={(e) => putColours(colours.map((x) => (x.key === c.key ? { ...x, name: e.target.value } : x)))} />
                 <select aria-label={`Filter group for colour ${i + 1}`} className="field max-sm:col-start-2" value={c.family} onChange={(e) => putColours(colours.map((x) => (x.key === c.key ? { ...x, family: e.target.value } : x)))}><option value="">Filter group</option>{[...new Set([...FAMILIES, c.family].filter(Boolean))].map((x) => <option key={x}>{x}</option>)}</select>
                 <button type="button" className="min-h-11 px-3 text-sm text-error underline underline-offset-4 max-sm:col-start-3 max-sm:row-start-1" onClick={() => { putColours(colours.filter((x) => x.key !== c.key)); setImages(images.map((x) => (x.ck === c.key ? { ...x, ck: null } : x))) }}>Remove</button>
               </li>
             ))}</ul>
-            <button type="button" className="mt-3 min-h-11 border border-espresso/30 px-4 text-sm font-medium hover:border-espresso" onClick={() => putColours([...colours, { key: newKey(), name: '', hex: '#241c18', family: '' }])}>Add a colour</button>
+            <button type="button" className="mt-3 min-h-11 border border-plum/30 px-4 text-sm font-medium hover:border-plum" onClick={() => putColours([...colours, { key: newKey(), name: '', hex: '#241c18', family: '' }])}>Add a colour</button>
             <div className="mt-6"><SizeInput sizes={sizes} onChange={putSizes} /></div>
             <div className="mt-6 max-w-2xl">{text('size_note', 'Size note', 'Shown beside the size choice, for example how the shoe fits.')}</div>
-            <div className="mt-6 overflow-x-auto"><table className="w-full max-w-2xl text-[0.9375rem]"><caption className="pb-2 text-left text-cocoa">Leave stock empty if you do not count it. Customers can then order, and you confirm by phone. Fill in “Own price” only for options that cost more or less than the main price.</caption>
-              <thead><tr className="border-b border-espresso/25 text-left"><th className="py-2 font-medium">Option</th><th className="py-2 font-medium">In stock</th><th className="py-2 font-medium">Own price</th><th className="py-2 font-medium">On sale</th></tr></thead>
-              <tbody>{rows.map(({ c, s, k }) => { const label = [c && (c.name || 'New colour'), s && `size ${s}`].filter(Boolean).join(', ') || 'One option'; return <tr key={k} className="border-b border-espresso/10"><td className="py-1.5 pr-3">{label}</td><td className="py-1.5"><input aria-label={`Stock of ${label}`} inputMode="numeric" placeholder="Not counted" className="field min-h-11 w-32 py-1" value={cell(k).stock} onChange={(e) => setCell(k, { stock: e.target.value.replace(/\D/g, '') })} /></td><td className="py-1.5 pr-3"><input aria-label={`Own price of ${label}`} inputMode="numeric" placeholder={f.price || 'Main price'} className="field min-h-11 w-28 py-1" value={cell(k).price} onChange={(e) => setCell(k, { price: e.target.value.replace(/\D/g, '') })} /></td><td><input type="checkbox" aria-label={`${label} is on sale`} className="size-5" checked={cell(k).active} onChange={(e) => setCell(k, { active: e.target.checked })} /></td></tr> })}</tbody></table></div>
-            {total !== null && <p className="mt-2 text-sm text-cocoa">{total} in stock altogether</p>}
+            <div className="mt-6 overflow-x-auto"><table className="w-full max-w-2xl text-[0.9375rem]"><caption className="pb-2 text-left text-mauve">Leave stock empty if you do not count it. Customers can then order, and you confirm by phone. Fill in “Own price” only for options that cost more or less than the main price.</caption>
+              <thead><tr className="border-b border-plum/25 text-left"><th className="py-2 font-medium">Option</th><th className="py-2 font-medium">In stock</th><th className="py-2 font-medium">Own price</th><th className="py-2 font-medium">On sale</th></tr></thead>
+              <tbody>{rows.map(({ c, s, k }) => { const label = [c && (c.name || 'New colour'), s && `size ${s}`].filter(Boolean).join(', ') || 'One option'; return <tr key={k} className="border-b border-plum/10"><td className="py-1.5 pr-3">{label}</td><td className="py-1.5"><input aria-label={`Stock of ${label}`} inputMode="numeric" placeholder="Not counted" className="field min-h-11 w-32 py-1" value={cell(k).stock} onChange={(e) => setCell(k, { stock: e.target.value.replace(/\D/g, '') })} /></td><td className="py-1.5 pr-3"><input aria-label={`Own price of ${label}`} inputMode="numeric" placeholder={f.price || 'Main price'} className="field min-h-11 w-28 py-1" value={cell(k).price} onChange={(e) => setCell(k, { price: e.target.value.replace(/\D/g, '') })} /></td><td><input type="checkbox" aria-label={`${label} is on sale`} className="size-5" checked={cell(k).active} onChange={(e) => setCell(k, { active: e.target.checked })} /></td></tr> })}</tbody></table></div>
+            {total !== null && <p className="mt-2 text-sm text-mauve">{total} in stock altogether</p>}
           </section>
         </div>
 
@@ -140,19 +140,19 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
             <Check label="Signature collection" hint="Shown in the signature section." checked={f.signature} onChange={(e) => set('signature', e.target.checked)} />
             <Check label="Sample item" hint="Labels it clearly as a placeholder." checked={f.is_placeholder} onChange={(e) => set('is_placeholder', e.target.checked)} />
           </section>
-          <section><h2 className="font-medium">3D model</h2><p className="mt-1 text-sm text-cocoa">Optional .glb file, up to 4 MB. Customers can turn it on the product page.</p>
+          <section><h2 className="font-medium">3D model</h2><p className="mt-1 text-sm text-mauve">Optional .glb file, up to 4 MB. Customers can turn it on the product page.</p>
             <p className="mt-2 text-sm">{f.model_url ? 'A model is attached.' : 'No model yet.'}</p>
-            <div className="mt-2 flex gap-2"><label className="inline-flex min-h-11 items-center border border-espresso/30 px-4 text-sm font-medium hover:border-espresso">{f.model_url ? 'Replace' : 'Add model'}<input type="file" accept=".glb" className="sr-only" onChange={async (e) => { const x = e.target.files?.[0]; e.target.value = ''; if (!x) return; const d = new FormData(); d.set('file', x); const r = await uploadModel(d).catch(() => ({ error: 'The model did not upload. Try a smaller file.' } as { url?: string; error?: string })); if (r.url) set('model_url', r.url); else setMsg({ error: r.error }) }} /></label>{f.model_url && <button type="button" className="min-h-11 px-3 text-sm text-error underline underline-offset-4" onClick={() => set('model_url', null)}>Remove</button>}</div></section>
+            <div className="mt-2 flex gap-2"><label className="inline-flex min-h-11 items-center border border-plum/30 px-4 text-sm font-medium hover:border-plum">{f.model_url ? 'Replace' : 'Add model'}<input type="file" accept=".glb" className="sr-only" onChange={async (e) => { const x = e.target.files?.[0]; e.target.value = ''; if (!x) return; const d = new FormData(); d.set('file', x); const r = await uploadModel(d).catch(() => ({ error: 'The model did not upload. Try a smaller file.' } as { url?: string; error?: string })); if (r.url) set('model_url', r.url); else setMsg({ error: r.error }) }} /></label>{f.model_url && <button type="button" className="min-h-11 px-3 text-sm text-error underline underline-offset-4" onClick={() => set('model_url', null)}>Remove</button>}</div></section>
           <details><summary className="flex min-h-11 items-center font-medium underline underline-offset-4">Search engine settings</summary><div className="space-y-5 pt-3">{text('slug', 'Web address', 'Changing this breaks links people already saved.')}{text('meta_title', 'Search title')}{area('meta_description', 'Search description', 3)}</div></details>
           {p && <Go action={deleteProduct} values={{ id: p.id }} label="Delete product" tone="danger" confirm={`Delete ${p.name}? This cannot be undone.`} />}
         </aside>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-espresso/15 bg-ivory"><div className="wrap flex min-h-18 items-center justify-end gap-5 py-2"><span aria-live="polite" className="text-sm">{msg.error ? <span role="alert" className="text-error">{msg.error}</span> : msg.ok ? <span className="text-ok">{msg.ok}</span> : dirty ? 'Unsaved changes' : ''}</span>{p && p.status === 'active' && <a href={`/product/${p.slug}`} target="_blank" className="text-sm underline underline-offset-4 max-sm:hidden">View in shop</a>}<button type="button" className="btn" disabled={busy || !!up.startsWith('Uploading')} onClick={save}>{busy ? 'Saving…' : 'Save product'}</button></div></div>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-plum/15 bg-cream"><div className="wrap flex min-h-18 items-center justify-end gap-5 py-2"><span aria-live="polite" className="text-sm">{msg.error ? <span role="alert" className="text-error">{msg.error}</span> : msg.ok ? <span className="text-ok">{msg.ok}</span> : dirty ? 'Unsaved changes' : ''}</span>{p && p.status === 'active' && <a href={`/product/${p.slug}`} target="_blank" className="text-sm underline underline-offset-4 max-sm:hidden">View in shop</a>}<button type="button" className="btn" disabled={busy || !!up.startsWith('Uploading')} onClick={save}>{busy ? 'Saving…' : 'Save product'}</button></div></div>
     </div>
   )
 }
 
 function SizeInput({ sizes, onChange }: { sizes: string[]; onChange: (s: string[]) => void }) {
   const [v, setV] = useState(sizes.join(', '))
-  return <label className="block max-w-2xl text-[0.9375rem] font-medium">Sizes<input name="sizes" className="field mt-1.5 font-normal" placeholder="S, M, L, XL" value={v} onChange={(e) => { setV(e.target.value); onChange([...new Set(e.target.value.split(/[,،]/).map((x) => x.trim()).filter(Boolean))]) }} /><span className="mt-1 block text-sm font-normal text-cocoa">Separate with commas. Leave empty if there is only one size.</span></label>
+  return <label className="block max-w-2xl text-[0.9375rem] font-medium">Sizes<input name="sizes" className="field mt-1.5 font-normal" placeholder="S, M, L, XL" value={v} onChange={(e) => { setV(e.target.value); onChange([...new Set(e.target.value.split(/[,،]/).map((x) => x.trim()).filter(Boolean))]) }} /><span className="mt-1 block text-sm font-normal text-mauve">Separate with commas. Leave empty if there is only one size.</span></label>
 }

@@ -60,7 +60,7 @@ export function Checkout({ methods, phone, delivery, initial }: { methods: Metho
     setBusy(false)
   }
 
-  if (!items.length && !busy) return <div className="wrap grid min-h-[60svh] place-content-center py-24 text-center"><h1 className="display-3">Your bag is empty</h1><p className="mt-3 text-cocoa">Add something you love, then come back here.</p><Link href="/shop" className="btn mx-auto mt-7">See what is new</Link></div>
+  if (!items.length && !busy) return <div className="wrap grid min-h-[60svh] place-content-center py-24 text-center"><h1 className="display-3">Your bag is empty</h1><p className="mt-3 text-mauve">Add something you love, then come back here.</p><Link href="/shop" className="btn mx-auto mt-7">See what is new</Link></div>
   const inp = { onBlur: (e: React.FocusEvent<HTMLInputElement>) => e.target.value && check(e.target.name, e.target.value), onChange: (e: React.ChangeEvent<HTMLInputElement>) => err[e.target.name] && check(e.target.name, e.target.value) }
   const h = 'font-serif text-2xl'
   return (
@@ -77,27 +77,27 @@ export function Checkout({ methods, phone, delivery, initial }: { methods: Metho
             </div>
             <Field label="Full address" name="address" autoComplete="street-address" placeholder="House, road, landmark" defaultValue={initial.address} error={err.address} {...inp} />
             <Field label="Order notes (optional)" name="notes" error={err.notes}><textarea id="f-notes" name="notes" rows={2} maxLength={500} className="field" /></Field>
-            <p className="text-sm text-cocoa">{deliveryLines(delivery).join('. ')}.</p>
+            <p className="text-sm text-mauve">{deliveryLines(delivery).join('. ')}.</p>
           </fieldset>
           <fieldset><legend className={`${h} mb-5`}>How would you like to pay?</legend>
-            <div className="border-t border-espresso/20">
+            <div className="border-t border-plum/20">
               {methods.map((x) => (
-                <label key={x.id} className="flex min-h-16 items-start gap-4 border-b border-espresso/20 py-4"><input type="radio" name="method" value={x.id} checked={method === x.id} onChange={() => { setMethod(x.id); setErr(({ method: _, ...r }) => r) }} className="mt-1 size-5 shrink-0" /><span><span className="block font-medium">{x.label}</span><span className="text-sm text-cocoa">{x.note}</span></span></label>
+                <label key={x.id} className="flex min-h-16 items-start gap-4 border-b border-plum/20 py-4"><input type="radio" name="method" value={x.id} checked={method === x.id} onChange={() => { setMethod(x.id); setErr(({ method: _, ...r }) => r) }} className="mt-1 size-5 shrink-0" /><span><span className="block font-medium">{x.label}</span><span className="text-sm text-mauve">{x.note}</span></span></label>
               ))}
             </div>
             {!methods.length && <p className="text-error">Online ordering is paused. Please message us on WhatsApp to order.</p>}
             {err.method && <p role="alert" className="mt-2 text-sm text-error">{err.method}</p>}
             {m?.number && (
-              <div className="mt-5 space-y-4 bg-beige/60 p-5"><p>Send <strong className="font-semibold tabular-nums">{quote ? taka(quote.total) : 'the total'}</strong> to <strong className="font-semibold tabular-nums">{m.number}</strong> using Send Money, then enter the transaction ID from the message you receive. We check it before we pack your order.</p>
+              <div className="mt-5 space-y-4 bg-lilac/60 p-5"><p>Send <strong className="font-semibold tabular-nums">{quote ? taka(quote.total) : 'the total'}</strong> to <strong className="font-semibold tabular-nums">{m.number}</strong> using Send Money, then enter the transaction ID from the message you receive. We check it before we pack your order.</p>
                 {!district && <p className="text-sm text-error">Choose your district first, so the total includes delivery.</p>}
                 <Field label="Transaction ID" name="trxId" autoComplete="off" className="uppercase" error={err.trxId} /></div>)}
           </fieldset>
         </div>
         <aside className="lg:col-span-4 lg:col-start-9"><div className="space-y-6 lg:sticky lg:top-26">
           <h2 className={h}>Your order</h2>
-          {error ? <p>We could not load your bag. <button type="button" className="underline" onClick={retry}>Try again</button></p> : !quote ? <p className="text-cocoa">Loading…</p> : (
+          {error ? <p>We could not load your bag. <button type="button" className="underline" onClick={retry}>Try again</button></p> : !quote ? <p className="text-mauve">Loading…</p> : (
             <>
-              <ul className="space-y-3 text-[0.9375rem]">{quote.lines.map((l) => <li key={l.variantId} className="flex justify-between gap-4"><span>{l.name}<span className="block text-sm text-cocoa">{[l.color, l.size && `Size ${l.size}`, l.qty > 1 && `Quantity ${l.qty}`].filter(Boolean).join(', ')}</span>{l.problem && <span className="block text-sm text-error">{l.problem}</span>}</span><span className="shrink-0 tabular-nums">{taka(l.price * l.qty)}</span></li>)}</ul>
+              <ul className="space-y-3 text-[0.9375rem]">{quote.lines.map((l) => <li key={l.variantId} className="flex justify-between gap-4"><span>{l.name}<span className="block text-sm text-mauve">{[l.color, l.size && `Size ${l.size}`, l.qty > 1 && `Quantity ${l.qty}`].filter(Boolean).join(', ')}</span>{l.problem && <span className="block text-sm text-error">{l.problem}</span>}</span><span className="shrink-0 tabular-nums">{taka(l.price * l.qty)}</span></li>)}</ul>
               <Link href="/bag" className="inline-flex min-h-9 items-center text-sm"><span className="link">Change items</span></Link>
               <CouponBox quote={quote} />
               <Totals quote={quote} district={district} />
@@ -105,7 +105,7 @@ export function Checkout({ methods, phone, delivery, initial }: { methods: Metho
           )}
           {msg && <p role="alert" className="border-l-2 border-error pl-4 text-error">{msg}</p>}
           <button className="btn w-full" disabled={busy || !quote || !methods.length || quote.lines.some((l) => l.problem)} data-place-order>{busy ? 'Placing your order…' : method && !m?.number && method !== 'cod' ? 'Continue to payment' : 'Place order'}</button>
-          <p className="text-sm text-cocoa">By ordering you agree to our <Link href="/info/terms" className="underline underline-offset-4">terms</Link> and <Link href="/info/returns" className="underline underline-offset-4">return policy</Link>.</p>
+          <p className="text-sm text-mauve">By ordering you agree to our <Link href="/info/terms" className="underline underline-offset-4">terms</Link> and <Link href="/info/returns" className="underline underline-offset-4">return policy</Link>.</p>
           {quote && <WhatsAppOrder quote={quote} phone={phone} details={() => { const f = new FormData(form.current!), g = (k: string) => String(f.get(k) ?? '').trim(); return [['Name', g('name')], ['Phone', g('phone')], ['Address', [g('address'), g('area'), district].filter(Boolean).join(', ')], ['Notes', g('notes')]].flatMap(([k, v]) => (v ? [`${k}: ${v}`] : [])) }} />}
         </div></aside>
       </form>

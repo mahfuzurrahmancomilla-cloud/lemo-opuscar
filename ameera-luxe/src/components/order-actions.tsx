@@ -28,7 +28,7 @@ export function ReviewForm({ token, item, name }: { token: string; item: number;
   return (
     <details className="mt-2"><summary className="inline-flex min-h-11 items-center underline underline-offset-4">Write a review</summary>
       <div className="max-w-md py-3"><ActionForm action={review} submit="Send review" className="space-y-4">{() => <><input type="hidden" name="token" value={token} /><input type="hidden" name="item" value={item} />
-        <fieldset><legend className="mb-1 text-[0.9375rem] font-medium">Your rating of the {name}</legend><div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name="rating" value={n} className="peer sr-only" /><span className="grid size-11 place-items-center border border-espresso/30 peer-checked:bg-espresso peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-bronze">{n}</span></label>)}</div></fieldset>
+        <fieldset><legend className="mb-1 text-[0.9375rem] font-medium">Your rating of the {name}</legend><div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name="rating" value={n} className="peer sr-only" /><span className="grid size-11 place-items-center border border-plum/30 peer-checked:bg-plum peer-checked:text-cream peer-focus-visible:outline-2 peer-focus-visible:outline-rose">{n}</span></label>)}</div></fieldset>
         <label className="block text-[0.9375rem] font-medium">What would you tell a friend? (optional)<textarea name="body" rows={3} maxLength={1500} className="field mt-1.5 font-normal" /></label></>}</ActionForm></div>
     </details>
   )

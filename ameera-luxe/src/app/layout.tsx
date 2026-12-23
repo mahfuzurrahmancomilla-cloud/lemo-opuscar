@@ -4,7 +4,7 @@ import { siteUrl } from '@/lib/format'
 import './globals.css'
 
 export const dynamic = 'force-dynamic'
-export const viewport: Viewport = { themeColor: '#241c18', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#d9cdf1', width: 'device-width', initialScale: 1 }
 export const generateMetadata = (): Metadata => ({
   metadataBase: new URL(siteUrl()),
   title: { default: 'Ameera Luxe | Bags, three pieces, attar, panjabi and shoes in Bangladesh', template: '%s | Ameera Luxe' },

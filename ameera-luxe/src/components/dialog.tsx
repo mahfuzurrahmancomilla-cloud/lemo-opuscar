@@ -10,7 +10,7 @@ export function Dialog({ open, onClose, label, className = '', children }: { ope
     if (!open && d.open) d.close()
   }, [open])
   return (
-    <dialog ref={ref} aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose() }} className={`fixed bg-ivory text-espresso ${className}`}>
+    <dialog ref={ref} aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose() }} className={`fixed bg-cream text-plum ${className}`}>
       {open && children}
     </dialog>
   )

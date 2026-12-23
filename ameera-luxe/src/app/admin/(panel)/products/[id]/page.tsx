@@ -18,5 +18,5 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     if (!p) notFound()
   }
   const [cats, types, [v]] = await Promise.all([sql<{ id: number; name: string }[]>`select id, name from categories order by sort, id`, sql<{ type: string }[]>`select distinct type from products where type <> '' order by 1`, sql<{ v: string }[]>`select coalesce(updated_at::text, '') as v from products where id = ${p?.id ?? 0}`])
-  return <><Link href="/admin/products" className="text-sm text-cocoa underline underline-offset-4">All products</Link><h1 className="display-3 mt-2 mb-8">{p ? p.name : 'New product'}</h1><ProductEditor key={v?.v ?? 'new'} product={p && JSON.parse(JSON.stringify(p))} categories={[...cats]} types={types.map((t) => t.type)} /></>
+  return <><Link href="/admin/products" className="text-sm text-mauve underline underline-offset-4">All products</Link><h1 className="display-3 mt-2 mb-8">{p ? p.name : 'New product'}</h1><ProductEditor key={v?.v ?? 'new'} product={p && JSON.parse(JSON.stringify(p))} categories={[...cats]} types={types.map((t) => t.type)} /></>
 }

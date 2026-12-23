@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return { title: p.meta_title || p.name, description, alternates: { canonical: `/product/${p.slug}` }, openGraph: { title: p.name, description, images: p.image ? [{ url: p.image.url, width: p.image.width, height: p.image.height, alt: p.image.alt }] : [] }, robots: p.is_placeholder ? { index: false } : undefined }
 }
 const Fold = ({ title, children, open }: { title: string; children: React.ReactNode; open?: boolean }) => (
-  <details open={open} className="group border-t border-espresso/20 last:border-b"><summary className="flex min-h-14 list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">{title}<span aria-hidden className="relative size-3 before:absolute before:top-1/2 before:h-px before:w-3 before:bg-current after:absolute after:left-1/2 after:h-3 after:w-px after:bg-current group-open:after:hidden" /></summary><div className="space-y-2 pb-6 text-[0.9375rem] text-cocoa">{children}</div></details>
+  <details open={open} className="group border-t border-plum/20 last:border-b"><summary className="flex min-h-14 list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">{title}<span aria-hidden className="relative size-3 before:absolute before:top-1/2 before:h-px before:w-3 before:bg-current after:absolute after:left-1/2 after:h-3 after:w-px after:bg-current group-open:after:hidden" /></summary><div className="space-y-2 pb-6 text-[0.9375rem] text-mauve">{children}</div></details>
 )
 export default async function ProductPage({ params, searchParams }: P) {
   const p = await getProduct((await params).slug)
@@ -33,7 +33,7 @@ export default async function ProductPage({ params, searchParams }: P) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(p.price == null ? ld.slice(1) : ld).replace(/</g, '\\u003c') }} />
-      <nav aria-label="Breadcrumb" className="wrap flex items-center gap-2 py-3 text-sm text-cocoa max-lg:hidden"><Link href="/" className="py-2 hover:underline">Home</Link><span aria-hidden>/</span><Link href={`/shop/${p.category_slug}`} className="py-2 hover:underline">{p.category}</Link><span aria-hidden>/</span><span aria-current="page" className="text-espresso">{p.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="wrap flex items-center gap-2 py-3 text-sm text-mauve max-lg:hidden"><Link href="/" className="py-2 hover:underline">Home</Link><span aria-hidden>/</span><Link href={`/shop/${p.category_slug}`} className="py-2 hover:underline">{p.category}</Link><span aria-hidden>/</span><span aria-current="page" className="text-plum">{p.name}</span></nav>
       <ProductView key={p.id} p={p} phone={s.store.whatsapp} url={url} initial={color}>
         {p.details && <Fold title="Details" open><p className="whitespace-pre-line">{p.details}</p></Fold>}
         <Fold title="Delivery" open={!p.details}>{deliveryLines(d).map((x) => <p key={x}>{x}</p>)}<p><Link href="/info/delivery" className="underline underline-offset-4">How delivery works</Link></p></Fold>
@@ -42,7 +42,7 @@ export default async function ProductPage({ params, searchParams }: P) {
         <Fold title="See it in person"><p>{s.store.address}. Message us before you travel and we will have it ready.</p></Fold>
       </ProductView>
       <section id="reviews" className="wrap section" aria-labelledby="r-h"><h2 id="r-h" className="display-3 mb-6">Reviews</h2>
-        {reviews.length ? <ul className="grid gap-8 md:grid-cols-2">{reviews.map((r) => <li key={r.id} className="border-t border-espresso/20 pt-5"><Stars value={r.rating} />{r.body && <p className="mt-2">{r.body}</p>}<p className="mt-3 text-sm text-cocoa">{r.name}, verified purchase, {date(r.created_at)}</p></li>)}</ul> : <p className="max-w-xl text-cocoa">No reviews yet. Customers can review this piece once their order has been delivered.</p>}
+        {reviews.length ? <ul className="grid gap-8 md:grid-cols-2">{reviews.map((r) => <li key={r.id} className="border-t border-plum/20 pt-5"><Stars value={r.rating} />{r.body && <p className="mt-2">{r.body}</p>}<p className="mt-3 text-sm text-mauve">{r.name}, verified purchase, {date(r.created_at)}</p></li>)}</ul> : <p className="max-w-xl text-mauve">No reviews yet. Customers can review this piece once their order has been delivered.</p>}
       </section>
       {related.length > 0 && <section className="wrap pb-20 md:pb-28"><h2 className="display-3 mb-8">You may also like</h2><ProductGrid items={related} phone={s.store.whatsapp} /></section>}
       <Recent slug={p.slug} phone={s.store.whatsapp} />

@@ -1,13 +1,14 @@
 'use client'
-import { Suspense, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { Catch, Governor, Ready, Studio, useModel } from './kit'
+import { Catch, Governor, METAL, Ready, Studio, useModel } from './kit'
 import type { SceneProps } from './stage'
 
 function Mark() {
   const g = useRef<THREE.Group>(null)
   const model = useModel('/models/emblem.glb')
+  useEffect(() => model.traverse((o) => { ((o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined)?.color.set(METAL) }), [model])
   const start = useRef(0)
   useFrame((s, dt) => {
     if (!g.current) return

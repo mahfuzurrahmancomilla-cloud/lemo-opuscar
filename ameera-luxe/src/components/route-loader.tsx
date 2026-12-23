@@ -21,5 +21,5 @@ export function RouteLoader() {
   }, [key])
   useEffect(() => { if (!on) return; const t = setTimeout(() => setOn(false), 12000); return () => clearTimeout(t) }, [on])
   if (!on) return null
-  return <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-ivory/90 text-bronze"><Emblem draw className="h-28 w-auto" /><span className="sr-only">Loading the next page</span></div>
+  return <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-cream/90 text-rose"><Emblem draw className="h-28 w-auto" /><span className="sr-only">Loading the next page</span></div>
 }

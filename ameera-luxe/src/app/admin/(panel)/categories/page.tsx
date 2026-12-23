@@ -12,7 +12,7 @@ export default async function Page() {
   return (
     <>
       <h1 className="display-3">Categories</h1>
-      <ul className="mt-6 max-w-2xl border-t border-espresso/20">{cats.map((c) => <li key={c.id} className="border-b border-espresso/15"><details><summary className="flex min-h-14 items-center justify-between gap-4"><span className="font-medium">{c.name}</span><span className="text-sm text-cocoa">{c.active ? `${c.n} products` : 'Hidden'}</span></summary><div className="pt-3 pb-8"><AForm action={saveCategory}><Fields c={c} /></AForm></div></details></li>)}</ul>
+      <ul className="mt-6 max-w-2xl border-t border-plum/20">{cats.map((c) => <li key={c.id} className="border-b border-plum/15"><details><summary className="flex min-h-14 items-center justify-between gap-4"><span className="font-medium">{c.name}</span><span className="text-sm text-mauve">{c.active ? `${c.n} products` : 'Hidden'}</span></summary><div className="pt-3 pb-8"><AForm action={saveCategory}><Fields c={c} /></AForm></div></details></li>)}</ul>
       <section className="mt-12 max-w-2xl"><h2 className="mb-5 text-lg font-medium">Add a category</h2><AForm action={saveCategory} submit="Add category" reset><Fields /></AForm></section>
     </>
   )

@@ -42,8 +42,8 @@ export function Header({ categories, store, signedIn, phone }: ShellProps) {
   return (
     <>
       <div ref={sentinel} className="absolute top-0 h-[60svh] w-px" aria-hidden />
-      {store.announcement && path !== '/' && <p className="bg-espresso px-4 py-2 text-center text-[0.8125rem] text-ivory">{store.announcement}</p>}
-      <header className={`${path === '/' ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 transition-colors duration-500 ${dark ? 'text-ivory' : 'bg-ivory/95 text-espresso shadow-[0_1px_0_rgb(36_28_24/0.1)] backdrop-blur'}`}>
+      {store.announcement && path !== '/' && <p className="bg-pink px-4 py-2 text-center text-[0.8125rem]">{store.announcement}</p>}
+      <header className={`${path === '/' ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 transition-colors duration-500 ${dark ? '' : 'bg-cream/95 shadow-[0_1px_0_rgb(59_35_72/0.12)] backdrop-blur'}`}>
         <div className="wrap grid h-18 grid-cols-[1fr_auto_1fr] items-center">
           <div className="flex items-center">
             <button type="button" className={`${icon} -ml-2.5 xl:hidden`} onClick={() => setPanel('menu')} aria-label="Open menu"><Icon name="menu" /></button>
@@ -70,7 +70,7 @@ export function Header({ categories, store, signedIn, phone }: ShellProps) {
           <nav aria-label="Menu" className="mt-8 flex flex-col font-serif text-[1.75rem] leading-none">
             {[{ href: '/shop', name: 'New in' }, ...categories.map((c) => ({ href: `/shop/${c.slug}`, name: c.name }))].map((l) => <Link key={l.href} href={l.href} onClick={() => setPanel(null)} className="py-3">{l.name}</Link>)}
           </nav>
-          <nav aria-label="Help" className="mt-auto grid grid-cols-2 gap-x-4 border-t border-espresso/15 pt-6 *:py-2.5">
+          <nav aria-label="Help" className="mt-auto grid grid-cols-2 gap-x-4 border-t border-plum/15 pt-6 *:py-2.5">
             {[['/account', signedIn ? 'Your account' : 'Sign in'], ['/track', 'Track an order'], ['/wishlist', 'Wishlist'], ['/info/delivery', 'Delivery'], ['/info/returns', 'Returns'], ['/contact', 'Showroom']].map(([h, t]) => <Link key={h} href={h} onClick={() => setPanel(null)}>{t}</Link>)}
           </nav>
         </div>
@@ -82,12 +82,12 @@ export function Header({ categories, store, signedIn, phone }: ShellProps) {
       <Dialog open={panel === 'bag'} onClose={() => setPanel(null)} label="Your bag" className="drawer-r inset-y-0 right-0 left-auto h-dvh w-[min(29rem,100vw)]"><BagPanel phone={phone} close={() => setPanel(null)} /></Dialog>
       <Dialog open={!!quick} onClose={() => setQuick(null)} label="Quick view" className="pop inset-0 m-auto h-fit max-h-[92dvh] w-[min(60rem,94vw)] overflow-y-auto max-md:mb-0 max-md:w-screen">{quick && <Quick slug={quick} phone={phone} close={() => setQuick(null)} />}</Dialog>
 
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 grid place-items-center">{said && <p className="bg-espresso px-5 py-3 text-sm text-ivory">{said}</p>}</div>
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 grid place-items-center">{said && <p className="bg-plum px-5 py-3 text-sm text-cream">{said}</p>}</div>
       <FloatingHelp quiet={dark} phone={phone} count={count} openBag={() => setPanel('bag')} />
     </>
   )
 }
-const Badge = ({ n }: { n: number }) => <span className="absolute top-0.5 right-0 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-gold px-1 text-[0.6875rem] leading-none font-semibold text-espresso tabular-nums">{n}</span>
+const Badge = ({ n }: { n: number }) => <span className="absolute top-0.5 right-0 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-pink px-1 text-[0.6875rem] leading-none font-semibold text-plum tabular-nums">{n}</span>
 
 function FloatingHelp({ quiet, phone, count, openBag }: { quiet: boolean; phone: string; count: number; openBag: () => void }) {
   const path = usePathname()
@@ -97,8 +97,8 @@ function FloatingHelp({ quiet, phone, count, openBag }: { quiet: boolean; phone:
   return (
     <>
       <a href={whatsapp(phone, 'Hello Ameera Luxe, I have a question.')} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"
-        className={`fixed right-4 z-30 grid size-13 place-items-center rounded-full bg-espresso text-ivory ring-1 ring-ivory/25 transition hover:bg-gold hover:text-espresso md:right-6 md:bottom-6 ${bar ? 'bottom-24' : 'bottom-5'} ${product ? 'max-lg:hidden' : ''} ${quiet ? 'pointer-events-none opacity-0' : ''}`} tabIndex={quiet ? -1 : undefined}><WhatsAppIcon className="size-7" /></a>
-      {bar && <button type="button" onClick={openBag} className="fixed inset-x-0 bottom-0 z-30 flex min-h-14 items-center justify-between bg-espresso px-5 pb-[env(safe-area-inset-bottom)] text-ivory md:hidden" data-sticky-bag><span>{count === 1 ? '1 item' : `${count} items`} in your bag</span><span className="flex items-center gap-2 font-medium">View bag <Icon name="arrow" className="size-5" /></span></button>}
+        className={`fixed right-4 z-30 grid size-13 place-items-center rounded-full bg-pink ring-1 ring-plum/15 transition hover:bg-plum hover:text-cream md:right-6 md:bottom-6 ${bar ? 'bottom-24' : 'bottom-5'} ${product ? 'max-lg:hidden' : ''} ${quiet ? 'pointer-events-none opacity-0' : ''}`} tabIndex={quiet ? -1 : undefined}><WhatsAppIcon className="size-7" /></a>
+      {bar && <button type="button" onClick={openBag} className="fixed inset-x-0 bottom-0 z-30 flex min-h-14 items-center justify-between bg-pink px-5 pb-[env(safe-area-inset-bottom)] md:hidden" data-sticky-bag><span>{count === 1 ? '1 item' : `${count} items`} in your bag</span><span className="flex items-center gap-2 font-medium">View bag <Icon name="arrow" className="size-5" /></span></button>}
     </>
   )
 }
@@ -107,15 +107,15 @@ function BagPanel({ close, phone }: { close: () => void; phone: string }) {
   const { quote, items, error, retry } = useQuote()
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-espresso/15 px-5 py-3"><h2 className="font-serif text-2xl">Your bag</h2><button type="button" className="-mr-2 grid size-11 place-items-center" onClick={close} aria-label="Close bag"><Icon name="close" /></button></div>
+      <div className="flex items-center justify-between border-b border-plum/15 px-5 py-3"><h2 className="font-serif text-2xl">Your bag</h2><button type="button" className="-mr-2 grid size-11 place-items-center" onClick={close} aria-label="Close bag"><Icon name="close" /></button></div>
       {!items.length ? (
-        <div className="m-auto max-w-xs p-6 text-center"><p className="font-serif text-2xl">Nothing here yet</p><p className="mt-2 text-cocoa">Pieces you add will wait here for you, even if you leave and come back.</p><Link href="/shop" onClick={close} className="btn mt-6">See what is new</Link></div>
+        <div className="m-auto max-w-xs p-6 text-center"><p className="font-serif text-2xl">Nothing here yet</p><p className="mt-2 text-mauve">Pieces you add will wait here for you, even if you leave and come back.</p><Link href="/shop" onClick={close} className="btn mt-6">See what is new</Link></div>
       ) : error ? (
         <div className="m-auto p-6 text-center"><p>We could not load your bag. Please check your connection.</p><button type="button" className="btn mt-5" onClick={retry}>Try again</button></div>
-      ) : !quote ? <p className="m-auto text-cocoa">Loading your bag…</p> : (
+      ) : !quote ? <p className="m-auto text-mauve">Loading your bag…</p> : (
         <>
           <div className="grow overflow-y-auto px-5"><Lines quote={quote} onNavigate={close} /></div>
-          <div className="border-t border-espresso/15 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="border-t border-plum/15 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <Totals quote={quote} />
             <Link href="/checkout" onClick={close} className={`btn mt-5 w-full ${quote.lines.some((l) => l.problem) ? 'pointer-events-none opacity-45' : ''}`}>Check out</Link>
             <WhatsAppOrder quote={quote} phone={phone} className="mt-3" />
@@ -138,16 +138,16 @@ function Search({ onDone, go, categories }: { onDone: () => void; go: (q: string
   }, [q])
   return (
     <div className="wrap py-5 md:py-8">
-      <form role="search" className="flex items-center gap-3 border-b border-espresso pb-2" onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(q.trim()) }}>
-        <Icon name="search" /><input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Black bag, loafer, panjabi" aria-label="Search products" className="h-12 min-w-0 grow bg-transparent font-serif text-2xl outline-none placeholder:text-cocoa/70 md:text-3xl [&::-webkit-search-cancel-button]:hidden" />
+      <form role="search" className="flex items-center gap-3 border-b border-plum pb-2" onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(q.trim()) }}>
+        <Icon name="search" /><input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Black bag, loafer, panjabi" aria-label="Search products" className="h-12 min-w-0 grow bg-transparent font-serif text-2xl outline-none placeholder:text-mauve/70 md:text-3xl [&::-webkit-search-cancel-button]:hidden" />
         <button type="button" className="grid size-11 place-items-center" onClick={onDone} aria-label="Close search"><Icon name="close" /></button>
       </form>
       <div className="min-h-48 pt-6" aria-live="polite">
-        {!res ? <div className="flex flex-wrap gap-2">{categories.map((c) => <Link key={c.id} href={`/shop/${c.slug}`} onClick={onDone} className="flex min-h-11 items-center border border-espresso/25 px-4 text-[0.9375rem] hover:border-espresso">{c.name}</Link>)}</div>
+        {!res ? <div className="flex flex-wrap gap-2">{categories.map((c) => <Link key={c.id} href={`/shop/${c.slug}`} onClick={onDone} className="flex min-h-11 items-center border border-plum/25 px-4 text-[0.9375rem] hover:border-plum">{c.name}</Link>)}</div>
           : res.total === 0 ? <p>Nothing matches “{res.q}”. Try a colour or a type of product, such as “red bag”.</p>
           : <>
               <ul className="grid grid-cols-2 gap-4 md:grid-cols-6">{res.items.map((p) => (
-                <li key={p.id}><Link href={`/product/${p.slug}`} onClick={onDone} className="block"><span className="relative block aspect-[4/5] bg-beige/60">{p.image && <Image src={p.image.url} alt="" fill sizes="200px" className={p.image.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />}</span><span className="mt-2 block text-sm font-medium">{p.name}</span><span className="text-sm"><Price max={p.max_price} price={p.price} was={p.was_price} /></span></Link></li>))}</ul>
+                <li key={p.id}><Link href={`/product/${p.slug}`} onClick={onDone} className="block"><span className="relative block aspect-[4/5] bg-lilac/60">{p.image && <Image src={p.image.url} alt="" fill sizes="200px" className={p.image.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />}</span><span className="mt-2 block text-sm font-medium">{p.name}</span><span className="text-sm"><Price max={p.max_price} price={p.price} was={p.was_price} /></span></Link></li>))}</ul>
               {res.total > res.items.length && <button type="button" className="mt-6 min-h-11" onClick={() => go(q)}><span className="link">See all {res.total} results</span></button>}
             </>}
       </div>
@@ -163,14 +163,14 @@ function Quick({ slug, phone, close }: { slug: string; phone: string; close: () 
   const img = p && (p.images.find((i) => i.color === color) ?? p.images[0])
   return (
     <div className="relative md:grid md:min-h-[32rem] md:grid-cols-2">
-      <button type="button" onClick={close} className="absolute top-2 right-2 z-10 grid size-11 place-items-center rounded-full bg-ivory" aria-label="Close quick view"><Icon name="close" /></button>
-      <div className="relative aspect-[5/4] bg-beige/60 md:aspect-auto">{img && <Image src={img.url} alt={img.alt} fill sizes="(min-width: 768px) 30rem, 100vw" className={img.cutout ? 'object-contain p-8 mix-blend-multiply' : 'object-cover'} />}</div>
+      <button type="button" onClick={close} className="absolute top-2 right-2 z-10 grid size-11 place-items-center rounded-full bg-cream" aria-label="Close quick view"><Icon name="close" /></button>
+      <div className="relative aspect-[5/4] bg-lilac/60 md:aspect-auto">{img && <Image src={img.url} alt={img.alt} fill sizes="(min-width: 768px) 30rem, 100vw" className={img.cutout ? 'object-contain p-8 mix-blend-multiply' : 'object-cover'} />}</div>
       <div className="p-5 pb-8 md:p-9">
-        {bad ? <p>This product could not be loaded. Please try again.</p> : !p ? <p className="text-cocoa">Loading…</p> : (
+        {bad ? <p>This product could not be loaded. Please try again.</p> : !p ? <p className="text-mauve">Loading…</p> : (
           <>
             <h2 className="display-3 pr-8">{p.name}</h2>
             <p className="mt-2 text-lg"><Price max={p.max_price} price={p.price} was={p.was_price} /></p>
-            <p className="mt-3 mb-6 text-[0.9375rem] text-cocoa max-md:hidden">{p.description}</p>
+            <p className="mt-3 mb-6 text-[0.9375rem] text-mauve max-md:hidden">{p.description}</p>
             <div className="max-md:mt-5"><BuyBox p={p} phone={phone} url={`${location.origin}/product/${p.slug}`} color={color} onColor={setColor} /></div>
             <Link href={`/product/${p.slug}`} onClick={close} className="mt-2 inline-flex min-h-11 items-center text-[0.9375rem]"><span className="link">Full details and photographs</span></Link>
           </>

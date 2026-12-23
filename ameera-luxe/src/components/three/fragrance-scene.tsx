@@ -43,13 +43,13 @@ export default function FragranceScene({ active, lite, onReady, onFail, pick }: 
     <Catch onFail={onFail}>
       <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, lite ? 1.5 : 1.8]} camera={{ position: [0.2, 0.55, 9.3], fov: 27 }} gl={{ antialias: true, powerPreference: 'high-performance' }} aria-hidden>
         {/* Opaque and the same colour as the page: clear glass needs something behind it to refract. */}
-        <color attach="background" args={['#241c18']} />
+        <color attach="background" args={['#fcdfe8']} />
         <Suspense fallback={null}>
           <Bottle url="/models/perfume.glb" x={attar ? 1.15 : -0.35} z={attar ? -1.1 : 0.4} focus={!attar} lite={lite} phase={0} />
           <Bottle url="/models/attar.glb" x={attar ? -0.3 : 1.25} z={attar ? 0.5 : -0.9} focus={attar} lite={lite} phase={0.6} />
-          <mesh position={[0.3, -1.5, 0]} receiveShadow><cylinderGeometry args={[2.05, 2.1, 0.26, 96]} /><meshStandardMaterial color="#5a4537" roughness={0.5} metalness={0.05} envMapIntensity={0.8} /></mesh>
-          <ContactShadows position={[0.3, -1.365, 0]} scale={3.9} blur={2.2} opacity={0.75} far={1.6} resolution={lite ? 256 : 512} color="#120b07" frames={lite ? 40 : Infinity} />
-          <spotLight position={[-3, 5, 4]} intensity={45} angle={0.5} penumbra={1} color="#ffe9c9" />
+          <mesh position={[0.3, -1.5, 0]} receiveShadow><cylinderGeometry args={[2.05, 2.1, 0.26, 96]} /><meshStandardMaterial color="#d9cdf1" roughness={0.5} metalness={0.05} envMapIntensity={0.8} /></mesh>
+          <ContactShadows position={[0.3, -1.365, 0]} scale={3.9} blur={1.5} opacity={0.32} far={0.9} resolution={lite ? 256 : 512} color="#6a3f74" frames={lite ? 40 : Infinity} />
+          <spotLight position={[-3, 5, 4]} intensity={45} angle={0.5} penumbra={1} color="#fff1f4" />
           <Studio /><Ready onReady={onReady} />
         </Suspense>
         <Turntable /><Governor />

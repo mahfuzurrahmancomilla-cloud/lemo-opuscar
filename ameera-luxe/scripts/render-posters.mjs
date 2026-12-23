@@ -4,7 +4,7 @@ import sharp from 'sharp'
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright')
 const base = process.env.BASE_URL ?? 'http://localhost:3000'
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
-await Promise.all([['0', 'public/brand/emblem-3d.webp', 5200], ['1', 'public/models/fragrance-poster.webp', 7000]].map(async ([i, out, wait]) => {
+await Promise.all([['0', 'public/brand/emblem-rose.webp', 5200], ['1', 'public/models/fragrance-rose.webp', 7000]].map(async ([i, out, wait]) => {
   const p = await b.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 })
   await p.goto(base); await p.addStyleTag({ content: 'h1,header,.recede>div:last-child,a[aria-label*=WhatsApp]{visibility:hidden!important}.recede{animation:none!important}' })
   const el = p.locator('[data-3d]').nth(+i)

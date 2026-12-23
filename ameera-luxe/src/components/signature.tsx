@@ -12,7 +12,7 @@ export function Signature({ p }: { p: Card }) {
   const [i, setI] = useState(0)
   const s = shades[i]
   return (
-    <div className="overflow-x-clip transition-colors duration-700" style={{ background: `color-mix(in oklab, ${s.hex} 26%, var(--color-ivory))` }} data-signature>
+    <div className="overflow-x-clip transition-colors duration-700" style={{ background: `color-mix(in oklab, ${s.hex} 4%, var(--color-lavender))` }} data-signature>
       <div className="wrap grid min-h-[min(52rem,100svh)] content-center gap-y-6 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-12">
           <h2 className="display-1 text-[clamp(2.9rem,9.5vw,9rem)]"><span className="block">One line,</span><span className="block lg:text-right">{shades.length} shades</span></h2>
@@ -27,7 +27,7 @@ export function Signature({ p }: { p: Card }) {
           <div className="max-w-sm"><h3 className="text-lg font-medium"><Link href={`/product/${p.slug}?color=${encodeURIComponent(s.color)}`} className="hover:underline hover:underline-offset-4">{p.name}</Link></h3><p className="mt-1"><Price max={p.max_price} price={p.price} was={p.was_price} /></p></div>
           <fieldset><legend className="mb-1 lg:text-center" aria-live="polite">{s.color}</legend>
             <div className="-ml-1.5 flex flex-wrap">{shades.map((x, k) => (
-              <label key={x.color} className="grid size-11 place-items-center" title={x.color}><input type="radio" name="shade" className="peer sr-only" checked={k === i} onChange={() => setI(k)} aria-label={x.color} /><span className="size-7 rounded-full ring-1 ring-espresso/30 transition peer-checked:scale-125 peer-checked:ring-2 peer-checked:ring-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-bronze" style={{ background: x.hex }} /></label>))}</div>
+              <label key={x.color} className="grid size-11 place-items-center" title={x.color}><input type="radio" name="shade" className="peer sr-only" checked={k === i} onChange={() => setI(k)} aria-label={x.color} /><span className="size-7 rounded-full ring-1 ring-plum/30 transition peer-checked:scale-125 peer-checked:ring-2 peer-checked:ring-plum peer-focus-visible:ring-2 peer-focus-visible:ring-rose" style={{ background: x.hex }} /></label>))}</div>
           </fieldset>
           <button type="button" className="btn" onClick={() => ui.send({ quick: p.slug })}>Choose yours</button>
         </div>
