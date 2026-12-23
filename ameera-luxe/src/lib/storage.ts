@@ -4,15 +4,18 @@ import { join, resolve } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import sharp from 'sharp'
 
+/** New Supabase secret keys go in the apikey header only; the older service_role keys are also sent as a bearer token. */
+export const supabaseHeaders = (key: string): Record<string, string> => (key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` })
+
 export const UPLOADS = resolve(process.cwd(), 'uploads')
 
 async function put(name: string, body: Buffer, type: string): Promise<string> {
   const { SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key } = process.env
   if (url && key) {
     const bucket = process.env.SUPABASE_BUCKET ?? 'products'
-    const r = await fetch(`${url}/storage/v1/object/${bucket}/${name}`, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': type, 'Cache-Control': 'max-age=31536000' }, body: new Uint8Array(body) })
+    const r = await fetch(`${url.replace(/\/+$/, '')}/storage/v1/object/${bucket}/${name}`, { method: 'POST', headers: { ...supabaseHeaders(key), 'Content-Type': type, 'Cache-Control': 'max-age=31536000' }, body: new Uint8Array(body) })
     if (!r.ok) throw new Error(`Image storage refused the file (HTTP ${r.status}). Check the Supabase bucket "${bucket}" exists and is public.`)
-    return `${url}/storage/v1/object/public/${bucket}/${name}`
+    return `${url.replace(/\/+$/, '')}/storage/v1/object/public/${bucket}/${name}`
   }
   if (process.env.VERCEL) throw new Error('Image storage is not set up. Add the SUPABASE_ settings before uploading.')
   await mkdir(UPLOADS, { recursive: true })

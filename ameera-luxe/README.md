@@ -21,12 +21,20 @@ The shop is at http://localhost:3000 and the admin at http://localhost:3000/admi
 
 ## Put it online (Vercel and Supabase)
 
-1. Create a Supabase project. Under Storage, make a **public** bucket called `products`.
-2. Copy the *Transaction pooler* connection string into `DATABASE_URL` in `.env.local`, then run `db:migrate`, `db:seed` and `admin:create` as above.
-3. In Vercel, import the repository and set **Root Directory** to `ameera-luxe`.
-4. Add these variables in Vercel: `DATABASE_URL`, `SITE_URL` (for example `https://ameeraluxecom.com`), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
-5. Deploy, connect the domain, sign in at `/admin` and work through **Before you open**.
-6. Submit `https://your-domain/sitemap.xml` in Google Search Console.
+No commands are needed.
+
+1. **Supabase:** create a project in the Mumbai region (`vercel.json` runs the shop there too). In SQL Editor, paste all of `db/setup.sql` and press Run.
+2. Under Storage, make a **public** bucket called `products`.
+3. Press Connect and copy the *Transaction pooler* address (port 6543). Put your database password in place of `[YOUR-PASSWORD]`.
+4. **Vercel:** import the repository and set **Root Directory** to `ameera-luxe`.
+5. Add these variables: `DATABASE_URL` (step 3), `SUPABASE_URL` (`https://<project>.supabase.co`) and `SUPABASE_SERVICE_ROLE_KEY` (the secret key, `sb_secret_...`, from Settings, API Keys). Deploy.
+6. In Settings, Environments, Production, Branch Tracking, choose the branch that holds this folder, if it is not `main`. Redeploy.
+7. Create an account in the shop, then make it the admin in Supabase's SQL Editor: `update users set role = 'admin' where phone = '01XXXXXXXXX';`
+8. Sign in at `/admin` and work through **Before you open**.
+9. Add your domain, set `SITE_URL` to it (for example `https://ameeraluxecom.com`) and redeploy.
+10. Submit `https://your-domain/sitemap.xml` in Google Search Console.
+
+`db/setup.sql` is made by `scripts/setup-file.mjs`. Make it again after changing a migration or the catalogue. For a database that is already in use, run `npm run db:migrate` instead.
 
 On an ordinary server you can leave the Supabase variables out. Uploads are then kept in `./uploads`, which you must back up. Put the shop behind a proxy that sets `X-Forwarded-For` itself, because sign-in and order limits use that address.
 
