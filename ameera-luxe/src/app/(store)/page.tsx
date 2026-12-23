@@ -72,7 +72,7 @@ export default async function Home() {
           {cats.map((c, i) => (
             <Link key={c.id} href={`/shop/${c.slug}`} className={`group flex flex-col ${TILE[i % 6].split(' ').filter((x) => !x.includes('aspect')).join(' ')} ${i === 0 ? 'max-md:col-span-2' : i === 5 ? 'max-md:col-span-2' : ''}`}>
               <span className={`unveil relative block grow overflow-hidden bg-beige ${i === 0 || i === 5 ? 'aspect-[4/3]' : 'aspect-[4/5]'} ${TILE[i % 6].split(' ').filter((x) => x.includes('aspect')).join(' ')}`}>
-                {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className={`transition-transform duration-[1.4s] ease-luxe group-hover:scale-105 ${c.slug === 'attar-perfumes' ? 'bg-espresso object-contain' : 'object-cover object-top'} ${c.slug === 'ladies-bags' ? 'object-center!' : ''}`} />}
+                {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className={`transition-transform duration-[1.4s] ease-luxe group-hover:scale-105 ${c.slug === 'attar-perfumes' ? 'object-cover object-left' : 'object-cover object-top'} ${c.slug === 'ladies-bags' ? 'object-center!' : ''}`} />}
               </span>
               <span className="mt-3 flex items-baseline justify-between gap-3"><span className="display-3 text-[clamp(1.25rem,2.1vw,1.9rem)]">{c.name}</span><span className="shrink-0 text-sm text-cocoa max-sm:hidden">{c.count ? `${c.count} pieces` : 'Coming soon'}</span></span>
             </Link>
@@ -94,7 +94,7 @@ export default async function Home() {
             <h2 className="wrap display-3 mb-8">More from the signature collection</h2>
             <ul className="no-bar flex snap-x scroll-px-[clamp(1.25rem,4vw,4rem)] gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] md:gap-6" tabIndex={0} aria-label="Signature pieces, scroll sideways">
               {more.map((p) => (
-                <li key={p.id} className="w-[68vw] max-w-[22rem] shrink-0 snap-start"><Link href={`/product/${p.slug}`} className="group block"><span className="relative block aspect-[3/4] overflow-hidden bg-ivory">{p.image && <Image src={(p.image.cutout && p.hover && !p.hover.cutout ? p.hover : p.image).url} alt={p.image.alt} fill sizes="(min-width: 768px) 22rem, 68vw" className={`transition-transform duration-[1.2s] ease-luxe group-hover:scale-105 ${p.image.cutout && !(p.hover && !p.hover.cutout) ? 'object-contain p-8 mix-blend-multiply' : 'object-cover'}`} />}</span><span className="mt-3 flex justify-between gap-3"><span className="font-medium">{p.name}</span><span className="shrink-0 text-cocoa">{p.price == null ? 'On request' : taka(p.price)}</span></span></Link></li>
+                <li key={p.id} className="w-[68vw] max-w-[22rem] shrink-0 snap-start"><Link href={`/product/${p.slug}`} className="group block"><span className="relative block aspect-[3/4] overflow-hidden bg-ivory">{p.image && <Image src={(p.image.cutout && p.hover && !p.hover.cutout ? p.hover : p.image).url} alt={p.image.alt} fill sizes="(min-width: 768px) 22rem, 68vw" className={`transition-transform duration-[1.2s] ease-luxe group-hover:scale-105 ${p.image.cutout && !(p.hover && !p.hover.cutout) ? 'object-contain p-8 mix-blend-multiply' : 'object-cover'}`} />}</span><span className="mt-3 flex justify-between gap-3"><span className="font-medium">{p.name}</span><span className="shrink-0 text-cocoa">{p.price == null ? 'On request' : (p.max_price! > p.price ? 'From ' : '') + taka(p.price)}</span></span></Link></li>
               ))}
             </ul>
           </div>

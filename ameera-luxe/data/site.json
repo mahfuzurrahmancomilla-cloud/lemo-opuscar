@@ -9,14 +9,14 @@
   {
    "slug": "ladies-three-piece",
    "name": "Ladies Three Piece",
-   "description": "Printed and embroidered three piece sets for every day and for occasions.",
+   "description": "Unstitched printed and embroidered suits, ready for your tailor.",
    "image": "/products/emerald-lattice-three-piece-1.webp"
   },
   {
    "slug": "attar-perfumes",
    "name": "Attar & Perfumes",
-   "description": "Concentrated oils and spray perfumes, chosen one by one.",
-   "image": "/models/fragrance-poster.webp"
+   "description": "Alcohol-free attar in small bottles, from 2 to 12 ml.",
+   "image": "/products/ajwah-attar-1.webp"
   },
   {
    "slug": "mens-panjabi",
@@ -51,8 +51,8 @@
    "announcement": "Cash on delivery across Bangladesh"
   },
   "delivery": {
-   "inside_dhaka": 80,
-   "outside_dhaka": 150,
+   "inside_dhaka": 0,
+   "outside_dhaka": 0,
    "inside_eta": "",
    "outside_eta": "",
    "free_over": null,
@@ -84,7 +84,7 @@
   {
    "slug": "delivery",
    "title": "Delivery information",
-   "body": "We deliver throughout Bangladesh. The delivery charge depends on your address and is always shown at checkout before you confirm your order.\n\n{{delivery_rates}}\n\n## What happens after you order\n1. You receive an order number straight away.\n2. We call or message you to confirm the items, colour, size and address.\n3. We pack and hand your parcel to the courier.\n4. You can follow each step on the order tracking page.\n\n## Cash on delivery\nYou can pay in cash when the parcel arrives. Please keep your phone switched on so the courier can reach you."
+   "body": "We deliver throughout Bangladesh. Any delivery charge is always shown at checkout before you confirm your order.\n\n{{delivery_rates}}\n\n## What happens after you order\n1. You receive an order number straight away.\n2. We call or message you to confirm the items, colour, size and address.\n3. We pack and hand your parcel to the courier.\n4. You can follow each step on the order tracking page.\n\n## Cash on delivery\nYou can pay in cash when the parcel arrives. Please keep your phone switched on so the courier can reach you."
   },
   {
    "slug": "returns",

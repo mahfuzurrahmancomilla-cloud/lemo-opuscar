@@ -97,7 +97,7 @@ function FloatingHelp({ quiet, phone, count, openBag }: { quiet: boolean; phone:
   return (
     <>
       <a href={whatsapp(phone, 'Hello Ameera Luxe, I have a question.')} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"
-        className={`fixed right-4 z-30 grid size-13 place-items-center rounded-full bg-espresso text-ivory ring-1 ring-ivory/25 transition hover:bg-gold hover:text-espresso md:right-6 md:bottom-6 ${bar || product ? 'bottom-24' : 'bottom-5'} ${quiet ? 'pointer-events-none opacity-0' : ''}`} tabIndex={quiet ? -1 : undefined}><WhatsAppIcon className="size-7" /></a>
+        className={`fixed right-4 z-30 grid size-13 place-items-center rounded-full bg-espresso text-ivory ring-1 ring-ivory/25 transition hover:bg-gold hover:text-espresso md:right-6 md:bottom-6 ${bar ? 'bottom-24' : 'bottom-5'} ${product ? 'max-lg:hidden' : ''} ${quiet ? 'pointer-events-none opacity-0' : ''}`} tabIndex={quiet ? -1 : undefined}><WhatsAppIcon className="size-7" /></a>
       {bar && <button type="button" onClick={openBag} className="fixed inset-x-0 bottom-0 z-30 flex min-h-14 items-center justify-between bg-espresso px-5 pb-[env(safe-area-inset-bottom)] text-ivory md:hidden" data-sticky-bag><span>{count === 1 ? '1 item' : `${count} items`} in your bag</span><span className="flex items-center gap-2 font-medium">View bag <Icon name="arrow" className="size-5" /></span></button>}
     </>
   )
@@ -146,7 +146,7 @@ function Search({ onDone, go, categories }: { onDone: () => void; go: (q: string
           : res.total === 0 ? <p>Nothing matches “{res.q}”. Try a colour or a type of product, such as “red bag”.</p>
           : <>
               <ul className="grid grid-cols-2 gap-4 md:grid-cols-6">{res.items.map((p) => (
-                <li key={p.id}><Link href={`/product/${p.slug}`} onClick={onDone} className="block"><span className="relative block aspect-[4/5] bg-beige/60">{p.image && <Image src={p.image.url} alt="" fill sizes="200px" className={p.image.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />}</span><span className="mt-2 block text-sm font-medium">{p.name}</span><span className="text-sm"><Price price={p.price} was={p.was_price} /></span></Link></li>))}</ul>
+                <li key={p.id}><Link href={`/product/${p.slug}`} onClick={onDone} className="block"><span className="relative block aspect-[4/5] bg-beige/60">{p.image && <Image src={p.image.url} alt="" fill sizes="200px" className={p.image.cutout ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'} />}</span><span className="mt-2 block text-sm font-medium">{p.name}</span><span className="text-sm"><Price max={p.max_price} price={p.price} was={p.was_price} /></span></Link></li>))}</ul>
               {res.total > res.items.length && <button type="button" className="mt-6 min-h-11" onClick={() => go(q)}><span className="link">See all {res.total} results</span></button>}
             </>}
       </div>
@@ -168,7 +168,7 @@ function Quick({ slug, phone, close }: { slug: string; phone: string; close: () 
         {bad ? <p>This product could not be loaded. Please try again.</p> : !p ? <p className="text-cocoa">Loading…</p> : (
           <>
             <h2 className="display-3 pr-8">{p.name}</h2>
-            <p className="mt-2 text-lg"><Price price={p.price} was={p.was_price} /></p>
+            <p className="mt-2 text-lg"><Price max={p.max_price} price={p.price} was={p.was_price} /></p>
             <p className="mt-3 mb-6 text-[0.9375rem] text-cocoa max-md:hidden">{p.description}</p>
             <div className="max-md:mt-5"><BuyBox p={p} phone={phone} url={`${location.origin}/product/${p.slug}`} color={color} onColor={setColor} /></div>
             <Link href={`/product/${p.slug}`} onClick={close} className="mt-2 inline-flex min-h-11 items-center text-[0.9375rem]"><span className="link">Full details and photographs</span></Link>

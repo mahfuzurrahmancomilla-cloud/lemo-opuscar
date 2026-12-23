@@ -41,7 +41,7 @@ export function ProductCard({ p, phone, sizes = '(min-width: 1024px) 23vw, 47vw'
       </div>
       <div className="flex grow flex-col pt-4">
         <h3 className="text-[0.9375rem] leading-snug font-medium"><Link href={`/product/${p.slug}`} className="hover:underline hover:underline-offset-4">{p.name}</Link></h3>
-        <p className="mt-1 text-[0.9375rem]"><Price price={p.price} was={p.was_price} /></p>
+        <p className="mt-1 text-[0.9375rem]"><Price price={p.price} was={p.was_price} max={p.max_price} /></p>
         {p.reviews > 0 && <p className="mt-1.5 flex items-center gap-1.5 text-sm text-cocoa"><Stars value={p.rating!} />({p.reviews})</p>}
         {p.swatches.length > 1 && (
           <div className="mt-2 -ml-1.5 flex items-center" onMouseLeave={() => setShown(null)}>

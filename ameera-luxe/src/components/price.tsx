@@ -1,10 +1,10 @@
 import { discountPct, taka } from '@/lib/format'
-export function Price({ price, was, className = '' }: { price: number | null; was?: number | null; className?: string }) {
+export function Price({ price, was, max, className = '' }: { price: number | null; was?: number | null; max?: number | null; className?: string }) {
   if (price == null) return <span className={`text-cocoa ${className}`}>Price on request</span>
   const off = discountPct(price, was ?? null)
   return (
     <span className={`inline-flex flex-wrap items-baseline gap-x-2 tabular-nums ${className}`}>
-      <span>{taka(price)}</span>
+      <span>{max != null && max > price && 'From '}{taka(price)}</span>
       {off > 0 && <><s className="text-[0.88em] text-cocoa"><span className="sr-only">Before: </span>{taka(was!)}</s><span className="text-[0.88em] text-error">{off}% less</span></>}
     </span>
   )

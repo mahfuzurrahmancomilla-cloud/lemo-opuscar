@@ -33,3 +33,12 @@ export const PAYMENT_METHOD: Record<string, string> = {
 export const PAYMENT_STATUS: Record<string, string> = {
   unpaid: 'Not paid yet', awaiting_verification: 'Payment being checked', paid: 'Paid', failed: 'Payment not completed', refunded: 'Refunded',
 }
+
+type Rates = { inside_dhaka: number; outside_dhaka: number; inside_eta: string; outside_eta: string; free_over?: number | null }
+export const freeEverywhere = (d: Pick<Rates, 'inside_dhaka' | 'outside_dhaka'>) => d.inside_dhaka === 0 && d.outside_dhaka === 0
+/** The delivery charges in words, from the settings, so every page says the same thing. */
+export function deliveryLines(d: Rates): string[] {
+  const at = (n: number, eta: string) => (n ? taka(n) : 'Free') + (eta ? `, ${eta}` : '')
+  if (freeEverywhere(d) && d.inside_eta === d.outside_eta) return ['Free delivery throughout Bangladesh' + (d.inside_eta ? `, ${d.inside_eta}` : '')]
+  return [`Inside Dhaka: ${at(d.inside_dhaka, d.inside_eta)}`, `Outside Dhaka: ${at(d.outside_dhaka, d.outside_eta)}`, ...(d.free_over != null && !freeEverywhere(d) ? [`Free delivery on orders of ${taka(d.free_over)} or more`] : [])]
+}

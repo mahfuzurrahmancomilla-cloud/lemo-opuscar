@@ -7,13 +7,14 @@ import { slugify } from '@/lib/format'
 import { Check, Go, sendImage } from './ui'
 
 type Img = { url: string; color: string | null; alt: string; width: number; height: number; cutout: boolean }
-export type EditVariant = { id: number | null; color: string | null; color_hex: string | null; color_family: string | null; size: string | null; stock: number | null; active: boolean }
+export type EditVariant = { id: number | null; color: string | null; color_hex: string | null; color_family: string | null; size: string | null; stock: number | null; price: number | null; active: boolean }
 export type EditProduct = { id: number; name: string; slug: string; category_id: number; type: string; description: string; details: string; size_note: string; price: number | null; compare_at: number | null; status: 'draft' | 'active' | 'archived'; featured: boolean; signature: boolean; is_placeholder: boolean; model_url: string | null; meta_title: string | null; meta_description: string | null; images: Img[]; variants: EditVariant[] }
 
 const FAMILIES = ['Black', 'White', 'Grey', 'Brown', 'Beige', 'Red', 'Pink', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Gold', 'Silver', 'Multicolour']
 type Colour = { key: string; name: string; hex: string; family: string }
-type Cell = { id: number | null; stock: string; was: string; active: boolean }
+type Cell = { id: number | null; stock: string; was: string; price: string; active: boolean }
 let seq = 0
+let savedId = 0 // the editor reloads with fresh data after saving; this keeps the confirmation on screen
 const newKey = () => `k${seq++}`
 const NONE = '-'
 
@@ -24,7 +25,7 @@ function unpack(v: EditVariant[]) {
     if (x.color && !c) { c = { key: newKey(), name: x.color, hex: x.color_hex ?? '#241c18', family: x.color_family ?? '' }; colours.push(c) }
     if (x.size && !sizes.includes(x.size)) sizes.push(x.size)
     const s = x.stock == null ? '' : String(x.stock)
-    cells[`${c?.key ?? NONE}|${x.size ?? ''}`] = { id: x.id, stock: s, was: s, active: x.active }
+    cells[`${c?.key ?? NONE}|${x.size ?? ''}`] = { id: x.id, stock: s, was: s, price: x.price?.toString() ?? '', active: x.active }
   }
   return { colours, sizes, cells }
 }
@@ -37,14 +38,15 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
   const [cells, setCells] = useState(first.cells)
   const [images, setImages] = useState<(Img & { ck: string | null })[]>(() => (p?.images ?? []).map((i) => ({ ...i, ck: first.colours.find((c) => c.name === i.color)?.key ?? null })))
   const [f, setF] = useState({ name: p?.name ?? '', slug: p?.slug ?? '', category_id: p?.category_id ?? 0, type: p?.type ?? '', description: p?.description ?? '', details: p?.details ?? '', size_note: p?.size_note ?? '', price: p?.price?.toString() ?? '', compare_at: p?.compare_at?.toString() ?? '', status: p?.status ?? ('draft' as const), featured: p?.featured ?? false, signature: p?.signature ?? false, is_placeholder: p?.is_placeholder ?? false, model_url: p?.model_url ?? null, meta_title: p?.meta_title ?? '', meta_description: p?.meta_description ?? '' })
-  const [dirty, setDirty] = useState(false), [busy, setBusy] = useState(false), [msg, setMsg] = useState<{ ok?: string; error?: string; field?: string }>({}), [up, setUp] = useState('')
+  const [dirty, setDirty] = useState(false), [busy, setBusy] = useState(false), [msg, setMsg] = useState<{ ok?: string; error?: string; field?: string }>(() => (p && p.id === savedId ? { ok: 'Saved' } : {})), [up, setUp] = useState('')
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => { setF((x) => ({ ...x, [k]: v })); setDirty(true); setMsg({}) }
   const touch = <T,>(fn: (v: T) => void) => (v: T) => { fn(v); setDirty(true); setMsg({}) }
   const putImages = touch(setImages), putColours = touch(setColours), putSizes = touch(setSizes)
+  useEffect(() => { const t = setTimeout(() => { savedId = 0 }, 4000); return () => clearTimeout(t) }, [msg.ok])
   useEffect(() => { if (!dirty) return; const h = (e: BeforeUnloadEvent) => e.preventDefault(); addEventListener('beforeunload', h); return () => removeEventListener('beforeunload', h) }, [dirty])
 
   const rows = (colours.length ? colours : [null]).flatMap((c) => (sizes.length ? sizes : ['']).map((s) => ({ c, s, k: `${c?.key ?? NONE}|${s}` })))
-  const cell = (k: string): Cell => cells[k] ?? { id: null, stock: '', was: '', active: true }
+  const cell = (k: string): Cell => cells[k] ?? { id: null, stock: '', was: '', price: '', active: true }
   const setCell = (k: string, v: Partial<Cell>) => { setCells((x) => ({ ...x, [k]: { ...cell(k), ...v } })); setDirty(true); setMsg({}) }
   const total = rows.reduce<number | null>((n, r) => (cell(r.k).stock === '' || n === null ? null : n + Number(cell(r.k).stock)), 0)
 
@@ -53,12 +55,12 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
     const input: ProductInput = {
       ...f, id: p?.id ?? null, category_id: Number(f.category_id), slug: f.slug || slugify(f.name),
       images: images.map(({ ck, ...i }) => ({ ...i, color: colours.find((c) => c.key === ck)?.name ?? null })),
-      variants: rows.map(({ c, s, k }) => { const v = cell(k); return { id: v.id, color: c?.name ?? null, color_hex: c?.hex ?? null, color_family: c?.family || null, size: s || null, stock: v.stock, stock_was: v.was, active: v.active } }),
+      variants: rows.map(({ c, s, k }) => { const v = cell(k); return { id: v.id, color: c?.name ?? null, color_hex: c?.hex ?? null, color_family: c?.family || null, size: s || null, stock: v.stock, stock_was: v.was, price: v.price, active: v.active } }),
     }
     if (colours.some((c) => !c.name.trim())) { setBusy(false); setMsg({ error: 'Give every colour a name.', field: 'variants' }); return }
     try {
       const r = await saveProduct(input)
-      if (r.error) setMsg(r); else { setDirty(false); setMsg({ ok: 'Saved' }); if (!p) router.replace(`/admin/products/${r.id}`); else router.refresh() }
+      if (r.error) setMsg(r); else { savedId = r.id!; setDirty(false); setMsg({ ok: 'Saved' }); if (!p) router.replace(`/admin/products/${r.id}`); else router.refresh() }
     } catch { setMsg({ error: 'Could not reach the shop. Check your connection and save again.' }) }
     setBusy(false)
   }
@@ -124,9 +126,9 @@ export function ProductEditor({ product: p, categories, types }: { product: Edit
             <button type="button" className="mt-3 min-h-11 border border-espresso/30 px-4 text-sm font-medium hover:border-espresso" onClick={() => putColours([...colours, { key: newKey(), name: '', hex: '#241c18', family: '' }])}>Add a colour</button>
             <div className="mt-6"><SizeInput sizes={sizes} onChange={putSizes} /></div>
             <div className="mt-6 max-w-2xl">{text('size_note', 'Size note', 'Shown beside the size choice, for example how the shoe fits.')}</div>
-            <div className="mt-6 overflow-x-auto"><table className="w-full max-w-2xl text-[0.9375rem]"><caption className="pb-2 text-left text-cocoa">Leave stock empty if you do not count it. Customers can then order, and you confirm by phone.</caption>
-              <thead><tr className="border-b border-espresso/25 text-left"><th className="py-2 font-medium">Option</th><th className="py-2 font-medium">In stock</th><th className="py-2 font-medium">On sale</th></tr></thead>
-              <tbody>{rows.map(({ c, s, k }) => { const label = [c && (c.name || 'New colour'), s && `size ${s}`].filter(Boolean).join(', ') || 'One option'; return <tr key={k} className="border-b border-espresso/10"><td className="py-1.5 pr-3">{label}</td><td className="py-1.5"><input aria-label={`Stock of ${label}`} inputMode="numeric" placeholder="Not counted" className="field min-h-11 w-32 py-1" value={cell(k).stock} onChange={(e) => setCell(k, { stock: e.target.value.replace(/\D/g, '') })} /></td><td><input type="checkbox" aria-label={`${label} is on sale`} className="size-5" checked={cell(k).active} onChange={(e) => setCell(k, { active: e.target.checked })} /></td></tr> })}</tbody></table></div>
+            <div className="mt-6 overflow-x-auto"><table className="w-full max-w-2xl text-[0.9375rem]"><caption className="pb-2 text-left text-cocoa">Leave stock empty if you do not count it. Customers can then order, and you confirm by phone. Fill in “Own price” only for options that cost more or less than the main price.</caption>
+              <thead><tr className="border-b border-espresso/25 text-left"><th className="py-2 font-medium">Option</th><th className="py-2 font-medium">In stock</th><th className="py-2 font-medium">Own price</th><th className="py-2 font-medium">On sale</th></tr></thead>
+              <tbody>{rows.map(({ c, s, k }) => { const label = [c && (c.name || 'New colour'), s && `size ${s}`].filter(Boolean).join(', ') || 'One option'; return <tr key={k} className="border-b border-espresso/10"><td className="py-1.5 pr-3">{label}</td><td className="py-1.5"><input aria-label={`Stock of ${label}`} inputMode="numeric" placeholder="Not counted" className="field min-h-11 w-32 py-1" value={cell(k).stock} onChange={(e) => setCell(k, { stock: e.target.value.replace(/\D/g, '') })} /></td><td className="py-1.5 pr-3"><input aria-label={`Own price of ${label}`} inputMode="numeric" placeholder={f.price || 'Main price'} className="field min-h-11 w-28 py-1" value={cell(k).price} onChange={(e) => setCell(k, { price: e.target.value.replace(/\D/g, '') })} /></td><td><input type="checkbox" aria-label={`${label} is on sale`} className="size-5" checked={cell(k).active} onChange={(e) => setCell(k, { active: e.target.checked })} /></td></tr> })}</tbody></table></div>
             {total !== null && <p className="mt-2 text-sm text-cocoa">{total} in stock altogether</p>}
           </section>
         </div>

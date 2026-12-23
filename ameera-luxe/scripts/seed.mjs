@@ -39,7 +39,7 @@ await sql.begin(async (tx) => {
   let added = 0
   for (const [i, p] of catalog.entries()) {
     const [row] = await tx`insert into products ${tx({
-      slug: p.slug, name: p.name, category_id: cats[p.category], type: p.type, description: p.description, price: p.price,
+      slug: p.slug, name: p.name, category_id: cats[p.category], type: p.type, description: p.description, details: p.details ?? '', price: p.price,
       status: 'active', featured: p.featured, signature: p.signature,
       size_note: p.sizes.length ? 'Choose the size you want. We confirm it is available by phone before dispatch.' : '',
       created_at: new Date(Date.now() - i * 60_000),
@@ -47,8 +47,8 @@ await sql.begin(async (tx) => {
     if (!row) continue
     added++
     let sort = 0
-    for (const c of p.colors) for (const size of p.sizes.length ? p.sizes : [null])
-      await tx`insert into variants ${tx({ product_id: row.id, color: c.color, color_hex: c.hex, color_family: family(c.color, c.hex), size, sort: sort++ })}`
+    for (const c of p.colors.length ? p.colors : [{ color: null, hex: null }]) for (const size of p.sizes.length ? p.sizes : [null])
+      await tx`insert into variants ${tx({ product_id: row.id, color: c.color, color_hex: c.hex, color_family: c.color && family(c.color, c.hex), size, price: p.size_prices?.[size] ?? null, sort: sort++ })}`
     for (const [s, im] of p.images.entries()) await tx`insert into product_images ${tx({ ...im, product_id: row.id, sort: s })}`
   }
   console.log(`seeded ${added} new products (${catalog.length} in the catalogue file)`)

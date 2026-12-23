@@ -12,7 +12,7 @@ You need Node 20.9 or newer and a PostgreSQL 15+ database.
 npm install
 cp .env.example .env.local     # then put your DATABASE_URL in it
 npm run db:migrate
-npm run db:seed                # adds the 68 products, pages and settings; safe to run again
+npm run db:seed                # adds the 73 products, pages and settings; safe to run again
 npm run admin:create -- 01XXXXXXXXX "Your name"
 npm run build && npm start     # or: npm run dev
 ```
@@ -65,10 +65,41 @@ The tests **erase the database they use**, so its name must end in `_test`. They
 
 ## About the starting catalogue
 
-- Prices come from the numbers printed on the supplied photos. The croc top-handle bag (৳4,500) took its price from the file name. 22 products had no price and show "Price on request".
-- The black and white Lace Runner is ৳1,299 and the black and red one ৳1,799 in the photos, so they are two products.
-- Sizes (S to XXL, 39 to 44) and delivery charges (৳80 and ৳150) are starting values to confirm. Stock is "not counted" until you enter it.
+73 products: 68 from the supplied photos and 5 attars from ameeraluxecom.com.
+
+**Taken from ameeraluxecom.com** (December 2026)
+
+- The attars, their photos and the price of each bottle size.
+- Prices for 13 pieces whose photos had none: the nine suits, the quilted vanity bag, the half-moon bag, the doodle tote and the canvas sling.
+- The suits are unstitched fabric, with the maker, design number and fabrics. The pistachio one has no trouser, so it is listed as a two piece.
+- Panjabi sizes (M to XXL) with the size chart, and shoe sizes 40 to 44. The size chart gives no unit; it is listed as inches.
+- Free delivery nationwide. If you charge for delivery, change it in Admin, Settings.
+
+**Still to confirm**
+
+- 9 products have no price and show "Price on request".
+- These prices differ between the supplied photos and the old site. The shop uses the photo price.
+
+| Product | Photo | Old site |
+| --- | --- | --- |
+| Croc-Embossed Satchel Set | 2,450 | 2,350 |
+| Patterned Tote Set | 2,450 | 2,499 |
+| Wide-Strap Crossbody | 1,599 | 1,299 |
+| Scarf-Handle Bucket Bag | 1,320 | 1,399 |
+| Heritage Panel Tote | 2,499 | 2,299 |
+| Toile Flap Satchel | 1,599 | 1,699 |
+| Brocade Kiss-Lock Bag | 1,499 | 1,299 |
+| Knot Phone Pouch | 399 | 299 |
+| Wave-Sole Runner | 949 | 1,399 |
+| Mesh Flow Runner | 1,799 | 1,399 |
+| Woven-Trim Court Sneaker | 1,699 | 1,399 |
+| Flame-Line Trainer | 1,199 | 1,399 |
+| Retro Panel Trainer | 1,649 | 1,699 |
+| Lace Runner, Black & White | 1,299 | 1,150 |
+
+- Stock is "not counted" until you enter it.
 - The policy pages are drafts to read and approve.
-- **Not listed**, because the photos show other companies' trademarks or signature patterns: Coach-pattern bags, Celine and YSL logo bags, Louis Vuitton style check and embossed bags, Prada and Chanel style hair clips, Hello Kitty bags, Puma style, Gucci bee, Burberry check and polo-horse sneakers.
-- Several three piece photos look like brand campaign pictures. Use them only with permission.
-- No perfume or attar photos were supplied, so that category is empty. The 3D bottles are display models and say so.
+
+**Not listed**, because the photos or names use other companies' trademarks or signature patterns: Coach-pattern bags, Celine and YSL logo bags, Louis Vuitton style check and embossed bags, Prada and Chanel style hair clips, Hello Kitty bags, Puma style, Gucci bee, Burberry check and polo-horse sneakers, and the attars named Dunhill Brown and Paris Hilton.
+
+The suit photos are the makers' campaign pictures. Use them only with permission.

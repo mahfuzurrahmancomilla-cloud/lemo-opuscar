@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { requireAdmin } from '@/lib/auth'
 import { sql } from '@/lib/db'
 import { getSettings, payMethods } from '@/lib/settings'
-import { taka } from '@/lib/format'
+import { deliveryLines, taka } from '@/lib/format'
 import { SalesChart, type Day } from '@/components/admin/chart'
 import { Go } from '@/components/admin/ui'
 import { tickChecklist } from '../actions'
@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
   ])
   const online = payMethods(s).some((m) => m.id === 'bkash' || m.id === 'sslcommerz')
   const todo = [
-    !s.delivery.confirmed && { t: 'Check your delivery charges', x: `The shop is using starter amounts: ${taka(s.delivery.inside_dhaka)} inside Dhaka and ${taka(s.delivery.outside_dhaka)} outside.`, href: '/admin/settings#delivery', go: 'Set charges' },
+    !s.delivery.confirmed && { t: 'Check your delivery charges', x: `The shop is using starting amounts. ${deliveryLines(s.delivery).join('. ')}.`, href: '/admin/settings#delivery', go: 'Set charges' },
     !s.checklist.policies && { t: 'Read and approve your policies', x: 'Returns, delivery, privacy and terms were drafted for you. Customers will hold you to them.', href: '/admin/pages', go: 'Open pages', tick: 'policies' },
     !s.checklist.rights && { t: 'Confirm you may use every product photo', x: 'Several three piece photos look like brand campaign pictures. Replace any you do not have permission for.', href: '/admin/products?category=ladies-three-piece', go: 'See photos', tick: 'rights' },
     cat.unpriced > 0 && { t: `Add prices to ${cat.unpriced} products`, x: 'Without a price, customers can only ask on WhatsApp.', href: '/admin/products?show=unpriced', go: 'Add prices' },

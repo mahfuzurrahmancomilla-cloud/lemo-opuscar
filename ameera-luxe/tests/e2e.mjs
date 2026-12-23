@@ -16,6 +16,7 @@ const env = { ...process.env, DATABASE_URL: URL_, SITE_URL: BASE, ADMIN_PASSWORD
 const sql = postgres(URL_, { onnotice: () => {}, max: 5 })
 await sql.unsafe('drop schema public cascade; create schema public')
 for (const a of [['scripts/migrate.mjs'], ['scripts/seed.mjs'], ['scripts/create-admin.mjs', ADMIN.phone, 'Test Admin']]) execFileSync('node', a, { env, stdio: 'pipe' })
+await sql`update settings set value = value || '{"inside_dhaka":80,"outside_dhaka":150}' where key = 'delivery'` // the starting catalogue delivers free; most checks need real amounts
 const uploadsBefore = new Set(existsSync('uploads') ? readdirSync('uploads') : [])
 const mock = await startGateways(4100)
 const server = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], { env, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -36,7 +37,7 @@ const go = (p, u) => p.goto(u + (u.includes('?') ? '&' : '?') + 'no3d', { waitUn
 const row = async (q) => (await q)[0]
 const addToBag = async (p, slug, { color, size } = {}) => {
   await go(p, `/product/${slug}${color ? `?color=${encodeURIComponent(color)}` : ''}`)
-  if (size) await p.locator('main label', { has: p.locator('input[name^=size-]') }).filter({ hasText: new RegExp(`^${size}$`) }).first().click()
+  if (size) await p.locator('main label', { has: p.locator('input[name^=size-]') }).filter({ hasText: new RegExp(`^${size}( ৳|$)`) }).first().click()
   await p.locator('main').getByRole('button', { name: 'Add to bag', exact: true }).first().click(); await p.locator('dialog[open] [data-total]').waitFor()
 }
 const fill = async (p, o = {}) => {
@@ -96,7 +97,13 @@ const suites = {
     await go(p, '/product/woven-knot-clutch'); const src = await p.locator('main img').first().getAttribute('src'); await p.locator('main label[title=Burgundy]').first().click(); await p.waitForTimeout(400); ok((await p.locator('main img').first().getAttribute('src')) !== src, 'choosing a colour changes the photo')
     await p.getByRole('button', { name: /^Enlarge photograph 1/ }).click(); await p.getByRole('button', { name: 'Zoom in' }).click(); ok(await p.locator('[data-zoomed=true]').isVisible(), 'zoom works'); await p.getByRole('button', { name: 'Close photographs' }).click()
     ok((await p.locator('main a[href*="wa.me/8801999893812"]').count()) > 0, 'WhatsApp link carries the shop number')
-    await go(p, '/product/emerald-lattice-three-piece'); ok(await p.getByText('Ask for the price on WhatsApp').first().isVisible() && !(await p.getByRole('button', { name: 'Add to bag' }).count()), 'unpriced product cannot be bought'); ok((await p.locator('main').innerText()).includes('Woven Knot Clutch'), 'recently viewed')
+    await go(p, '/product/silk-print-hobo'); ok(await p.getByText('Ask for the price on WhatsApp').first().isVisible() && !(await p.getByRole('button', { name: 'Add to bag' }).count()), 'unpriced product cannot be bought'); ok((await p.locator('main').innerText()).includes('Woven Knot Clutch'), 'recently viewed')
+    // attar costs more in a bigger bottle
+    await go(p, '/product/ajwah-attar'); eq(await p.locator('[data-price]').innerText(), 'From ৳250', 'attar shows its lowest price'); await p.locator('main label', { hasText: /^6 ml/ }).click(); await p.locator('[data-price]', { hasText: /^৳/ }).waitFor(); eq(await p.locator('[data-price]').innerText(), '৳899', 'choosing 6 ml shows its price')
+    await p.locator('main').getByRole('button', { name: 'Add to bag', exact: true }).first().click(); await p.locator('dialog[open] [data-total]').waitFor(); ok((await p.locator('dialog[open]').innerText()).includes('৳899'), 'the bag charges the 6 ml price')
+    await p.locator('dialog[open]').getByRole('button', { name: 'Remove Ajwah Attar' }).click()
+    const [six] = await sql`select v.id from variants v join products q on q.id = v.product_id where q.slug = 'ajwah-attar' and v.size = '12 ml'`; const priced = async (district) => (await p.request.post('/api/quote', { data: { items: [{ variantId: six.id, qty: 2 }], district } })).json()
+    eq((await priced('Sylhet')).total, 2 * 1499 + 150, 'server prices 12 ml itself')
     await go(p, '/product/textured-panjabi'); await p.locator('main').getByRole('button', { name: 'Add to bag', exact: true }).click(); ok(await p.getByText('Please choose a size first.').isVisible(), 'size must be chosen')
     await p.locator('main').getByRole('button', { name: 'Buy now' }).click(); ok(p.url().includes('/product/'), 'buy now also asks for a size')
     await go(p, '/'); const ph = 'a@example.com'; await p.fill('#news', 'nope'); await p.getByRole('button', { name: 'Sign up' }).click(); await p.getByText('Enter an email address').waitFor(); await p.fill('#news', ph); await p.getByRole('button', { name: 'Sign up' }).click(); await p.getByText('You are on the list').waitFor(); ok(await row(sql`select 1 from subscribers where email = ${ph}`), 'newsletter saves the address')
@@ -167,6 +174,7 @@ const suites = {
     await a.reload(); await a.getByLabel('Stock of Red, size S').fill('12'); await sql`update variants set stock = 1 where id = ${vs[0].id}`; await a.getByLabel('Name of colour 1').fill('Crimson'); await a.fill('[name=price]', '1600'); await a.fill('[name=compare_at]', '1550'); await a.getByRole('button', { name: 'Save product' }).click(); await a.getByText('must be higher than the current price').waitFor(); ok(true, 'a false previous price is refused'); await a.fill('[name=compare_at]', ''); await a.getByRole('button', { name: 'Save product' }).click(); await a.getByText('Saved', { exact: true }).waitFor()
     const e = await row(sql`select stock, color from variants where id = ${vs[0].id}`); ok(e.stock === 11 && e.color === 'Crimson', 'stock edit respects a sale made meanwhile; rename keeps the option', JSON.stringify(e))
     await a.goto('/admin/products?q=test tote'); await a.fill('li [name=price]', '1700'); await a.locator('main li form button').click(); await a.locator('main li').getByText('Saved').waitFor(); eq((await row(sql`select price from products where id = ${id}`)).price, 1700, 'quick price change')
+    await a.goto(`/admin/products/${id}`); await a.getByLabel('Own price of Crimson, size M').fill('1900'); await a.getByRole('button', { name: 'Save product' }).click(); await a.getByText('Saved', { exact: true }).waitFor(); { const r = await row(sql`select price, max_price from product_prices where product_id = ${id}`); ok(r.price === 1700 && r.max_price === 1900, 'an option can have its own price', JSON.stringify(r)) }
     // offer and coupon
     await a.goto('/admin/offers'); await a.getByText('Add an offer').click(); await a.fill('[name=name]', 'Test offer'); await a.fill('[name=percent]', '20'); await a.selectOption('[name=category_id]', { label: 'Ladies Bags' }); await a.getByRole('button', { name: 'Add offer' }).click(); await a.getByText('Test offer: 20% off Ladies Bags').waitFor(); ok((await (await fetch(BASE + '/product/test-tote')).text()).includes('1,360'), 'offer lowers the price in the shop'); await a.getByRole('button', { name: 'Turn off' }).first().click(); await a.getByRole('button', { name: 'Turn on' }).first().waitFor(); ok(!(await (await fetch(BASE + '/product/test-tote')).text()).includes('1,360'), 'turning an offer off restores it')
     await a.getByText('Add a coupon').click(); await a.fill('[name=code]', 'eid50'); await a.selectOption('[name=kind]', 'fixed'); await a.fill('[name=value]', '50'); await a.getByRole('button', { name: 'Add coupon' }).click(); await a.getByText('EID50').first().waitFor(); ok(true, 'coupon added')
@@ -203,8 +211,14 @@ const want = process.argv.slice(2), t0 = Date.now()
 const clear = setInterval(() => sql`delete from rate_limits`.catch(() => {}), 1500)
 const run = (names) => Promise.all(names.filter((n) => !want.length || want.includes(n)).map(async (n) => { const t = Date.now(); try { await suites[n]() } catch (e) { ok(false, `${n} stopped`, String(e.message).slice(0, 600) + '\n' + (e.stack.match(/e2e\.mjs:\d+:\d+/)?.[0] ?? '')) } console.log(`${n} ${((Date.now() - t) / 1000).toFixed(0)}s`) }))
 await run(['links', 'pictures', 'browse', 'checkout', 'account']); await run(['payments', 'layout']); await run(['admin'])
+if (!want.length || want.includes('checkout')) {
+  await sql`update settings set value = value || '{"inside_dhaka":0,"outside_dhaka":0,"free_over":null}' where key = 'delivery'`
+  const p = await visitor(); await addToBag(p, 'side-zip-loafer', { size: '42' }); ok(/Free/.test(await p.locator('dialog[open]').innerText()), 'free delivery shows in the bag before a district is chosen')
+  await go(p, '/checkout'); await fill(p, { phone: '01912345678', district: 'Sylhet' }); const o = await row(sql`select o.delivery, o.total, o.subtotal from orders o where o.number = ${await place(p)}`); ok(o.delivery === 0 && o.total === o.subtotal, 'free delivery order')
+}
 clearInterval(clear)
-for (const e of new Set(errors)) ok(false, 'browser error', e)
+// the admin suite cuts one request on purpose, to replay it without a session
+for (const e of new Set(errors)) if (!/admin\/products\?q=test%20tote Failed to fetch$/.test(e)) ok(false, 'browser error', e)
 if (/⨯|Error:/.test(log)) { ok(false, 'server log is clean', log.match(/.*(⨯|Error:).*/g).slice(0, 6).join('\n')) }
 await browser.close(); server.kill(); mock.close(); await sql.end()
 for (const f of existsSync('uploads') ? readdirSync('uploads') : []) if (!uploadsBefore.has(f)) rmSync('uploads/' + f)

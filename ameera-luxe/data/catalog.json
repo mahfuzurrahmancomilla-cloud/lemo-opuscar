@@ -144,8 +144,8 @@
   "name": "Emerald Lattice Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "An emerald three piece with a fine lattice pattern, a deep floral border, black tassel ties and a printed dupatta.",
+  "price": 4999,
+  "description": "An emerald three piece with a fine lattice pattern, a deep floral border, black tassel ties and a printed dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Emerald",
@@ -181,7 +181,42 @@
   ],
   "featured": true,
   "signature": true,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed lawn\nDupatta: digital printed lawn\nTrouser: dyed cambric\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Essential Unstitched, design 0877\nWash in cold water and iron on medium heat"
+ },
+ {
+  "slug": "ajwah-attar",
+  "name": "Ajwah Attar",
+  "category": "attar-perfumes",
+  "type": "Attar",
+  "price": 250,
+  "description": "A fresh attar in the French style, for women and men. Its slim bottle has a gold crown for a cap.",
+  "details": "Alcohol-free attar oil\nAvailable in 2, 3, 6 and 12 ml bottles",
+  "colors": [],
+  "sizes": [
+   "2 ml",
+   "3 ml",
+   "6 ml",
+   "12 ml"
+  ],
+  "size_prices": {
+   "3 ml": 450,
+   "6 ml": 899,
+   "12 ml": 1499
+  },
+  "images": [
+   {
+    "url": "/products/ajwah-attar-1.webp",
+    "color": null,
+    "alt": "Ajwah attar bottle with a gold cap",
+    "width": 531,
+    "height": 664,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "textured-panjabi",
@@ -213,7 +248,6 @@
    }
   ],
   "sizes": [
-   "S",
    "M",
    "L",
    "XL",
@@ -343,7 +377,8 @@
   ],
   "featured": true,
   "signature": false,
-  "price_source": null
+  "price_source": null,
+  "details": "Chest and length in inches\nM: 40 and 40\nL: 42 and 42\nXL: 44 and 44\nXXL: 46 and 46"
  },
  {
   "slug": "side-zip-loafer",
@@ -367,7 +402,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -509,8 +543,8 @@
   "name": "Coral Blossom Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "A cream kameez scattered with coral and yellow blossom, edged in a warm coral border, with a matching printed dupatta.",
+  "price": 2499,
+  "description": "A cream kameez scattered with coral and yellow blossom, edged in a warm coral border, with a matching printed dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Coral",
@@ -546,7 +580,42 @@
   ],
   "featured": true,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed lawn\nDupatta: digital printed lawn\nTrouser: dyed cambric\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Essential Unstitched, design 0563\nSoak the fabric in water before stitching. Do not bleach"
+ },
+ {
+  "slug": "mariym-attar",
+  "name": "Mariym Attar",
+  "category": "attar-perfumes",
+  "type": "Attar",
+  "price": 200,
+  "description": "An everyday attar for women and men, in a faceted bottle with a pierced gold cap.",
+  "details": "Alcohol-free attar oil\nAvailable in 2, 3, 6 and 12 ml bottles",
+  "colors": [],
+  "sizes": [
+   "2 ml",
+   "3 ml",
+   "6 ml",
+   "12 ml"
+  ],
+  "size_prices": {
+   "3 ml": 350,
+   "6 ml": 499,
+   "12 ml": 799
+  },
+  "images": [
+   {
+    "url": "/products/mariym-attar-1.webp",
+    "color": null,
+    "alt": "Mariym attar bottle with a gold cap",
+    "width": 531,
+    "height": 664,
+    "cutout": false
+   }
+  ],
+  "featured": true,
+  "signature": false,
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "woven-trim-court-sneaker",
@@ -566,7 +635,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -728,8 +796,8 @@
   "name": "Amber Folk Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "Saturated amber with bold black folk motifs, a patterned hem and cuffs, and pearl-look buttons at the neckline.",
+  "price": 2999,
+  "description": "Saturated amber with bold black folk motifs, a patterned hem and cuffs, and pearl-look buttons at the neckline. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Amber",
@@ -765,7 +833,8 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed textured lawn\nDupatta: digital printed textured lawn\nTrouser: dyed cambric\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Essential Unstitched, design 0748\nSoak the fabric in water before stitching. Do not bleach"
  },
  {
   "slug": "classic-panjabi",
@@ -785,7 +854,6 @@
    }
   ],
   "sizes": [
-   "S",
    "M",
    "L",
    "XL",
@@ -843,7 +911,8 @@
   ],
   "featured": true,
   "signature": false,
-  "price_source": null
+  "price_source": null,
+  "details": "Chest and length in inches\nM: 40 and 40\nL: 42 and 42\nXL: 44 and 44\nXXL: 46 and 46"
  },
  {
   "slug": "horsebit-driver",
@@ -859,7 +928,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -957,6 +1025,40 @@
   "price_source": null
  },
  {
+  "slug": "mask-mosallat-attar",
+  "name": "Mask Mosallat Attar",
+  "category": "attar-perfumes",
+  "type": "Attar",
+  "price": 350,
+  "description": "An attar in the Arabian style, for women and men, in a slim gold-capped bottle.",
+  "details": "Alcohol-free attar oil\nAvailable in 2, 3, 6 and 12 ml bottles",
+  "colors": [],
+  "sizes": [
+   "2 ml",
+   "3 ml",
+   "6 ml",
+   "12 ml"
+  ],
+  "size_prices": {
+   "3 ml": 450,
+   "6 ml": 899,
+   "12 ml": 1499
+  },
+  "images": [
+   {
+    "url": "/products/mask-mosallat-attar-1.webp",
+    "color": null,
+    "alt": "Mask Mosallat attar bottle with a gold cap",
+    "width": 532,
+    "height": 665,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": "ameeraluxecom.com"
+ },
+ {
   "slug": "curved-shoulder-bag",
   "name": "Curved Shoulder Bag",
   "category": "ladies-bags",
@@ -1045,12 +1147,12 @@
   "price_source": null
  },
  {
-  "slug": "pistachio-embroidered-three-piece",
-  "name": "Pistachio Embroidered Three Piece",
+  "slug": "pistachio-two-piece",
+  "name": "Pistachio Two Piece",
   "category": "ladies-three-piece",
-  "type": "Three piece",
-  "price": null,
-  "description": "A pistachio kameez with plum embroidered panels, lace-edged cuffs and a printed dupatta.",
+  "type": "Two piece",
+  "price": 2199,
+  "description": "A pistachio shirt fabric with plum printed panels and a matching printed dupatta. Sold unstitched; the photos show it sewn, with a trouser that is not included.",
   "colors": [
    {
     "color": "Pistachio",
@@ -1062,7 +1164,7 @@
    {
     "url": "/products/pistachio-embroidered-three-piece-1.webp",
     "color": "Pistachio",
-    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "alt": "Pistachio Two Piece in pistachio",
     "width": 1067,
     "height": 1600,
     "cutout": false
@@ -1070,7 +1172,7 @@
    {
     "url": "/products/pistachio-embroidered-three-piece-2.webp",
     "color": "Pistachio",
-    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "alt": "Pistachio Two Piece in pistachio",
     "width": 1067,
     "height": 1600,
     "cutout": false
@@ -1078,7 +1180,7 @@
    {
     "url": "/products/pistachio-embroidered-three-piece-3.webp",
     "color": "Pistachio",
-    "alt": "Pistachio Embroidered Three Piece in pistachio",
+    "alt": "Pistachio Two Piece in pistachio",
     "width": 1067,
     "height": 1600,
     "cutout": false
@@ -1086,7 +1188,8 @@
   ],
   "featured": true,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: printed lawn\nDupatta: printed lawn\nNo trouser fabric is included\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Essential Unstitched, design 5712\nSoak the fabric in water before stitching. Do not bleach"
  },
  {
   "slug": "penny-slip-on",
@@ -1106,7 +1209,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -1240,12 +1342,46 @@
   "price_source": null
  },
  {
+  "slug": "vamper-blood-attar",
+  "name": "Vamper Blood Attar",
+  "category": "attar-perfumes",
+  "type": "Attar",
+  "price": 250,
+  "description": "A bold attar for daily wear and special occasions. The dark red bottle is closed with a gold crown.",
+  "details": "Alcohol-free attar oil\nAvailable in 2, 3, 6 and 12 ml bottles",
+  "colors": [],
+  "sizes": [
+   "2 ml",
+   "3 ml",
+   "6 ml",
+   "12 ml"
+  ],
+  "size_prices": {
+   "3 ml": 350,
+   "6 ml": 599,
+   "12 ml": 899
+  },
+  "images": [
+   {
+    "url": "/products/vamper-blood-attar-1.webp",
+    "color": null,
+    "alt": "Vamper Blood attar bottle with a gold cap",
+    "width": 531,
+    "height": 664,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": "ameeraluxecom.com"
+ },
+ {
   "slug": "indigo-paisley-three-piece",
   "name": "Indigo Paisley Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "A fresh green and indigo paisley print with a trimmed neckline and a long, airy dupatta.",
+  "price": 3399,
+  "description": "A fresh green and indigo paisley print with a trimmed neckline and a long, airy dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Indigo",
@@ -1289,7 +1425,8 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: 2.5 metres of digital printed lawn\nDupatta: 2.5 metres of digital printed denting lawn\nTrouser: 2.5 metres of dyed cambric\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Essential Unstitched, design 0949\nSoak the fabric in water before stitching. Do not bleach"
  },
  {
   "slug": "zip-ankle-shoe",
@@ -1313,7 +1450,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -1531,8 +1667,8 @@
   "name": "Cream & Lilac Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "A cream three piece with a scalloped, embroidered neckline and a soft lilac printed dupatta.",
+  "price": 4999,
+  "description": "A cream three piece with a scalloped, embroidered neckline and a soft lilac printed dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Cream",
@@ -1560,7 +1696,8 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: dyed cotton with embroidery\nDupatta: digital printed zari chiffon\nTrouser: dyed cotton\nUnstitched fabric: your tailor sews it to your size\nMade by Zellbury, Signature Unstitched, design 4038\nHand wash or dry clean"
  },
  {
   "slug": "panelled-street-sneaker",
@@ -1580,7 +1717,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -1624,6 +1760,40 @@
   "featured": false,
   "signature": false,
   "price_source": null
+ },
+ {
+  "slug": "amir-al-oud-attar",
+  "name": "Amir Al Oud Attar",
+  "category": "attar-perfumes",
+  "type": "Attar",
+  "price": 250,
+  "description": "A rich oud attar for women and men, in a faceted bottle with a pierced gold cap.",
+  "details": "Alcohol-free attar oil\nAvailable in 2, 3, 6 and 12 ml bottles",
+  "colors": [],
+  "sizes": [
+   "2 ml",
+   "3 ml",
+   "6 ml",
+   "12 ml"
+  ],
+  "size_prices": {
+   "3 ml": 350,
+   "6 ml": 499,
+   "12 ml": 799
+  },
+  "images": [
+   {
+    "url": "/products/amir-al-oud-attar-1.webp",
+    "color": null,
+    "alt": "Amir Al Oud attar bottle with a gold cap",
+    "width": 531,
+    "height": 664,
+    "cutout": false
+   }
+  ],
+  "featured": false,
+  "signature": false,
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "loop-hair-claw",
@@ -1758,8 +1928,8 @@
   "name": "Mint Garden Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "A mint three piece with embroidered florals through the body, a finished hem and a coordinating dupatta.",
+  "price": 5299,
+  "description": "A mint three piece with embroidered florals through the body, a finished hem and a coordinating dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Mint",
@@ -1795,7 +1965,8 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed lawn\nDupatta: digital printed and embroidered voile lawn\nTrouser: dyed cotton\nEmbroidered neck piece and borders\nUnstitched fabric: your tailor sews it to your size\nMade by Adan’s Libas, Ziva Print, design 2216\nDry clean or gentle hand wash"
  },
  {
   "slug": "trail-shoe",
@@ -1811,7 +1982,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -1945,8 +2115,8 @@
   "name": "Teal Ruffle Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "Deep teal with embroidered panels, ruffled cuffs and hem, and a printed dupatta. Made for occasions.",
+  "price": 7999,
+  "description": "Deep teal with embroidered panels, ruffled cuffs and hem, and a printed dupatta. Made for occasions. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Teal",
@@ -1982,7 +2152,8 @@
   ],
   "featured": false,
   "signature": true,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed lawn\nDupatta: digital printed Bamber chiffon\nTrouser: dyed cotton\nEmbroidered accessories for the neckline, sleeves or hem\nUnstitched fabric: your tailor sews it to your size\nMade by Adan’s Libas, Chantelle, design 1751"
  },
  {
   "slug": "mesh-trek-shoe",
@@ -2006,7 +2177,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2164,8 +2334,8 @@
   "name": "Ivory Rosewood Three Piece",
   "category": "ladies-three-piece",
   "type": "Three piece",
-  "price": null,
-  "description": "An ivory three piece with a rosewood embroidered neckline, layered hem and a printed dupatta.",
+  "price": 3999,
+  "description": "An ivory three piece with a rosewood patterned neckline, layered hem and a printed dupatta. Sold unstitched; the photos show it sewn.",
   "colors": [
    {
     "color": "Ivory",
@@ -2185,7 +2355,8 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com",
+  "details": "Shirt: digital printed lawn\nDupatta: digital printed lawn\nTrouser: dyed cotton\nUnstitched fabric: your tailor sews it to your size\nMade by Adan’s Libas, Flourish, design 4193\nDry clean or gentle hand wash. Do not bleach"
  },
  {
   "slug": "sculpted-runner",
@@ -2205,7 +2376,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2420,7 +2590,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2595,7 +2764,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2718,7 +2886,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2833,7 +3000,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -2916,7 +3082,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -3019,7 +3184,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -3130,7 +3294,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -3253,7 +3416,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -3279,7 +3441,7 @@
   "name": "Quilted Vanity Bag",
   "category": "ladies-bags",
   "type": "Mini bag",
-  "price": null,
+  "price": 1899,
   "description": "A quilted mini vanity case with a gold-tone top handle, a flower emblem and a chain strap.",
   "colors": [
    {
@@ -3372,7 +3534,7 @@
   ],
   "featured": true,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "retro-suede-look-sneaker",
@@ -3388,7 +3550,6 @@
    }
   ],
   "sizes": [
-   "39",
    "40",
    "41",
    "42",
@@ -3466,7 +3627,7 @@
   "name": "Half-Moon Ring Bag",
   "category": "ladies-bags",
   "type": "Mini bag",
-  "price": null,
+  "price": 1699,
   "description": "A half-moon flap bag with a curved top handle that finishes in an oversized gold-tone ring.",
   "colors": [
    {
@@ -3571,7 +3732,7 @@
   ],
   "featured": false,
   "signature": true,
-  "price_source": null
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "silk-print-hobo",
@@ -3862,7 +4023,7 @@
   "name": "Doodle-Print Tote",
   "category": "ladies-bags",
   "type": "Tote",
-  "price": null,
+  "price": 699,
   "description": "A light everyday tote with a hand-drawn style print and slim contrast handles.",
   "colors": [
    {
@@ -3919,7 +4080,7 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "stitched-lines-tote",
@@ -4090,7 +4251,7 @@
   "name": "Canvas Sling Hobo",
   "category": "ladies-bags",
   "type": "Crossbody",
-  "price": null,
+  "price": 699,
   "description": "A soft crescent sling for days on the move, with a wide strap and a relaxed shape.",
   "colors": [
    {
@@ -4123,7 +4284,7 @@
   ],
   "featured": false,
   "signature": false,
-  "price_source": null
+  "price_source": "ameeraluxecom.com"
  },
  {
   "slug": "campus-print-backpack",

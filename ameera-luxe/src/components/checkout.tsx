@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { checkout } from '@/app/(store)/actions'
 import { bag } from '@/lib/bag'
 import { DISTRICTS } from '@/lib/districts'
-import { isPhone, normalisePhone, taka, whatsapp } from '@/lib/format'
+import { deliveryLines, isPhone, normalisePhone, taka, whatsapp } from '@/lib/format'
 import type { PayMethod } from '@/lib/settings'
 import { track } from '@/lib/track'
 import { CouponBox, Totals, useQuote } from './bag-view'
@@ -77,7 +77,7 @@ export function Checkout({ methods, phone, delivery, initial }: { methods: Metho
             </div>
             <Field label="Full address" name="address" autoComplete="street-address" placeholder="House, road, landmark" defaultValue={initial.address} error={err.address} {...inp} />
             <Field label="Order notes (optional)" name="notes" error={err.notes}><textarea id="f-notes" name="notes" rows={2} maxLength={500} className="field" /></Field>
-            <p className="text-sm text-cocoa">Delivery is {taka(delivery.inside_dhaka)} inside Dhaka{delivery.inside_eta && ` (${delivery.inside_eta})`} and {taka(delivery.outside_dhaka)} outside Dhaka{delivery.outside_eta && ` (${delivery.outside_eta})`}.</p>
+            <p className="text-sm text-cocoa">{deliveryLines(delivery).join('. ')}.</p>
           </fieldset>
           <fieldset><legend className={`${h} mb-5`}>How would you like to pay?</legend>
             <div className="border-t border-espresso/20">

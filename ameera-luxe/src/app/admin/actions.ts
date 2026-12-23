@@ -59,9 +59,10 @@ const productSchema = z.object({
   images: z.array(z.object({ url: z.string().refine(isImage, 'One of the photos is not from this shop. Upload it again.'), color: z.string().trim().max(60).nullable(), alt: z.string().trim().max(200), width: z.number().int().positive(), height: z.number().int().positive(), cutout: z.boolean() })).max(60, 'Use at most 60 photos.'),
   variants: z.array(z.object({
     id: z.number().int().positive().nullable(), color: z.string().trim().max(60).nullable(), color_hex: z.string().regex(/^#[0-9a-f]{6}$/i).nullable(), color_family: z.string().trim().max(30).nullable(),
-    size: z.string().trim().max(20).nullable(), stock: whole('Stock'), stock_was: whole('Stock'), active: z.boolean(),
+    size: z.string().trim().max(20).nullable(), stock: whole('Stock'), stock_was: whole('Stock'), price: whole('The price of an option', 1), active: z.boolean(),
   })).min(1, 'Add at least one option.').max(300, 'That is more than 300 options. Please split this product.'),
 }).refine((p) => p.compare_at == null || (p.price != null && p.compare_at > p.price), { path: ['compare_at'], message: 'The previous price must be higher than the current price. Leave it empty if the price has not dropped.' })
+  .refine((p) => p.price != null || p.variants.every((v) => v.price == null), { path: ['price'], message: 'Enter the main price too. Options without their own price use it.' })
   .refine((p) => p.status !== 'active' || p.images.length > 0, { path: ['images'], message: 'Add at least one photo before publishing.' })
   .refine((p) => new Set(p.variants.map((v) => `${v.color ?? ''}|${v.size ?? ''}`.toLowerCase())).size === p.variants.length, { path: ['variants'], message: 'Two options have the same colour and size.' })
 export type ProductInput = z.input<typeof productSchema>

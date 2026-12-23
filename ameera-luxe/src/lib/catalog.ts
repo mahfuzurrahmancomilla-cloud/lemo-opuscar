@@ -6,11 +6,11 @@ export type Img = { url: string; color: string | null; alt: string; width: numbe
 export type Swatch = { color: string; hex: string; image: string | null; soldOut: boolean }
 export type Card = {
   id: number; slug: string; name: string; type: string; category: string; category_slug: string
-  price: number | null; was_price: number | null; is_placeholder: boolean
+  price: number | null; was_price: number | null; max_price: number | null; is_placeholder: boolean
   image: Img | null; hover: Img | null; swatches: Swatch[]
   sold_out: boolean; one_variant: number | null; rating: number | null; reviews: number
 }
-export type Variant = { id: number; color: string | null; color_hex: string | null; size: string | null; stock: number | null }
+export type Variant = { id: number; color: string | null; color_hex: string | null; size: string | null; stock: number | null; price: number | null; was_price: number | null }
 export type Product = Card & {
   description: string; details: string; size_note: string; model_url: string | null; meta_title: string | null; meta_description: string | null
   images: Img[]; variants: Variant[]
@@ -21,7 +21,7 @@ const imgJson = sql0`json_build_object('url', i.url, 'color', i.color, 'alt', i.
 function sql0(s: TemplateStringsArray) { return s[0] }
 
 const cardColumns = `
-  p.id, p.slug, p.name, p.type, c.name as category, c.slug as category_slug, pp.price, pp.was_price, p.is_placeholder,
+  p.id, p.slug, p.name, p.type, c.name as category, c.slug as category_slug, pp.price, pp.was_price, pp.max_price, p.is_placeholder,
   (select ${imgJson} from product_images i where i.product_id = p.id order by i.sort limit 1) as image,
   (select ${imgJson} from product_images i where i.product_id = p.id and i.color is not distinct from
      (select color from product_images f where f.product_id = p.id order by sort limit 1) order by i.sort offset 1 limit 1) as hover,
@@ -82,7 +82,7 @@ export async function facets(f: Pick<Filters, 'category' | 'q'>) {
   const [types, colors, sizes, [range]] = await Promise.all([
     sql<{ value: string; n: number }[]>`with b as (${base}) select type as value, count(*)::int as n from b where type <> '' group by 1 order by 2 desc, 1`,
     sql<{ value: string; n: number }[]>`with b as (${base}) select v.color_family as value, count(distinct b.id)::int as n from b join variants v on v.product_id = b.id and v.active where v.color_family is not null group by 1 order by 2 desc, 1`,
-    sql<{ value: string }[]>`with b as (${base}) select v.size as value from b join variants v on v.product_id = b.id and v.active where v.size is not null group by 1 order by array_position(array['XS','S','M','L','XL','XXL','3XL'], v.size) nulls last, v.size`,
+    sql<{ value: string }[]>`with b as (${base}) select v.size as value from b join variants v on v.product_id = b.id and v.active where v.size is not null group by 1 order by array_position(array['XS','S','M','L','XL','XXL','3XL'], v.size) nulls last, substring(v.size from '^\\d+')::int nulls last, v.size`,
     sql<{ min: number | null; max: number | null }[]>`with b as (${base}) select min(price) as min, max(price) as max from b`,
   ])
   return { types: [...types], colors: [...colors], sizes: sizes.map((s) => s.value), min: range.min, max: range.max }
@@ -97,8 +97,8 @@ export const getCategories = cache(async (): Promise<Category[]> => [
 export const getProduct = cache(async (slug: string): Promise<Product | null> => {
   const [p] = await sql<Product[]>`select ${sql.unsafe(cardColumns)}, p.description, p.details, p.size_note, p.model_url, p.meta_title, p.meta_description,
       coalesce((select json_agg(${sql.unsafe(imgJson)} order by i.sort) from product_images i where i.product_id = p.id), '[]') as images,
-      coalesce((select json_agg(json_build_object('id', v.id, 'color', v.color, 'color_hex', v.color_hex, 'size', v.size, 'stock', v.stock) order by v.sort, v.id)
-        from variants v where v.product_id = p.id and v.active), '[]') as variants
+      coalesce((select json_agg(json_build_object('id', v.id, 'color', v.color, 'color_hex', v.color_hex, 'size', v.size, 'stock', v.stock, 'price', vp.price, 'was_price', vp.was_price) order by v.sort, v.id)
+        from variants v join variant_prices vp on vp.variant_id = v.id where v.product_id = p.id and v.active), '[]') as variants
     ${sql.unsafe(cardFrom)} where p.slug = ${slug} and p.status = 'active'`
   return p ?? null
 })

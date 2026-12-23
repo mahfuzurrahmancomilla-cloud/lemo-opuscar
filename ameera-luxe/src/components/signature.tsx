@@ -24,7 +24,7 @@ export function Signature({ p }: { p: Card }) {
           ))}
         </div>
         <div className="flex flex-col gap-6 lg:col-span-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-sm"><h3 className="text-lg font-medium"><Link href={`/product/${p.slug}?color=${encodeURIComponent(s.color)}`} className="hover:underline hover:underline-offset-4">{p.name}</Link></h3><p className="mt-1"><Price price={p.price} was={p.was_price} /></p></div>
+          <div className="max-w-sm"><h3 className="text-lg font-medium"><Link href={`/product/${p.slug}?color=${encodeURIComponent(s.color)}`} className="hover:underline hover:underline-offset-4">{p.name}</Link></h3><p className="mt-1"><Price max={p.max_price} price={p.price} was={p.was_price} /></p></div>
           <fieldset><legend className="mb-1 lg:text-center" aria-live="polite">{s.color}</legend>
             <div className="-ml-1.5 flex flex-wrap">{shades.map((x, k) => (
               <label key={x.color} className="grid size-11 place-items-center" title={x.color}><input type="radio" name="shade" className="peer sr-only" checked={k === i} onChange={() => setI(k)} aria-label={x.color} /><span className="size-7 rounded-full ring-1 ring-espresso/30 transition peer-checked:scale-125 peer-checked:ring-2 peer-checked:ring-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-bronze" style={{ background: x.hex }} /></label>))}</div>

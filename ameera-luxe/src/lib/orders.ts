@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { sql } from './db'
 import { getSettings, payMethods, type Settings } from './settings'
 import { DISTRICTS, zoneOf } from './districts'
-import { isPhone, normalisePhone } from './format'
+import { freeEverywhere, isPhone, normalisePhone } from './format'
 
 export const cartSchema = z.array(z.object({ variantId: z.number().int().positive(), qty: z.number().int().min(1).max(20) })).max(50)
 export type CartInput = z.infer<typeof cartSchema>
@@ -21,10 +21,10 @@ async function loadLines(tx: Tx, cart: CartInput, lock = false) {
   const ids = [...merged.keys()]
   if (!ids.length) return { lines: [] as QuoteLine[], missing: [] as number[] }
   if (lock) await tx`select id from variants where id in ${tx(ids)} order by id for update`
-  const rows = await tx<Row[]>`select v.id as "variantId", p.id as "productId", p.slug, p.name, c.name as category, v.color, v.size, v.stock, pp.price, pp.was_price as was,
+  const rows = await tx<Row[]>`select v.id as "variantId", p.id as "productId", p.slug, p.name, c.name as category, v.color, v.size, v.stock, vp.price, vp.was_price as was,
       coalesce((select url from product_images i where i.product_id = p.id and i.color = v.color order by i.sort limit 1),
                (select url from product_images i where i.product_id = p.id order by i.sort limit 1)) as image
-    from variants v join products p on p.id = v.product_id and p.status = 'active' join categories c on c.id = p.category_id join product_prices pp on pp.product_id = p.id
+    from variants v join products p on p.id = v.product_id and p.status = 'active' join categories c on c.id = p.category_id join variant_prices vp on vp.variant_id = v.id
     where v.active and v.id in ${tx(ids)}`
   const found = new Map(rows.map((r) => [r.variantId, r]))
   const lines: QuoteLine[] = [], missing: number[] = []
@@ -52,7 +52,7 @@ async function applyCoupon(tx: Tx, code: string, subtotal: number, lock = false)
 }
 
 function deliveryFor(s: Settings, district: string | undefined, afterDiscount: number, freeCoupon: boolean) {
-  if (!district) return null
+  if (!district) return freeEverywhere(s.delivery) ? 0 : null
   if (freeCoupon || (s.delivery.free_over != null && afterDiscount >= s.delivery.free_over)) return 0
   return s.delivery[zoneOf(district)]
 }

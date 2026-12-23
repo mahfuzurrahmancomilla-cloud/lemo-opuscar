@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { approvedReviews, getProduct, listProducts } from '@/lib/catalog'
 import { getSettings } from '@/lib/settings'
-import { date, siteUrl, taka } from '@/lib/format'
+import { date, deliveryLines, siteUrl, taka } from '@/lib/format'
 import { ProductGrid } from '@/components/product-card'
 import { ProductView, Recent } from '@/components/product-view'
 import { Stars } from '@/components/price'
@@ -12,7 +12,7 @@ type P = { params: Promise<{ slug: string }>; searchParams: Promise<{ color?: st
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = await getProduct((await params).slug)
   if (!p) return {}
-  const description = p.meta_description || `${p.description} ${p.price ? taka(p.price) + '. ' : ''}Delivery throughout Bangladesh.`.slice(0, 300)
+  const description = p.meta_description || `${p.description} ${p.price ? (p.max_price! > p.price ? 'From ' : '') + taka(p.price) + '. ' : ''}Delivery throughout Bangladesh.`.slice(0, 300)
   return { title: p.meta_title || p.name, description, alternates: { canonical: `/product/${p.slug}` }, openGraph: { title: p.name, description, images: p.image ? [{ url: p.image.url, width: p.image.width, height: p.image.height, alt: p.image.alt }] : [] }, robots: p.is_placeholder ? { index: false } : undefined }
 }
 const Fold = ({ title, children, open }: { title: string; children: React.ReactNode; open?: boolean }) => (
@@ -26,7 +26,7 @@ export default async function ProductPage({ params, searchParams }: P) {
   const url = `${siteUrl()}/product/${p.slug}`, d = s.delivery
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, sku: `AL-${p.id}`, category: p.category, url, image: p.images.slice(0, 6).map((i) => (i.url.startsWith('/') ? siteUrl() + i.url : i.url)), color: p.swatches.map((x) => x.color).join(', ') || undefined,
-      ...(p.price != null && !p.is_placeholder && { offers: { '@type': 'Offer', url, priceCurrency: 'BDT', price: p.price, itemCondition: 'https://schema.org/NewCondition', availability: `https://schema.org/${p.sold_out ? 'OutOfStock' : 'InStock'}`, seller: { '@type': 'Organization', name: s.store.name } } }),
+      ...(p.price != null && !p.is_placeholder && { offers: { ...(p.max_price! > p.price ? { '@type': 'AggregateOffer', lowPrice: p.price, highPrice: p.max_price, offerCount: p.variants.length } : { '@type': 'Offer', price: p.price }), url, priceCurrency: 'BDT', itemCondition: 'https://schema.org/NewCondition', availability: `https://schema.org/${p.sold_out ? 'OutOfStock' : 'InStock'}`, seller: { '@type': 'Organization', name: s.store.name } } }),
       ...(p.reviews > 0 && { aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviews } }) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', siteUrl()], [p.category, `${siteUrl()}/shop/${p.category_slug}`], [p.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ]
@@ -36,7 +36,7 @@ export default async function ProductPage({ params, searchParams }: P) {
       <nav aria-label="Breadcrumb" className="wrap flex items-center gap-2 py-3 text-sm text-cocoa max-lg:hidden"><Link href="/" className="py-2 hover:underline">Home</Link><span aria-hidden>/</span><Link href={`/shop/${p.category_slug}`} className="py-2 hover:underline">{p.category}</Link><span aria-hidden>/</span><span aria-current="page" className="text-espresso">{p.name}</span></nav>
       <ProductView key={p.id} p={p} phone={s.store.whatsapp} url={url} initial={color}>
         {p.details && <Fold title="Details" open><p className="whitespace-pre-line">{p.details}</p></Fold>}
-        <Fold title="Delivery" open={!p.details}><p>Inside Dhaka: {taka(d.inside_dhaka)}{d.inside_eta && `, ${d.inside_eta}`}</p><p>Outside Dhaka: {taka(d.outside_dhaka)}{d.outside_eta && `, ${d.outside_eta}`}</p>{d.free_over != null && <p>Free delivery on orders of {taka(d.free_over)} or more.</p>}<p><Link href="/info/delivery" className="underline underline-offset-4">How delivery works</Link></p></Fold>
+        <Fold title="Delivery" open={!p.details}>{deliveryLines(d).map((x) => <p key={x}>{x}</p>)}<p><Link href="/info/delivery" className="underline underline-offset-4">How delivery works</Link></p></Fold>
         <Fold title="Payment"><p>{s.payments.cod ? 'Pay in cash when your parcel arrives. ' : ''}Other ways to pay are shown at checkout.</p></Fold>
         <Fold title="Returns and exchanges"><p>If your item arrives damaged, faulty or different from the one confirmed, tell us as soon as it arrives.</p><p><Link href="/info/returns" className="underline underline-offset-4">Read the full policy</Link></p></Fold>
         <Fold title="See it in person"><p>{s.store.address}. Message us before you travel and we will have it ready.</p></Fold>

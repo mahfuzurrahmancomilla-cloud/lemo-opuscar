@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Product } from '@/lib/catalog'
+import type { Product, Variant } from '@/lib/catalog'
 import { bag, ui } from '@/lib/bag'
 import { track } from '@/lib/track'
 import { taka, whatsapp } from '@/lib/format'
@@ -18,9 +18,9 @@ export function Qty({ value, onChange, max = 20, label }: { value: number; onCha
   )
 }
 
-type P = Pick<Product, 'id' | 'name' | 'slug' | 'price' | 'was_price' | 'variants' | 'swatches' | 'size_note' | 'category'>
+type P = Pick<Product, 'id' | 'name' | 'slug' | 'price' | 'was_price' | 'max_price' | 'variants' | 'swatches' | 'size_note' | 'category'>
 
-export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded }: { p: P; phone: string; url: string; color: string | null; onColor: (c: string) => void; sticky?: boolean; onAdded?: () => void }) {
+export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded, onPick }: { p: P; phone: string; url: string; color: string | null; onColor: (c: string) => void; sticky?: boolean; onAdded?: () => void; onPick?: (v: Variant | null) => void }) {
   const router = useRouter()
   const [size, setSize] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
@@ -34,6 +34,9 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded }: { p: 
   const variant = sizes.length ? forColor.find((v) => v.size === size) : forColor[0]
   const colorGone = forColor.length > 0 && forColor.every((v) => v.stock === 0)
   const max = variant?.stock ?? 20
+  const varies = p.price != null && p.max_price != null && p.max_price > p.price
+  const price = variant?.price ?? p.price
+  useEffect(() => { onPick?.(variant && varies ? variant : null) }, [variant, varies, onPick])
 
   useEffect(() => {
     if (!sticky) return
@@ -46,11 +49,11 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded }: { p: 
   const add = (then: 'bag' | 'checkout') => {
     if (!variant) { setNeed(true); sizeRef.current?.scrollIntoView({ block: 'center' }); return }
     bag.add(variant.id, qty)
-    track('add_to_cart', [{ id: p.id, name: p.name, price: p.price!, qty, category: p.category }], p.price! * qty)
+    track('add_to_cart', [{ id: p.id, name: p.name, price: price!, qty, category: p.category }], price! * qty)
     onAdded?.()
     if (then === 'checkout') router.push('/checkout'); else ui.send({ bag: true })
   }
-  const ask = whatsapp(phone, `Hello Ameera Luxe, I am interested in the ${p.name}${color ? ` in ${color}` : ''}${size ? `, size ${size}` : ''}. ${url}`)
+  const ask = whatsapp(phone, `Hello Ameera Luxe, I am interested in ${p.name}${color ? ` in ${color}` : ''}${size ? `, size ${size}` : ''}. ${url}`)
   const stock = colorGone || variant?.stock === 0 ? 'Sold out' : variant?.stock != null ? (variant.stock <= 3 ? `Only ${variant.stock} left` : 'In stock') : p.price == null ? 'Ask us about availability' : 'We confirm availability by phone before dispatch'
 
   return (
@@ -78,7 +81,7 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded }: { p: 
               return (
                 <label key={s} className={gone ? 'opacity-35' : ''}>
                   <input type="radio" name={`size-${p.id}`} className="peer sr-only" checked={size === s} disabled={gone} onChange={() => { setSize(s); setNeed(false); setQty(1) }} />
-                  <span className="grid h-11 min-w-12 place-items-center border border-espresso/30 px-3 text-[0.9375rem] transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-bronze hover:border-espresso">{s}</span>
+                  <span className="grid h-11 min-w-12 place-items-center border border-espresso/30 px-3 text-[0.9375rem] transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-bronze hover:border-espresso">{varies && v?.price != null ? <span>{s} <span className="opacity-75">{taka(v.price)}</span></span> : s}</span>
                 </label>
               )
             })}
@@ -107,8 +110,8 @@ export function BuyBox({ p, phone, url, color, onColor, sticky, onAdded }: { p: 
       {sticky && (
         <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-espresso/15 bg-ivory px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-luxe lg:hidden ${bar ? '' : 'translate-y-full'}`} inert={!bar} data-sticky-buy>
           <div className="flex items-center gap-4">
-            <div className="min-w-0 grow"><p className="truncate text-sm font-medium">{p.name}</p><p className="text-sm"><Price price={p.price} /></p></div>
-            {p.price != null ? <button type="button" className="btn min-h-12 shrink-0 px-5" disabled={colorGone || variant?.stock === 0} onClick={() => add('bag')}>{variant || !sizes.length ? `Add · ${taka(p.price * qty)}` : 'Choose size'}</button> : <a className="btn min-h-12 shrink-0 px-5" href={ask} target="_blank" rel="noopener">Ask the price</a>}
+            <div className="min-w-0 grow"><p className="truncate text-sm font-medium">{p.name}</p><p className="text-sm"><Price price={price} max={variant ? null : p.max_price} /></p></div>
+            {p.price != null ? <button type="button" className="btn min-h-12 shrink-0 px-5" disabled={colorGone || variant?.stock === 0} onClick={() => add('bag')}>{variant || !sizes.length ? `Add · ${taka((price ?? p.price) * qty)}` : 'Choose size'}</button> : <a className="btn min-h-12 shrink-0 px-5" href={ask} target="_blank" rel="noopener">Ask the price</a>}
           </div>
         </div>
       )}

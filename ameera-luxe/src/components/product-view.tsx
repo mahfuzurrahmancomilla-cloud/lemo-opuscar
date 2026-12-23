@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Card, Img, Product } from '@/lib/catalog'
+import type { Card, Img, Product, Variant } from '@/lib/catalog'
 import { seen, useStore } from '@/lib/bag'
 import { track } from '@/lib/track'
 import { BuyBox } from './buy-box'
@@ -34,10 +34,11 @@ function Zoom({ imgs, at, close, go }: { imgs: Img[]; at: number; close: () => v
 
 export function ProductView({ p, phone, url, initial, children }: { p: Product; phone: string; url: string; initial?: string; children: ReactNode }) {
   const [color, setColor] = useState<string | null>(p.swatches.find((s) => s.color === initial)?.color ?? p.swatches.find((s) => !s.soldOut)?.color ?? p.swatches[0]?.color ?? null)
+  const [picked, setPicked] = useState<Variant | null>(null)
   const [zoom, setZoom] = useState<number | null>(null)
   const [at, setAt] = useState(0)
   const strip = useRef<HTMLUListElement>(null)
-  const own = p.images.filter((i) => i.color === color)
+  const own = color === null ? [] : p.images.filter((i) => i.color === color)
   const imgs = own.length ? [...own, ...p.images.filter((i) => i.color === null)] : p.images
   useEffect(() => { seen(p.slug); track('view_item', [{ id: p.id, name: p.name, price: p.price ?? 0, category: p.category }], p.price ?? 0) }, [p])
   const choose = (c: string) => { setColor(c); strip.current?.scrollTo({ left: 0 }); setAt(0); const u = new URL(location.href); u.searchParams.set('color', c); history.replaceState(history.state, '', u) }
@@ -62,11 +63,11 @@ export function ProductView({ p, phone, url, initial, children }: { p: Product; 
       <div className="px-5 pt-7 md:px-10 lg:col-span-5 lg:px-0 lg:pt-0">
         <div className="lg:sticky lg:top-26">
           <div className="flex items-start justify-between gap-4"><h1 className="display-3 lg:text-[2.6rem]">{p.name}</h1><WishButton id={p.id} name={p.name} className="-mt-1 -mr-2 shrink-0" /></div>
-          <p className="mt-3 text-xl"><Price price={p.price} was={p.was_price} /></p>
+          <p className="mt-3 text-xl"><span data-price aria-live="polite">{picked ? <Price price={picked.price} was={picked.was_price} /> : <Price price={p.price} was={p.was_price} max={p.max_price} />}</span></p>
           {p.is_placeholder && <p className="mt-2 border-l-2 border-gold pl-3 text-sm">This is a sample item for display. It is not for sale.</p>}
           {p.reviews > 0 && <a href="#reviews" className="mt-2 inline-flex min-h-9 items-center gap-2 text-sm"><Stars value={p.rating!} />{p.rating} from {p.reviews} {p.reviews === 1 ? 'review' : 'reviews'}</a>}
           <p className="mt-5 mb-7 max-w-prose leading-relaxed">{p.description}</p>
-          <BuyBox p={p} phone={phone} url={url} color={color} onColor={choose} sticky />
+          <BuyBox p={p} phone={phone} url={url} color={color} onColor={choose} onPick={setPicked} sticky />
           <div className="mt-8">{children}</div>
         </div>
       </div>

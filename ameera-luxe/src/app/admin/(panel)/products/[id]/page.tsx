@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     if (!/^\d{1,9}$/.test(id)) notFound()
     ;[p] = await sql<EditProduct[]>`select p.*, 
       coalesce((select json_agg(json_build_object('url', url, 'color', color, 'alt', alt, 'width', width, 'height', height, 'cutout', cutout) order by sort) from product_images i where i.product_id = p.id), '[]') as images,
-      coalesce((select json_agg(json_build_object('id', id, 'color', color, 'color_hex', color_hex, 'color_family', color_family, 'size', size, 'stock', stock, 'active', active) order by sort, id) from variants v where v.product_id = p.id and coalesce(v.color, '') !~ '\\(removed [0-9]+\\)$'), '[]') as variants
+      coalesce((select json_agg(json_build_object('id', id, 'color', color, 'color_hex', color_hex, 'color_family', color_family, 'size', size, 'stock', stock, 'price', price, 'active', active) order by sort, id) from variants v where v.product_id = p.id and coalesce(v.color, '') !~ '\\(removed [0-9]+\\)$'), '[]') as variants
       from products p where p.id = ${id}`
     if (!p) notFound()
   }
