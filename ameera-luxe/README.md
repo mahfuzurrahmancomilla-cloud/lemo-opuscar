@@ -26,13 +26,12 @@ No commands are needed.
 1. **Supabase:** create a project in the Mumbai region (`vercel.json` runs the shop there too). In SQL Editor, paste all of `db/setup.sql` and press Run.
 2. Under Storage, make a **public** bucket called `products`.
 3. Press Connect and copy the *Transaction pooler* address (port 6543). Put your database password in place of `[YOUR-PASSWORD]`.
-4. **Vercel:** import the repository and set **Root Directory** to `ameera-luxe`.
+4. **GitHub:** make sure this folder is on the `main` branch, or Vercel will not find it. **Vercel:** import the repository and set **Root Directory** to `ameera-luxe`.
 5. Add these variables: `DATABASE_URL` (step 3), `SUPABASE_URL` (`https://<project>.supabase.co`) and `SUPABASE_SERVICE_ROLE_KEY` (the secret key, `sb_secret_...`, from Settings, API Keys). Deploy.
-6. In Settings, Environments, Production, Branch Tracking, choose the branch that holds this folder, if it is not `main`. Redeploy.
-7. Create an account in the shop, then make it the admin in Supabase's SQL Editor: `update users set role = 'admin' where phone = '01XXXXXXXXX';`
-8. Sign in at `/admin` and work through **Before you open**.
-9. Add your domain, set `SITE_URL` to it (for example `https://ameeraluxecom.com`) and redeploy.
-10. Submit `https://your-domain/sitemap.xml` in Google Search Console.
+6. Create an account in the shop, then make it the admin in Supabase's SQL Editor: `update users set role = 'admin' where phone = '01XXXXXXXXX';`
+7. Sign in at `/admin` and work through **Before you open**.
+8. Add your domain, set `SITE_URL` to it (for example `https://ameeraluxecom.com`) and redeploy.
+9. Submit `https://your-domain/sitemap.xml` in Google Search Console.
 
 `db/setup.sql` is made by `scripts/setup-file.mjs`. Make it again after changing a migration or the catalogue. For a database that is already in use, run `npm run db:migrate` instead.
 
